@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
 <!-- V91: Finansal İpuçları — maskotlu ders motoru (5 Kutu · Acil Fon · Borç Kartopu · Asgari Tuzağı) + onboarding ders dili -->
+<!-- V103.5: Siluet bütün uygulamada ve Ekn'in Stoic çizimine göre: Cüzdan'da ortalı selam ve 'Bu gidişle' satırında karakter, işlemlerde solda tarih sütunu (23 / Kasım / −902₺), Gelir & Gider 'Net akış' kartı (aya dokununca o ay), Aylık Plan / Özet / Hesap başlıkları, Hesap satırlarında simge daireleri; iç sayfalar (formlar, alttan açılan sayfalar, geçmiş, Finansal Analiz, Karşılaştır, istatistik, VAULT'a Sor, onay, dersler ve ders sayfaları) Siluet dilinde. Klasik değişmedi. -->
+<!-- V103.4: Tema kilitleri kaldırıldı: Poster, Siluet ve Gece herkese açık, Hesap › Görünüm › Tema'dan doğrudan seçilir (satış gelene kadar; kilit kodu SKINS_LOCKED ile geri açılır). -->
+<!-- V103.3: Siluet ve Gece temaları. Siluet: siyah-beyaz karolar, 'iyi günler.' selamı, Figtree yazı, vurgu ters çevirmeyle, renk yalnız kalan parada, karakter tek renk. Gece: gece kâğıdı ve silik perspektif çizgileri, ince serif (Gilda Display) konuşur, daktilo (Fragment Mono) ölçer, renk yok, ters basılı etiket, karakter yuvarlak portrede. Her temanın kendi Cüzdan kartı, Özet açılışı ve Gelir & Gider grafiği var; rakamlar Klasik'le aynı fonksiyonlardan. Tema yazı tipleri yalnız o tema seçilince yüklenir. -->
+<!-- V103.2: Poster teması tamamlanıyor: Cüzdan (ana kart 'Bugünün limiti …', durum çıkartması, karakter; cüzdan sayfaları, düğmeler, işlemler büyük gün rakamıyla tek kartta), Özet'in kalan blokları, Aylık Plan, Hesap ve alttan açılan sayfalar. Rakamlar aynı fonksiyonlardan; Klasik değişmedi. -->
+<!-- V103.1: Poster teması, Özet ekranı: açılışta dev manşet ('Bu ay elinde 24.642₺ kaldı.'), seri çıkartması ve kullanıcının karakteri; Gelir & Gider ile Aylık Kalan Para tek bölümde (her ay elinde kalan çubukları + gelen/giden satırları). Kalan bloklar kendi hesaplarıyla Poster görünüşünde. Rakamlar Klasik'le aynı fonksiyonlardan gelir (Paran nereye gidiyor ve Aylık Kalan hesabı ortak fonksiyona alındı). Klasik görünüm değişmedi. Satın alma gelene kadar sürüm yazısına 7 kez dokununca temaların kilidi açılır. -->
+<!-- V103: Ek temalar için altyapı. Hesap › Görünüm'ün üstüne 'Tema' satırı geldi; Klasik (bugünkü görünüm) seçili, Poster, Siluet ve Gece temaları 'Hazırlanıyor'. Seçilen tema cihazda saklanır (vault_skin) ve ilk boyamadan önce uygulanır; ek temalar yalnız koyu çalışır. Ana ekranların hiçbiri değişmedi. -->
 <!-- V102.2: Ödenmemiş kart harcaması 'Devreden' rozetini küçültmüyor (geçmiş aylardan 8.000₺ açık + 1.000₺ kart harcaması rozette 7.000₺ görünüyordu). Ekstre geri alma, erken kapatılmış borcun taksit kaydını silmiyor; yerinde bırakıp söylüyor. -->
 <!-- V102.1: Yalnızca gerçekten gelen gelir sayılır: ileri tarihli gelir (ör. 30'una tarihli maaş) tarihi gelene kadar Toplam Varlık, Kalan, günlük limit ve Özet gelirine girmez; kaydedince 'şu tarihte hesaba girer' der. Simülasyon kutularındaki etiketler kısalmıyor, dar ekranda iki satıra iniyor ('12 ay sonra', 'Tatil · tüm kalanla'). -->
 <!-- V102: Tam test turu. Seri artık iki aydan geriye de sayılır (her ayın 1'inde yarıya düşüyordu); ay dönünce aynı eşik için ikinci koruma hakkı verilmez; koruma kullanılan gün ay rozetinde ve karnede de 'aşılmış' sayılır; 'geçen ayın aynı gününe göre' kıyası geçen ay kısaysa günlük ortalamayla yapılır; uygulama açıkken gün dönünce kart kesimi işlenir, ay dönünce karne gelir; açılmayan geçen ay günlerinin limiti de sabitlenir. Kredi kartı: ileri tarihli taksitli alışverişin taksiti erken ekstreye yazılmaz; tutarlar gizliyken kart düzenlenebilir, 1.000.000₺ üstü limit düzenlemede 1₺'ye düşmez; kesim günü değişince içinde bulunulan dönem ve son ödeme tarihi kaymaz; ileri tarihli taksitte bildirim 'bugün' demez. Banka ekstresi: (1.234,56), −1.234,56, 1.234,56- eksi; 1.234 bin lira; 2 haneli yıl; olmayan gün atılır; 'Katmerci', 'Batman' ATM sayılmaz; 'Adı Soyadı' başlığı; hatırlanan ATM cevabı etiket olmadan da geçerli; Dekont No'suz ekstre ikinci kez yüklenince 'zaten kayıtlı'. Derslerde ve şeritte kullanıcının yazdığı adlar (borç, abonelik, kategori, cüzdan) HTML olarak işlenmez. Karakter Yolculuğu şartında '%22 · ✗' çelişkisi (sınırda ondalık). Simülasyon kutularında rakam kesilmez. Açık temada seri kilometre taşı alt yazısı okunur. Ölü kod: kullanılmayan 2 fonksiyon, 1 hesap bloğu, 116 CSS sınıfı (121 kural) silindi; ekranlar hesaplanmış stille birebir karşılaştırıldı. -->
@@ -109,8 +115,8 @@
 <meta name="apple-mobile-web-app-title" content="VAULT">
 <meta name="theme-color" content="#0F0F11" id="metaTheme">
 <script>
-// V100: tema ilk boyamadan önce uygulanır
-(function(){try{var p=localStorage.getItem('vault_theme')||'dark',l=p==='light'||(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',l?'#F2F1EC':'#0F0F11');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+// V100: tema ilk boyamadan önce uygulanır · V103: ek tema (skin) da burada; ek temalar yalnız koyu
+(function(){try{var S=['poster','siluet','gece'],o=[],s='';try{o=JSON.parse(localStorage.getItem('vault_skins')||'[]')||[];s=localStorage.getItem('vault_skin')||'';}catch(e){}if(S.indexOf(s)<0)s='';/* V103.4: kilit kapalı — satış gelince '||o.indexOf(s)<0' geri eklenir */if(s){document.documentElement.setAttribute('data-skin',s);var F={siluet:'family=Figtree:wght@400;500;600;700;800',gece:'family=Gilda+Display&family=Fragment+Mono'}[s];if(F){var k=document.createElement('link');k.rel='stylesheet';k.id='skinFont_'+s;k.href='https://fonts.googleapis.com/css2?'+F+'&display=swap';document.head.appendChild(k);}}var p=localStorage.getItem('vault_theme')||'dark',l=!s&&(p==='light'||(p==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches));document.documentElement.setAttribute('data-theme',l?'light':'dark');var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',l?'#F2F1EC':'#0F0F11');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
 </script>
 <!-- V92: font non-blocking yükleme + preconnect (açılış hızı) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2756,6 +2762,479 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
 .th-seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:3px;gap:2px}
 .th-seg button{padding:6px 11px;border:none;border-radius:99px;background:none;color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
 .th-seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+/* V103: ek tema seçilmişken Görünüm (koyu/açık) kilitli — ek temalar yalnız koyu */
+.th-seg.off{opacity:.45;pointer-events:none}
+/* V103: Tema seçim sayfası */
+.sk-list{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.sk-opt{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border-radius:18px;background:var(--surface2);border:1.5px solid transparent;font-family:inherit;color:var(--text);text-align:left;cursor:pointer}
+.sk-opt.on{border-color:var(--accent)}
+.sk-opt.soon{cursor:default}
+.sk-sw{width:64px;height:64px;border-radius:14px;flex:none;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 8px;background:#0A0A0D;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.sk-sw b{font-weight:900;font-size:13px;line-height:1;color:#F2F1EB;letter-spacing:-.4px}
+.sk-sw i{font-style:normal}
+.sk-txt{flex:1;min-width:0}
+.sk-name{font-size:15px;font-weight:800}
+.sk-sub{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.35}
+.sk-state{font-size:11px;font-weight:800;white-space:nowrap;padding:5px 9px;border-radius:99px;background:var(--surface3);color:var(--muted)}
+.sk-opt.on .sk-state{background:var(--accent-dim);color:var(--accent)}
+.sk-note{font-size:12px;font-weight:600;color:var(--muted);line-height:1.5;margin-top:12px}
+/* V103: Ek temalar — html[data-skin="poster|siluet|gece"]. Hepsi koyu. Her temanın kuralları hazırlandıkça bu bloğa eklenir; Klasik görünüm bu bloktan etkilenmez. */
+html[data-skin]{color-scheme:dark}
+/* ── V103.1: POSTER · Özet. Dersler/onboarding dilinden: dev Montserrat 900, kelime altı renk bloğu, eğik çıkartma, karakter.
+   Kural: dev yazı yalnız açılışta; çıkartma rakamın üstüne binmez; aynı rakam iki kez görünmez (Kalan açılışta, kutularda gizli). ── */
+#pzHero,#pzFlow{display:none}
+html[data-skin] #pzHero,html[data-skin] #pzFlow{display:block}
+html[data-skin] #tab-ozet #monthlyRemainingCard,html[data-skin] #tab-ozet .sk-barcard{display:none}
+.pz-hero{position:relative;min-height:392px;margin:4px 0 14px}
+.pz-ph{font-size:52px;font-weight:900;line-height:.98;letter-spacing:-2.4px;color:var(--text);position:relative;z-index:2;font-variant-numeric:tabular-nums}
+.pz-hl{display:inline-block;background:#19E68C;color:#05130B;padding:0 .12em;margin:0 -.03em;border-radius:.14em;transform:rotate(-1.5deg)}
+.pz-hl.w{background:var(--text);color:#0A0A0D}
+.pz-hl.r{background:#FF4B5C;color:#fff}
+.pz-stk{position:absolute;left:var(--x);top:var(--y);padding:9px 14px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap;background:var(--b);color:var(--f);transform:rotate(var(--r));box-shadow:0 10px 24px -10px rgba(0,0,0,.6);z-index:3}
+.pz-mas{position:absolute;right:-6px;bottom:8px;width:148px;height:148px;z-index:1;pointer-events:none}
+.pz-mas svg{width:100%;height:100%;overflow:visible}
+.pz-line{position:absolute;left:0;bottom:22px;font-size:17px;font-weight:800;line-height:1.3;z-index:2;max-width:56%;color:var(--text)}
+.pz-sech{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
+.pz-sech h2{font-size:24px;font-weight:900;letter-spacing:-.8px;line-height:1.1;color:var(--text)}
+.pz-chip{font-size:12px;font-weight:800;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--surface3);border-radius:99px;padding:6px 11px;white-space:nowrap}
+.pz-card{background:var(--surface);border-radius:24px;padding:18px;margin-bottom:14px}
+.pz-lbl{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.pz-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
+.pz-row.f{border-top:0}
+.pz-row .n{flex:1;min-width:0;font-size:15px;font-weight:700;color:var(--text)}
+.pz-row small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+.pz-row .a{font-size:15px;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pz-btn{width:100%;height:44px;margin-top:12px;border:none;border-radius:99px;background:none;box-shadow:inset 0 0 0 2px var(--surface3);color:var(--text);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.pz-empty{font-size:13px;font-weight:700;color:var(--muted);line-height:1.5}
+/* mevcut Özet blokları Poster görünüşünde (hesapları ve yapıları aynı) */
+html[data-skin="poster"] #tab-ozet :is(.ozet-hero,.ozet-stat-card,.streak-card,.mf-card,.chart-card,.card){background:var(--surface);border-color:transparent;border-radius:24px;box-shadow:none}
+html[data-skin="poster"] #tab-ozet :is(.ozet-hero,.streak-card,.mf-card)::before,html[data-skin="poster"] #tab-ozet .streak-card::after,html[data-skin="poster"] #tab-ozet .mf-glow{display:none}
+html[data-skin="poster"] #tab-ozet .ozet-hero{text-align:left;padding:18px}
+html[data-skin="poster"] #tab-ozet .ozet-hero-label{font-size:12px;letter-spacing:.02em}
+html[data-skin="poster"] #tab-ozet .ozet-hero-balance{font-size:44px;color:var(--text)!important;letter-spacing:-2px}
+html[data-skin="poster"] #tab-ozet .ozet-hero-sub{font-size:14px}
+html[data-skin="poster"] #tab-ozet .ozet-stats-row{grid-template-columns:1fr 1fr 1fr}
+html[data-skin="poster"] #tab-ozet .ozet-stat-card:nth-child(3){display:none}
+html[data-skin="poster"] #tab-ozet .ozet-stat-card{text-align:left;padding:14px 9px 14px 11px;border-radius:20px;min-width:0}
+html[data-skin="poster"] #tab-ozet .ozet-stat-label{text-transform:none;letter-spacing:0;font-size:12px}
+html[data-skin="poster"] #tab-ozet .ozet-stat-val{font-size:clamp(13px,4.1vw,16px);font-weight:900;color:var(--text)!important;white-space:nowrap;letter-spacing:-.4px}
+html[data-skin="poster"] #tab-ozet .streak-count{background:none;-webkit-text-fill-color:#FFE97A;color:#FFE97A}
+html[data-skin="poster"] #tab-ozet .streak-flame-bg{background:#FFE97A;border-radius:16px;transform:rotate(-6deg)}
+html[data-skin="poster"] #tab-ozet .streak-flame{animation:none!important;filter:none!important;opacity:1!important;position:relative;z-index:1}
+html[data-skin="poster"] #tab-ozet .streak-flame svg{stroke:#0A0A0D!important}
+html[data-skin="poster"] #tab-ozet .streak-stat-box{background:var(--surface2);border-color:transparent;border-radius:14px}
+html[data-skin="poster"] #tab-ozet .day-dot{border-radius:9px;font-size:10px}
+html[data-skin="poster"] #tab-ozet .day-dot.green{background:#19E68C;border-color:#19E68C;color:#05130B}
+html[data-skin="poster"] #tab-ozet .day-dot.green.today{background:var(--text);border-color:var(--text);color:#0A0A0D;box-shadow:none;transform:rotate(-6deg)}
+html[data-skin="poster"] #tab-ozet .day-dot.red{background:var(--surface2);border-color:transparent;color:var(--muted)}
+html[data-skin="poster"] #tab-ozet .mf-over,html[data-skin="poster"] #tab-ozet .chart-card-title{font-size:22px!important;font-weight:900;letter-spacing:-.7px!important;text-transform:none;color:var(--text)}
+html[data-skin="poster"] #tab-ozet .mf-big{font-size:48px}
+html[data-skin="poster"] #tab-ozet .mf-seg{border-radius:7px}
+html[data-skin="poster"] #tab-ozet .mf-bar{height:22px}
+/* ── V103.2: POSTER · Cüzdan ── */
+html[data-skin="poster"] .pz-wcard{background:none!important;padding:0;animation:none!important;box-shadow:none;border-radius:24px}
+html[data-skin="poster"] .pz-wcard .wallet-hero-inner{background:var(--surface);border-radius:24px}
+html[data-skin="poster"] .pz-wcard .wallet-hero-inner::before{display:none}
+html[data-skin="poster"] .pz-wcard .hero-top{padding:20px 18px 18px;display:block}
+.pz-wmas{position:absolute;right:10px;top:12px;width:clamp(72px,23vw,96px);height:clamp(72px,23vw,96px);pointer-events:none;z-index:0}
+.pz-wmas svg{width:100%;height:100%;overflow:visible}
+.pz-wph{font-size:clamp(36px,11.6vw,48px);font-weight:900;line-height:.98;letter-spacing:-2px;color:var(--text);position:relative;z-index:1;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+.pz-wph.sm{font-size:clamp(30px,9.4vw,40px)}
+.pz-hl.y{background:#FFE97A;color:#0A0A0D}
+.pz-hl.m{background:var(--surface3);color:var(--muted)}
+.pz-wst{margin-top:14px;position:relative;z-index:1}
+.pz-istk{display:inline-block;padding:8px 13px;border-radius:99px;font-size:13px;font-weight:800;background:var(--b);color:var(--f);transform:rotate(-3deg);box-shadow:0 8px 20px -10px rgba(0,0,0,.7);max-width:100%;white-space:normal}
+.pz-wrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1}
+.pz-wk{font-size:12px;font-weight:800;color:var(--muted)}
+.pz-wv{font-size:22px;font-weight:900;letter-spacing:-.8px;line-height:1.1;margin-top:4px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:none!important;margin-bottom:0!important}
+.pz-ws{font-size:12px;font-weight:700;color:var(--muted);margin-top:3px}
+html[data-skin="poster"] .pz-wcard .hero-balance{text-shadow:none}
+html[data-skin="poster"] .bud-hero{border-color:transparent;border-radius:24px}
+html[data-skin="poster"] .bud-hero-ic{border-radius:13px;transform:rotate(-5deg)}
+html[data-skin="poster"] .bud-hero-tag{text-transform:none;letter-spacing:0;font-size:12px}
+html[data-skin="poster"] .bud-hero-badge{transform:rotate(-4deg);font-size:11px;padding:6px 11px}
+html[data-skin="poster"] .bud-hero-spent{font-size:44px;letter-spacing:-2px}
+html[data-skin="poster"] .bud-hero-bar{height:14px}
+html[data-skin="poster"] .hero-dot.active{background:#19E68C}
+html[data-skin="poster"] .hero-add{color:#19E68C;border-color:transparent;background:var(--surface)}
+html[data-skin="poster"] .insight-carousel{background:var(--surface)!important;border:none!important;border-radius:18px!important;box-shadow:none!important}
+html[data-skin="poster"] .insight-sweep{display:none}
+html[data-skin="poster"] .insight-title{font-size:13px;letter-spacing:-.1px}
+html[data-skin="poster"] .qa-btn{border-radius:99px;box-shadow:none;font-weight:800}
+html[data-skin="poster"] .qa-btn-expense{background:var(--text);color:#0A0A0D}
+html[data-skin="poster"] .qa-btn-income{background:none;color:var(--text);border:none;box-shadow:inset 0 0 0 2px var(--surface3)}
+html[data-skin="poster"] .sk-sectitle{font-size:24px!important;font-weight:900!important;letter-spacing:-.8px!important;text-transform:none!important;color:var(--text)!important}
+html[data-skin="poster"] .sk-link{text-decoration:none!important;box-shadow:inset 0 0 0 1.5px var(--surface3)!important;border-radius:99px!important;padding:6px 11px!important;font-size:12px!important;font-weight:800!important;color:var(--muted)!important}
+html[data-skin="poster"] .tx-date-label{align-items:flex-end;padding:18px 2px 8px}
+.pz-dl{display:flex;align-items:baseline;gap:8px}
+.pz-dl b{font-size:30px;font-weight:900;letter-spacing:-1.2px;line-height:1;color:var(--text)}
+.pz-dl i{font-style:normal;font-size:14px;font-weight:800;color:var(--muted)}
+html[data-skin="poster"] .tx-date-label .tx-date-total{font-size:13px;font-weight:800;color:var(--muted)!important}
+html[data-skin="poster"] .tx-items-wrap{background:var(--surface);border-radius:20px;padding:0 14px;gap:0}
+html[data-skin="poster"] .tx-item{background:none!important;border:none!important;border-top:1px solid rgba(255,255,255,.06)!important;border-radius:0;padding:12px 0}
+html[data-skin="poster"] .tx-item:first-child{border-top:none!important}
+html[data-skin="poster"] .tx-icon{background:var(--surface2)!important;border-radius:13px}
+html[data-skin="poster"] .tx-icon svg,html[data-skin="poster"] .tx-icon svg :not([stroke="none"]){stroke:var(--text)}
+html[data-skin="poster"] .tx-icon.income{background:#19E68C!important}
+html[data-skin="poster"] .tx-icon.income svg,html[data-skin="poster"] .tx-icon.income svg :not([stroke="none"]){stroke:#05130B}
+html[data-skin="poster"] .tx-desc{font-size:15px}
+html[data-skin="poster"] .tx-amount{font-size:15px;font-weight:900}
+html[data-skin="poster"] .tx-amount.income{color:#19E68C}
+/* ── V103.2: POSTER · genel (başlık, menü, kartlar, Aylık Plan, Hesap, sayfalar) ── */
+html[data-skin="poster"]{--accent:#19E68C;--accent-dim:rgba(25,230,140,.14);--accent-glow:rgba(25,230,140,.12)}
+html[data-skin="poster"] .app-logo{text-shadow:none;letter-spacing:.5px}
+html[data-skin="poster"] .pill-nav{border:none}
+html[data-skin="poster"] .tab-btn.active{background:#19E68C;border:none}
+html[data-skin="poster"] .tab-btn.active svg.icon-outline{stroke:#05130B}
+html[data-skin="poster"] .tab-btn.active .tab-btn-label{color:#05130B}
+html[data-skin="poster"] :is(.card,.collapsible-card,.backup-banner,.vac,.plan-preview-card,.year-hero-card){border-color:transparent!important;border-radius:24px;box-shadow:none}
+html[data-skin="poster"] .backup-banner{background:var(--surface)!important}
+html[data-skin="poster"] .collapse-title{font-size:20px;font-weight:900;letter-spacing:-.6px}
+html[data-skin="poster"] .collapse-icon-wrap{border-radius:13px;transform:rotate(-5deg);border-color:transparent}
+html[data-skin="poster"] :is(.rec-item,.paid-item,.debt-item,.goal-card,.year-stat,.year-hl-card,.year-cats-card,.year-ext-card,.dla-box,.debt-summary-box){border-color:transparent!important;border-radius:18px}
+html[data-skin="poster"] .rec-status-badge{transform:rotate(-4deg);font-size:11px;padding:4px 9px}
+html[data-skin="poster"] :is(.btn-ghost,.collapse-add-btn,.btn-sm,.freeze-btn,.cmp-entry){border-radius:99px!important}
+html[data-skin="poster"] .btn-primary{background:#19E68C;color:#05130B;box-shadow:none;border-radius:99px}
+html[data-skin="poster"] .goal-bar{height:8px;border-radius:8px}
+html[data-skin="poster"] .goal-bar-fill{border-radius:8px}
+html[data-skin="poster"] .monthly-tick-row{border-radius:16px}
+html[data-skin="poster"] .dla-box-l{text-transform:none;letter-spacing:0;font-size:12px}
+html[data-skin="poster"] .dla-box-v{font-size:22px}
+html[data-skin="poster"] .settings-group{background:var(--surface);border-color:transparent;border-radius:20px}
+html[data-skin="poster"] .settings-row-title{font-weight:800}
+html[data-skin="poster"] .settings-section-label{font-size:20px;font-weight:900;letter-spacing:-.6px;text-transform:none;color:var(--text);margin:18px 0 8px 2px}
+html[data-skin="poster"] :is(.add-sheet,.tx-sheet){border-radius:28px 28px 0 0}
+html[data-skin="poster"] :is(.add-sheet-title,.tx-sheet-title){font-size:22px;font-weight:900;letter-spacing:-.7px}
+html[data-skin="poster"] .tx-save-btn{border-radius:99px}
+html[data-skin="poster"] .sk-opt{border-radius:20px}
+html[data-skin="poster"] .year-nav > div:first-child{font-size:22px!important;font-weight:900!important;letter-spacing:-.7px!important}
+/* ══ V103.3: SİLUET (Stoic etkisi) — siyah zemin, yuvarlak karolar, Figtree, vurgu ters çevirme, renk yalnız para verisinde ══ */
+html[data-skin="siluet"]{--bg:#000;--surface:#1C1C1C;--surface2:#262626;--surface3:#333;--border:#2A2A2A;--text:#F3F3F1;--muted:#8E8E8E;--accent:#8FC79B;--accent-dim:rgba(143,199,155,.16);--accent-glow:rgba(143,199,155,.1);--danger:#E0644E;--danger-dim:rgba(224,100,78,.16);--warning:#E8C26A}
+html[data-skin="siluet"] body,html[data-skin="siluet"] #appWrap{background:#000}
+html[data-skin="siluet"] body,html[data-skin="siluet"] body *:not(svg):not(path){font-family:'Figtree','Montserrat',sans-serif!important}
+html[data-skin="siluet"] svg text{font-family:'Figtree','Montserrat',sans-serif!important}
+html[data-skin="siluet"] .app-logo{color:var(--text);text-shadow:none;letter-spacing:3px;font-size:17px}
+html[data-skin="siluet"] .nav-fade{background:linear-gradient(to bottom,transparent 0%,#000 60%)}
+html[data-skin="siluet"] .pill-nav{border:none;background:#262626}
+html[data-skin="siluet"] .tab-btn.active{background:var(--text);border:none}
+html[data-skin="siluet"] .tab-btn.active svg.icon-outline{stroke:#0B0B0B}
+html[data-skin="siluet"] .tab-btn.active .tab-btn-label{color:#0B0B0B}
+html[data-skin="siluet"] :is(.card,.collapsible-card,.backup-banner,.vac,.plan-preview-card,.year-hero-card,.ozet-hero,.ozet-stat-card,.streak-card,.mf-card,.chart-card,.bud-hero,.settings-group,.insight-carousel){background:var(--surface)!important;border-color:transparent!important;border-radius:22px!important;box-shadow:none!important}
+html[data-skin="siluet"] :is(.ozet-hero,.streak-card,.mf-card,.wallet-hero-inner)::before,html[data-skin="siluet"] .streak-card::after,html[data-skin="siluet"] :is(.mf-glow,.insight-sweep){display:none!important}
+html[data-skin="siluet"] :is(.rec-item,.paid-item,.debt-item,.goal-card,.year-stat,.year-hl-card,.year-cats-card,.year-ext-card,.dla-box,.debt-summary-box,.streak-stat-box,.tx-item){border-color:transparent!important;border-radius:18px!important}
+html[data-skin="siluet"] .sl-wcard{background:none!important;padding:0;animation:none!important;box-shadow:none}
+html[data-skin="siluet"] .sl-wcard .wallet-hero-inner{background:none}
+html[data-skin="siluet"] .sl-wcard .hero-top{padding:4px 2px 0;display:block}
+.sl-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sl-hello{font-size:34px;font-weight:800;letter-spacing:-.9px;line-height:1.05;color:var(--text)}
+.sl-date{font-size:15px;font-weight:500;color:var(--muted);margin-top:5px}
+.sl-mas{width:58px;height:58px;border-radius:99px;background:var(--text);flex:none;padding:6px;overflow:hidden}
+.sl-mas svg{width:100%;height:100%;filter:grayscale(1) brightness(.18) contrast(1.4)}
+html[data-skin="siluet"] .sl-wcard .hero-balwrap{display:block;text-align:center;margin-top:22px}
+.sl-lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.sl-big{font-size:clamp(40px,13vw,52px)!important;font-weight:800!important;letter-spacing:-1.6px!important;line-height:1!important;margin:6px 0 0!important;color:var(--text)!important;text-shadow:none!important}
+.sl-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.sl-tile{background:var(--surface);border-radius:22px;padding:15px 14px 16px;position:relative;min-height:138px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sl-tile.inv{background:var(--text)}.sl-tile.inv :is(.sl-tl,.sl-tv,.sl-ts){color:#0B0B0B!important}
+.sl-tl{font-size:15px;font-weight:700;color:var(--text);padding-right:46px;line-height:1.2}
+.sl-disc{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:99px;background:#000;color:var(--text);display:grid;place-items:center}
+.sl-disc svg{width:26px;height:26px}
+.sl-tv{font-size:clamp(20px,6.4vw,26px);font-weight:800;letter-spacing:-.6px;margin-top:30px;line-height:1;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sl-ts{font-size:13px;font-weight:500;color:var(--muted);margin-top:6px;line-height:1.3}
+html[data-skin="siluet"] .hero-dot.active{background:var(--text)}
+html[data-skin="siluet"] .hero-add{color:var(--text);border-color:transparent;background:var(--surface)}
+html[data-skin="siluet"] .qa-btn{border-radius:22px;box-shadow:none;font-weight:700;padding:17px 10px}
+html[data-skin="siluet"] .qa-btn-expense{background:var(--text);color:#0B0B0B}
+html[data-skin="siluet"] .qa-btn-income{background:var(--surface);color:var(--text);border:none}
+html[data-skin="siluet"] .insight-title{font-size:14px;font-weight:600}
+html[data-skin="siluet"] .sk-sectitle{font-size:26px!important;font-weight:800!important;letter-spacing:-.6px!important;text-transform:none!important;color:var(--text)!important}
+html[data-skin="siluet"] .sk-link{text-decoration:none!important;color:var(--muted)!important;font-size:15px!important;font-weight:600!important}
+html[data-skin="siluet"] .tx-date-label{align-items:baseline;padding:18px 4px 10px}
+html[data-skin="siluet"] .pz-dl b{font-size:26px;font-weight:800;letter-spacing:-.5px}
+html[data-skin="siluet"] .pz-dl i{font-size:15px;font-weight:600}
+html[data-skin="siluet"] .tx-date-label .tx-date-total{font-size:15px;font-weight:600;color:var(--muted)!important}
+html[data-skin="siluet"] .tx-item{background:var(--surface)!important;padding:11px 16px 11px 10px}
+html[data-skin="siluet"] .tx-icon{background:#000!important;border-radius:99px;width:42px;height:42px}
+html[data-skin="siluet"] .tx-icon svg,html[data-skin="siluet"] .tx-icon svg :not([stroke="none"]){stroke:var(--text)}
+html[data-skin="siluet"] .tx-desc{font-size:16px;font-weight:600}
+html[data-skin="siluet"] .tx-amount{font-size:16px;font-weight:700;color:var(--text)}
+html[data-skin="siluet"] .tx-amount.income{color:var(--accent)}
+html[data-skin="siluet"] .tx-card-badge{background:var(--surface2)!important;color:var(--muted)!important}
+html[data-skin="siluet"] .collapse-title{font-size:20px;font-weight:800}
+html[data-skin="siluet"] .collapse-icon-wrap{border-radius:99px;background:#000!important;border-color:transparent}
+html[data-skin="siluet"] :is(.btn-ghost,.collapse-add-btn,.btn-sm,.freeze-btn,.cmp-entry,.pz-btn){border-radius:99px!important}
+html[data-skin="siluet"] .btn-primary,html[data-skin="siluet"] .tx-save-btn{background:var(--text)!important;color:#0B0B0B!important;box-shadow:none!important;border-radius:22px!important}
+html[data-skin="siluet"] .rec-status-badge.paid,html[data-skin="siluet"] .paid{background:var(--text)!important;color:#0B0B0B!important}
+html[data-skin="siluet"] .settings-section-label{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+html[data-skin="siluet"] .settings-row-title{font-weight:700}
+html[data-skin="siluet"] :is(.add-sheet,.tx-sheet){border-radius:28px 28px 0 0;background:#141414}
+html[data-skin="siluet"] :is(.add-sheet-title,.tx-sheet-title){font-size:24px;font-weight:800}
+html[data-skin="siluet"] .sk-opt{border-radius:22px}
+html[data-skin="siluet"] .sk-opt.on{border-color:var(--text)}
+html[data-skin="siluet"] .ozet-hero{text-align:center}
+html[data-skin="siluet"] .ozet-hero-label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+html[data-skin="siluet"] .ozet-hero-balance{color:var(--text)!important;font-weight:800;letter-spacing:-1.6px}
+html[data-skin="siluet"] .ozet-stat-card{text-align:left;padding:14px}
+html[data-skin="siluet"] .ozet-stat-label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+html[data-skin="siluet"] .ozet-stat-val{font-size:20px;font-weight:800;color:var(--text)!important}
+html[data-skin="siluet"] .ozet-stat-card:nth-child(3) .ozet-stat-val{color:var(--accent)!important}
+html[data-skin="siluet"] .streak-count{background:none;-webkit-text-fill-color:var(--text);color:var(--text)}
+html[data-skin="siluet"] .streak-meta{color:var(--muted)}
+html[data-skin="siluet"] .streak-flame-bg{background:#000}
+html[data-skin="siluet"] .streak-flame{animation:none!important;filter:none!important;opacity:1!important;position:relative;z-index:1}
+html[data-skin="siluet"] .streak-flame svg{stroke:var(--text)!important}
+html[data-skin="siluet"] .day-dot{border-radius:99px;font-size:10px}
+html[data-skin="siluet"] .day-dot.green{background:var(--text);border-color:var(--text);color:#0B0B0B}
+html[data-skin="siluet"] .day-dot.green.today{background:var(--accent);border-color:var(--accent);color:#0B0B0B;box-shadow:none}
+html[data-skin="siluet"] .day-dot.red{background:none;border-color:#5C5C5C;color:var(--muted)}
+html[data-skin="siluet"] :is(.mf-over,.chart-card-title){font-size:20px!important;font-weight:800;letter-spacing:-.5px!important;text-transform:none;color:var(--text)}
+html[data-skin="siluet"] .mf-big{color:var(--accent)!important}
+.sl-oz{text-align:center;margin:6px 0 18px}
+.sl-ozk{font-size:15px;font-weight:600;color:var(--muted);margin-top:12px}.sl-ozk b{color:var(--text)}
+html[data-skin="siluet"] :is(.pz-sech h2){font-size:24px;font-weight:800;letter-spacing:-.5px}
+html[data-skin="siluet"] .pz-chip{box-shadow:none;background:var(--surface2);font-weight:600}
+html[data-skin="siluet"] .pz-card{border-radius:22px}
+html[data-skin="siluet"] .pz-row .a{font-weight:700}
+/* ══ V103.5: SİLUET · Stoic çizimine göre + iç sayfalar ══ */
+.sk-ptitle,.sk-ic{display:none}
+html[data-skin="siluet"] .sk-hide{display:none!important}
+html[data-skin="siluet"] .sk-ptitle{display:block;text-align:center;margin:4px 0 18px}
+html[data-skin="siluet"] .sk-ptitle b{display:block;font-size:34px;font-weight:800;letter-spacing:-.9px;line-height:1.05;color:var(--text)}
+html[data-skin="siluet"] .sk-ptitle span{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:5px}
+html[data-skin="siluet"] .sl-head{display:block;text-align:center}
+html[data-skin="siluet"] .sl-wcard .hero-balwrap{margin-top:20px}
+.sl-fbmas{display:none}
+html[data-skin="siluet"] .sl-fbmas{display:block;width:52px;height:52px;border-radius:99px;background:#000;flex:none;padding:6px;margin-left:10px;overflow:hidden}
+html[data-skin="siluet"] .sl-fbmas svg{width:100%;height:100%;filter:grayscale(1) brightness(1.7) contrast(1.1)}
+html[data-skin="siluet"] .insight-carousel{display:flex!important;align-items:center;min-height:72px;padding:0}
+html[data-skin="siluet"] .insight-card{height:auto;min-height:60px;flex:1}
+html[data-skin="siluet"] .insight-icon{display:none}
+html[data-skin="siluet"] .insight-title{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;font-size:15px!important;color:var(--text)!important}
+html[data-skin="siluet"] .insight-title em{color:var(--muted)}
+/* tarih sütunu */
+.sl-dg{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.sl-dcol{width:58px;flex:none;padding-top:10px;line-height:1.1}
+.sl-dcol b{display:block;font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(--text)}
+.sl-dcol i{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--text);margin-top:3px}
+.sl-dcol s{display:block;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+html[data-skin="siluet"] .sl-dg .tx-items-wrap{flex:1;min-width:0;gap:0;background:none}
+html[data-skin="siluet"] .sl-dg .tx-item{background:none!important;border-radius:0!important;border-bottom:1px solid #262626!important;padding:12px 2px!important}
+html[data-skin="siluet"] .sl-dg .tx-item:last-child{border-bottom:none!important}
+html[data-skin="siluet"] .sl-dg .tx-icon{width:38px;height:38px;background:none!important;box-shadow:inset 0 0 0 1.5px #333}
+/* Net akış */
+.sl-nf{background:var(--surface);border-radius:22px;padding:18px 18px 14px;margin:20px 0 14px}
+.sl-nfh{display:flex;justify-content:space-between;align-items:baseline}.sl-nfh b{font-size:20px;font-weight:800;color:var(--text)}.sl-nfh span{font-size:13px;font-weight:600;color:var(--muted)}
+.sl-nfl{font-size:13px;font-weight:600;color:var(--muted);margin-top:16px}
+.sl-nfb{font-size:36px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;margin-top:4px;color:var(--text);font-variant-numeric:tabular-nums}
+.sl-nfs{font-size:13px;font-weight:600;color:var(--muted);margin-top:5px}
+.sl-nfh2{font-size:12px;font-weight:500;color:var(--muted);text-align:center;margin-top:12px}
+/* Hesap: her satır ayrı karo, solda simge dairesi */
+html[data-skin="siluet"] .settings-group{background:none!important;border:none!important;display:flex;flex-direction:column;gap:6px;overflow:visible}
+html[data-skin="siluet"] .settings-row{background:var(--surface);border-radius:22px;border:none!important;padding:12px 16px 12px 12px}
+html[data-skin="siluet"] .sk-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:99px;background:#000;color:var(--text);flex:none}
+html[data-skin="siluet"] .sk-ic svg{width:20px;height:20px}
+html[data-skin="siluet"] .settings-row-left{flex:1;min-width:0}
+html[data-skin="siluet"] .settings-row-title{font-size:17px!important}
+html[data-skin="siluet"] .settings-row-sub{font-size:13px}
+html[data-skin="siluet"] .danger-row .sk-ic{color:var(--danger)}
+html[data-skin="siluet"] .th-seg{background:#000;border:none}
+html[data-skin="siluet"] .th-seg button.on{background:var(--text);color:#0B0B0B}
+/* Özet: yedek bandı ters (beyaz), seri karosu */
+html[data-skin="siluet"] .backup-banner{background:var(--text)!important;color:#0B0B0B!important}
+html[data-skin="siluet"] .backup-banner *{color:#0B0B0B!important}
+html[data-skin="siluet"] .backup-banner-icon{background:#0B0B0B!important}
+html[data-skin="siluet"] .backup-banner-icon svg{stroke:#F3F3F1!important}
+html[data-skin="siluet"] .backup-banner-btn{background:#0B0B0B!important;color:#F3F3F1!important;border-radius:99px!important}
+html[data-skin="siluet"] .backup-banner-btn *{color:#F3F3F1!important}
+html[data-skin="siluet"] .streak-flame-wrap{order:3}html[data-skin="siluet"] .streak-ach{order:2;align-self:center}
+html[data-skin="siluet"] .streak-count{font-size:56px!important;font-weight:800}
+html[data-skin="siluet"] .streak-count::after{content:'.'}
+html[data-skin="siluet"] .streak-flame-wrap{width:64px;height:64px}
+html[data-skin="siluet"] .streak-flame-bg{border-radius:99px}
+html[data-skin="siluet"] .ach-pill{background:none!important;border-color:#333!important;color:var(--text)!important}
+html[data-skin="siluet"] .freeze-shield{border-radius:99px;background:#000!important;border-color:transparent!important}
+html[data-skin="siluet"] .freeze-btn{background:var(--text)!important;color:#0B0B0B!important;border:none!important}
+html[data-skin="siluet"] .freeze-btn *{color:#0B0B0B!important;stroke:#0B0B0B!important}
+/* formlar ve sayfalar */
+html[data-skin="siluet"] .cat-grid > *{background:var(--surface2)!important;border-color:transparent!important;border-radius:20px!important}
+html[data-skin="siluet"] .cat-grid > * > :first-child{background:#000!important;border-radius:99px!important}
+html[data-skin="siluet"] .cat-grid svg,html[data-skin="siluet"] .cat-grid svg :not([stroke="none"]){stroke:var(--text)!important}
+html[data-skin="siluet"] .cat-grid > .selected,html[data-skin="siluet"] .cat-grid > .active{background:var(--text)!important;color:#0B0B0B!important}
+html[data-skin="siluet"] :is(.form-input,.form-select,.ai-input,.settings-inline-input,.tx-opt-desc-input){border-radius:16px!important}
+html[data-skin="siluet"] :is(.form-input,.form-select,.ai-input):focus{border-color:var(--text)!important;box-shadow:none!important}
+html[data-skin="siluet"] :is(.form-label,.add-sheet label,.tx-opt-label){text-transform:none!important;letter-spacing:0!important}
+html[data-skin="siluet"] .confirm-box{background:#141414!important;border-radius:28px 28px 0 0!important}
+html[data-skin="siluet"] .confirm-icon-wrap{background:#000!important;border:none!important;border-radius:99px!important}
+html[data-skin="siluet"] .confirm-icon-wrap svg{stroke:var(--text)!important}
+html[data-skin="siluet"] .confirm-btn-ok{background:var(--text)!important;color:#0B0B0B!important;box-shadow:none!important;border-radius:22px!important}
+html[data-skin="siluet"] .confirm-btn-cancel{border-radius:22px!important;background:var(--surface2)!important}
+html[data-skin="siluet"] .vac{border:none!important}
+html[data-skin="siluet"] .vac-go,html[data-skin="siluet"] .vac [style*="#B18CFF"],html[data-skin="siluet"] .vac [style*="B18CFF"]{color:var(--text)!important}
+html[data-skin="siluet"] [class*="vask"] :is(button[class*="pri"],.va-btn,[class*="-go"]){background:var(--text)!important;color:#0B0B0B!important;border-radius:22px!important}
+html[data-skin="siluet"] :is(.vac,[class*="vask"]) svg[class*="spark"],html[data-skin="siluet"] .vac-k svg{display:none}
+/* Finansal Analiz ve analiz sayfaları: tek renk, karolar */
+html[data-skin="siluet"] :is(#tab-plan,#nxSheet,#cmpOverlay,#statsPage,#vaOverlay) *{--c:var(--text)!important;--vm-acc:var(--text)!important;--glow:transparent!important}
+html[data-skin="siluet"] :is(.plan-char-card,.nx-top,.nx-act,.nx-tile,.nx-road,.nx-next,.nx-door,.nx-full){background:var(--surface)!important;border-color:transparent!important;box-shadow:none!important;border-radius:22px!important}
+html[data-skin="siluet"] :is(.plan-char-gradient,.plan-char-gradient::before){background:var(--surface)!important}
+html[data-skin="siluet"] .plan-char-gradient::before{display:none}
+html[data-skin="siluet"] .plan-char-bigname{color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;background:none!important}
+html[data-skin="siluet"] .vm-plan-avatar{filter:grayscale(1) brightness(1.6) contrast(1.1)}
+html[data-skin="siluet"] .nx-big,html[data-skin="siluet"] .nx-act-v{color:var(--accent)!important}
+html[data-skin="siluet"] .nx-act-btn{background:var(--text)!important;color:#0B0B0B!important;box-shadow:none!important;border-radius:22px!important}
+html[data-skin="siluet"] .nx-label{color:var(--muted)!important}
+html[data-skin="siluet"] .nx-label :is(i,span[class*="dot"]){background:var(--text)!important}
+html[data-skin="siluet"] .nx-simg{filter:grayscale(1)}
+html[data-skin="siluet"] .fl-entry{background:var(--surface)!important;border:none!important;box-shadow:none!important;border-radius:22px!important}
+html[data-skin="siluet"] .fl-eemo{background:#000!important;border-radius:99px!important}
+html[data-skin="siluet"] .fl-eemo svg{stroke:var(--text)!important}
+html[data-skin="siluet"] .fl-ego{background:var(--text)!important;color:#0B0B0B!important}
+/* Dersler kütüphanesi: karolar, simge sağda dairede, 'sana özel' ters */
+html[data-skin="siluet"] .fl-lib{background:#000!important}
+html[data-skin="siluet"] .fl-tip{background:#1C1C1C!important;border:none!important;border-radius:22px!important;flex-direction:row-reverse}
+html[data-skin="siluet"] .fl-emo{background:#000!important;border-radius:99px!important;width:54px!important;height:54px!important}
+html[data-skin="siluet"] .fl-emo svg{stroke:#F3F3F1!important}
+html[data-skin="siluet"] .fl-go,html[data-skin="siluet"] .fl-badge{display:none!important}
+html[data-skin="siluet"] .fl-tip.fl-rec{background:#F3F3F1!important}
+html[data-skin="siluet"] .fl-tip.fl-rec *{color:#0B0B0B!important}
+html[data-skin="siluet"] .fl-tip.fl-rec .fl-emo{background:#0B0B0B!important}
+html[data-skin="siluet"] .fl-tip.fl-rec .fl-emo svg{stroke:#F3F3F1!important}
+html[data-skin="siluet"] .fl-tip.fl-rec .fl-recb,html[data-skin="siluet"] .fl-recb{background:#0B0B0B!important;color:#F3F3F1!important}
+html[data-skin="siluet"] .fl-sect,html[data-skin="siluet"] .fl-lib [class*="kick"]{color:#8E8E8E!important}
+/* Ders sayfaları: kâğıt beyazı sayfa, siyah yazı, siyah çıkartmalar, tek renk karakter */
+html[data-skin="siluet"] #flOverlay{--fl-block:#F3F3F1!important;--fl-bink:#0B0B0B!important;--fl-hl:#0B0B0B!important;--fl-hlfg:#F3F3F1!important;--fl-accent:#8E8E8E!important;--fl-lesson:#F3F3F1!important}
+html[data-skin="siluet"] #flOverlay .fl-stk{--bg:#0B0B0B!important;--fg:#F3F3F1!important}
+html[data-skin="siluet"] #flOverlay .fl-mascot svg,html[data-skin="siluet"] #flOverlay [class*="mascot"] svg{filter:grayscale(1) contrast(1.1)}
+html[data-skin="siluet"] #flOverlay .fl-doodle{filter:grayscale(1) brightness(.2)}
+/* Siluet · Aylık Plan grafiği (beyaz çizgi, yeşil dolgu; limit üstü kırmızı kalır) ve rozetler; VAULT'a Sor */
+html[data-skin="siluet"] #dlSpentLine{stroke:var(--text)}
+html[data-skin="siluet"] #dlg stop{stop-color:#8FC79B}
+html[data-skin="siluet"] #dlDot{fill:var(--text)}
+html[data-skin="siluet"] #dailyLimitBox [style*="border-radius:20px;background:rgba(45,184,102"],html[data-skin="siluet"] #dailyLimitBox [style*="border-radius:20px;background:rgba(255,69,58"]{background:#000!important;border-color:transparent!important}
+html[data-skin="siluet"] #dailyLimitBox [style*="border-radius:20px;background:rgba(255,69,58"] span{color:var(--text)!important}
+html[data-skin="siluet"] .aiw{border:none!important;border-radius:22px!important;box-shadow:none!important}
+html[data-skin="siluet"] .aiw-over{color:var(--muted)!important}
+html[data-skin="siluet"] .aiw-over svg{display:none}
+html[data-skin="siluet"] .aiw-btn{background:var(--text)!important;color:#0B0B0B!important;border-radius:22px!important}
+html[data-skin="siluet"] .vaq-chip{border:none!important;border-radius:18px!important}
+html[data-skin="siluet"] .collapse-icon-wrap svg,html[data-skin="siluet"] .collapse-icon-wrap svg :not([stroke="none"]){stroke:var(--text)!important}
+html[data-skin="siluet"] :is(.rec-icon,.goal-emoji-wrap){background:#000!important;border-radius:99px!important}
+html[data-skin="siluet"] :is(.rec-icon,.goal-emoji-wrap) svg,html[data-skin="siluet"] :is(.rec-icon,.goal-emoji-wrap) svg :not([stroke="none"]){stroke:var(--text)!important}
+html[data-skin="siluet"] .rec-item.paid-item,html[data-skin="siluet"] .paid-item{opacity:.72}
+html[data-skin="siluet"] :is(.rec-item,.paid-item,.debt-item){border-left:none!important;background:var(--surface2)!important}
+html[data-skin="siluet"] :is(.rec-item,.paid-item,.debt-item)::before{display:none!important}
+html[data-skin="siluet"] .freeze-shield svg{stroke:var(--text)!important}
+html[data-skin="siluet"] #statsPage{background:#141414!important}
+html[data-skin="siluet"] .bgt-stage::before{display:none}
+html[data-skin="siluet"] .bgt-badge{color:var(--text)!important;background:#000!important;border:none!important}
+html[data-skin="siluet"] .bgt-pv{background:var(--surface2)!important;border:none!important}
+html[data-skin="siluet"] .ach-badge{background:var(--surface)!important;border:none!important;border-radius:22px!important}
+html[data-skin="siluet"] .ach-badge-ic{background:#000!important;border-radius:99px!important}
+html[data-skin="siluet"] .ach-badge-ic svg,html[data-skin="siluet"] .ach-badge-ic svg :not([stroke="none"]){stroke:var(--text)!important}
+html[data-skin="siluet"] .ach-badge:not(.locked) .ach-badge-ic{background:var(--text)!important}
+html[data-skin="siluet"] .ach-badge:not(.locked) .ach-badge-ic svg,html[data-skin="siluet"] .ach-badge:not(.locked) .ach-badge-ic svg :not([stroke="none"]){stroke:#0B0B0B!important}
+/* Siluet · renk disiplini: ana ekranlarda tek renk yeşil (para), iç sayfalarda ve analizde tam tek renk (Stoic). Grafikler gri tonlarda okunur. */
+html[data-skin="siluet"]{--warning:#D6D3CA;--blue:#D6D3CA;--purple:#D6D3CA;--danger:#E0644E}
+html[data-skin="siluet"] :is(#nxSheet .add-sheet-body,#nxSheet .nx-sheet-b,#cmpPage,#achSheet,#statsPage,#mcOverlay,#tab-plan,#financialAdviceBox,#debtSummaryCard,#wishSummaryCard,.bgt-stage,.fl-hint2,#flOverlay .fl-gfx,#flOverlay .fl-res,#historyOverlay .hist-filters){filter:grayscale(1)}
+html[data-skin="siluet"] #tab-ozet :is(.card:has(.year-nav),.chart-card:has(#doughnutChart)){filter:grayscale(1)}
+html[data-skin="siluet"] #tab-ozet .card:has(.year-nav) :is(.year-hero-card,.year-stat,.year-hl-card,.year-cats-card,.year-ext-card){background:var(--surface2)!important}
+html[data-skin="siluet"] .streak-stat-val{color:var(--text)!important}
+html[data-skin="siluet"] .streak-stat-box:nth-child(2) .streak-stat-val{color:var(--accent)!important}
+html[data-skin="siluet"] .goal-bar-fill{background:var(--text)!important}
+html[data-skin="siluet"] .monthly-tick-row{border-color:rgba(143,199,155,.4)!important;background:rgba(143,199,155,.08)!important}
+html[data-skin="siluet"] :is(#catListExpense,#catListIncome) *{color:var(--text)!important}
+html[data-skin="siluet"] :is(#catListExpense,#catListIncome) svg,html[data-skin="siluet"] :is(#catListExpense,#catListIncome) svg :not([stroke="none"]){stroke:var(--text)!important}
+html[data-skin="siluet"] :is(#catTabExpense,#catTabIncome).active{background:var(--text)!important;color:#0B0B0B!important}
+html[data-skin="siluet"] .bgt-intro-h em{color:var(--accent)!important}
+html[data-skin="siluet"] :is(.bgt-intro-body,.bgt-stage) [class*="-ic"] svg :not([stroke="none"]){stroke:var(--text)!important}
+html[data-skin="siluet"] #flOverlay .fl-cta{background:#F3F3F1!important;color:#0B0B0B!important;box-shadow:none!important}
+html[data-skin="siluet"] #flOverlay.fl-on-color .fl-cta{background:#0B0B0B!important;color:#F3F3F1!important}
+html[data-skin="siluet"] .bud-hero{filter:grayscale(1)}
+html[data-skin="siluet"] #flOverlay:not(.fl-on-color){--fl-hl:#F3F3F1!important;--fl-hlfg:#0B0B0B!important}
+html[data-skin="siluet"] .ozet-stat-card:nth-child(2) .ozet-stat-val{color:var(--text)!important}
+html[data-skin="siluet"] :is(.mc-overlay,#mcOverlay) [class*="grade"],html[data-skin="siluet"] #mcOverlay *{--c:var(--text)!important}
+/* ══ V103.3: GECE (Co–Star etkisi) — gece kâğıdı + silik perspektif, serif konuşur, daktilo ölçer, renk yok, ters etiket ══ */
+html[data-skin="gece"]{--bg:#0D0D0C;--surface:#151514;--surface2:#1C1C1A;--surface3:#262624;--border:#262624;--text:#E8E6E1;--muted:#8C8A85;--accent:#E8E6E1;--accent-dim:rgba(232,230,225,.10);--accent-glow:rgba(232,230,225,.06);--danger:#D2694F;--danger-dim:rgba(210,105,79,.14);--warning:#CDBA8C}
+html[data-skin="gece"] body,html[data-skin="gece"] #appWrap{background-color:#0D0D0C}
+html[data-skin="gece"] #appWrap{background-image:linear-gradient(rgba(232,230,225,.035) 1px,transparent 1px);background-size:100% 44px;background-attachment:local}
+html[data-skin="gece"] :is(#appWrap,.add-sheet,.tx-sheet) :is(div,span,b,button,input,select,textarea,label,small,i,em,strong,a,p,h1,h2,h3,text){font-family:'Gilda Display',Georgia,serif!important;font-weight:400!important;letter-spacing:0!important}
+html[data-skin="gece"] :is(.gc-m,.gc-tag,.ozet-hero-label,.ozet-stat-label,.collapse-sub,.settings-section-label,.pz-lbl,.pz-chip,.tx-date-total,.tab-btn-label,.rec-status-badge,.sk-state,.sk-link,.sk-axis,.dla-box-l,.streak-stat-lbl,.mf-p,.year-nav-label,.tx-card-badge,.hero-dot){font-family:'Fragment Mono',ui-monospace,monospace!important;text-transform:uppercase!important;letter-spacing:.08em!important;font-size:11px!important}
+html[data-skin="gece"] .app-logo{font-family:'Fragment Mono',monospace;font-size:13px;letter-spacing:.24em;color:var(--text);text-shadow:none;font-weight:400}
+html[data-skin="gece"] .nav-fade{background:linear-gradient(to bottom,transparent 0%,#0D0D0C 60%)}
+html[data-skin="gece"] .pill-nav{border:1px solid var(--border);background:#0D0D0C;box-shadow:none;border-radius:4px}
+html[data-skin="gece"] .tab-btn{border-radius:2px}
+html[data-skin="gece"] .tab-btn.active{background:var(--text);border:none}
+html[data-skin="gece"] .tab-btn.active svg.icon-outline{stroke:#0D0D0C;stroke-width:1.6}
+html[data-skin="gece"] .tab-btn svg.icon-outline{stroke-width:1.3}
+html[data-skin="gece"] .tab-btn.active .tab-btn-label{color:#0D0D0C}
+html[data-skin="gece"] :is(.card,.collapsible-card,.backup-banner,.vac,.plan-preview-card,.year-hero-card,.ozet-hero,.ozet-stat-card,.streak-card,.mf-card,.chart-card,.bud-hero,.settings-group,.insight-carousel,.pz-card){background:var(--surface)!important;border:1px solid var(--border)!important;border-radius:3px!important;box-shadow:none!important}
+html[data-skin="gece"] :is(.ozet-hero,.streak-card,.mf-card,.wallet-hero-inner)::before,html[data-skin="gece"] .streak-card::after,html[data-skin="gece"] :is(.mf-glow,.insight-sweep){display:none!important}
+html[data-skin="gece"] :is(.rec-item,.paid-item,.debt-item,.goal-card,.year-stat,.year-hl-card,.year-cats-card,.year-ext-card,.dla-box,.debt-summary-box,.streak-stat-box){border-radius:2px!important;border-color:var(--border)!important;background:transparent!important}
+html[data-skin="gece"] .gc-wcard{background:none!important;padding:0;animation:none!important;box-shadow:none}
+html[data-skin="gece"] .gc-wcard .wallet-hero-inner{background:none}
+html[data-skin="gece"] .gc-wcard .hero-top{padding:6px 0 0;display:block}
+.gc-c{text-align:center}
+html[data-skin="gece"] .gc-m{color:var(--muted)}
+.gc-say{font-size:31px;line-height:1.12;text-align:center;color:var(--text);margin-top:12px}
+.gc-por{display:flex;justify-content:center;margin:18px 0 4px}
+.gc-mas{width:96px;height:96px;border-radius:99px;border:1px solid var(--border);background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(232,230,225,.07) 14px 15px),var(--surface);padding:12px;overflow:hidden}
+.gc-mas svg{width:100%;height:100%;filter:grayscale(1) brightness(1.25) contrast(.9)}
+.gc-big{font-size:clamp(46px,16vw,64px)!important;line-height:1!important;margin:8px 0 0!important;color:var(--text)!important;text-shadow:none!important;font-variant-numeric:tabular-nums}
+.gc-dd{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.gc-v{font-size:clamp(24px,8vw,32px);line-height:1;margin-top:8px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gc-s{font-size:clamp(13px,4vw,16px);color:var(--muted);margin-top:4px;line-height:1.25;padding:0 6px;white-space:normal}
+.gc-tag{display:inline-block;background:var(--text);color:#0D0D0C!important;padding:4px 7px 3px}
+html[data-skin="gece"] .hero-dot{border-radius:0;height:4px}
+html[data-skin="gece"] .hero-dot.active{background:var(--text)}
+html[data-skin="gece"] .hero-add{color:var(--text);border:1px solid var(--border);border-radius:2px;background:none}
+html[data-skin="gece"] .qa-btn{border-radius:2px;box-shadow:none;border:1px solid var(--text);font-family:'Fragment Mono',monospace!important;text-transform:uppercase;letter-spacing:.12em!important;font-size:13px}
+html[data-skin="gece"] .qa-btn-expense{background:var(--text);color:#0D0D0C}
+html[data-skin="gece"] .qa-btn-income{background:none;color:var(--text)}
+html[data-skin="gece"] .insight-title{font-size:15px;color:var(--text)!important;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+html[data-skin="gece"] .insight-icon svg{stroke:var(--muted)!important}
+html[data-skin="gece"] .sk-sectitle{font-size:32px!important;text-transform:none!important;color:var(--text)!important}
+html[data-skin="gece"] .sk-link{text-decoration:none!important;color:var(--muted)!important}
+html[data-skin="gece"] .tx-date-label{border-bottom:1px solid var(--border);padding:16px 0 8px;margin-bottom:0}
+html[data-skin="gece"] .pz-dl{gap:6px}
+html[data-skin="gece"] .pz-dl b,html[data-skin="gece"] .pz-dl i{font-size:21px;color:var(--text);font-style:normal}
+html[data-skin="gece"] .tx-items-wrap{gap:0}
+html[data-skin="gece"] .tx-item{background:none!important;border:none!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;padding:13px 0}
+html[data-skin="gece"] .tx-icon{background:none!important;width:28px;height:28px}
+html[data-skin="gece"] .tx-icon svg,html[data-skin="gece"] .tx-icon svg :not([stroke="none"]){stroke:var(--muted);stroke-width:1.2}
+html[data-skin="gece"] .tx-desc{font-family:'Fragment Mono',monospace!important;text-transform:uppercase;letter-spacing:.08em!important;font-size:12px}
+html[data-skin="gece"] .tx-amount,html[data-skin="gece"] .tx-amount.income{font-family:'Fragment Mono',monospace!important;font-size:14px;color:var(--text)}
+html[data-skin="gece"] .collapse-title{font-size:24px}
+html[data-skin="gece"] .collapse-icon-wrap{border-radius:2px;background:none!important;border:1px solid var(--border)}
+html[data-skin="gece"] :is(.btn,.btn-ghost,.collapse-add-btn,.btn-sm,.freeze-btn,.cmp-entry,.pz-btn,.tx-save-btn,.btn-primary){border-radius:2px!important;box-shadow:none!important}
+html[data-skin="gece"] :is(.btn-primary,.tx-save-btn){background:var(--text)!important;color:#0D0D0C!important}
+html[data-skin="gece"] .rec-status-badge{border-radius:0;background:var(--text)!important;color:#0D0D0C!important}
+html[data-skin="gece"] .settings-row-title{font-size:18px}
+html[data-skin="gece"] :is(.add-sheet,.tx-sheet){border-radius:4px 4px 0 0;background:#121211}
+html[data-skin="gece"] :is(.add-sheet-title,.tx-sheet-title){font-size:26px}
+html[data-skin="gece"] .sk-opt{border-radius:3px}
+html[data-skin="gece"] .sk-opt.on{border-color:var(--text)}
+html[data-skin="gece"] .ozet-hero{text-align:center}
+html[data-skin="gece"] .ozet-hero-balance{color:var(--text)!important;font-size:56px}
+html[data-skin="gece"] .ozet-stat-card{text-align:center}
+html[data-skin="gece"] .ozet-stat-val{font-size:clamp(17px,5.4vw,24px);color:var(--text)!important;white-space:nowrap}
+html[data-skin="gece"] #tab-ozet .ozet-stats-row{grid-template-columns:1fr 1fr 1fr}
+html[data-skin="gece"] #tab-ozet .ozet-stat-card:nth-child(3){display:none}
+html[data-skin="gece"] #tab-ozet .ozet-stat-card{padding:14px 6px;min-width:0}
+html[data-skin="gece"] .streak-count{background:none;-webkit-text-fill-color:var(--text);color:var(--text);font-size:64px}
+html[data-skin="gece"] .streak-meta{color:var(--muted);font-size:20px}
+html[data-skin="gece"] .streak-flame-wrap{display:none}
+html[data-skin="gece"] .day-dot{border-radius:0;font-size:10px}
+html[data-skin="gece"] .day-dot.green{background:var(--text);border-color:var(--text);color:#0D0D0C}
+html[data-skin="gece"] .day-dot.green.today{background:none;border:1px solid var(--text);color:var(--text);box-shadow:none}
+html[data-skin="gece"] .day-dot.red{background:none;border:1px dashed #5A5955;color:var(--muted)}
+html[data-skin="gece"] :is(.mf-over,.chart-card-title){font-size:26px!important;text-transform:none;color:var(--text)}
+html[data-skin="gece"] .mf-big{color:var(--text)!important}
+html[data-skin="gece"] .mf-seg{border-radius:0}
+.gc-oz{margin:4px 0 20px}
+html[data-skin="gece"] .pz-sech h2{font-size:30px}
+html[data-skin="gece"] .pz-chip{box-shadow:none;border:1px solid var(--border);border-radius:0}
+html[data-skin="gece"] .pz-row .n{font-size:20px}
+html[data-skin="gece"] .pz-row .a{font-family:'Fragment Mono',monospace!important;font-size:13px;color:var(--text)!important}
+html[data-skin="gece"] .pz-row .a small,html[data-skin="gece"] .pz-row .n small{font-family:'Fragment Mono',monospace!important;font-size:11px;text-transform:uppercase;letter-spacing:.06em!important}
 </style>
 </head>
 <body>
@@ -3053,9 +3532,9 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
   </div>
 
   <div id="txSection" style="margin-top:14px;padding:0;border-radius:var(--radius)">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 0 10px">
-      <span style="font-size:11px;font-weight:800;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.8px">Son İşlemler</span>
-      <button onclick="openHistory()" style="background:none;border:none;color:rgba(255,255,255,.55);font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer;font-family:'Montserrat',sans-serif">Tümünü Gör</button>
+    <div class="sk-sechead" style="display:flex;align-items:center;justify-content:space-between;padding:22px 0 10px">
+      <span class="sk-sectitle" style="font-size:11px;font-weight:800;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.8px">Son İşlemler</span>
+      <button class="sk-link" onclick="openHistory()" style="background:none;border:none;color:rgba(255,255,255,.55);font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer;font-family:'Montserrat',sans-serif">Tümünü Gör</button>
     </div>
     <div id="txListWrap" style="padding:0 0 14px">
       <div id="txList"></div>
@@ -3065,6 +3544,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
 
 <!-- TAB: GİDERLER -->
 <div class="tab-content" id="tab-sabit">
+  <div class="sk-ptitle"><b>Aylık Plan</b><span class="sk-pmonth"></span></div>
   <div id="dailyLimitBox"></div>
 
   <div id="sabitSectionsContainer" style="margin-top:28px">
@@ -3216,6 +3696,9 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
 
 <!-- TAB: ÖZET -->
 <div class="tab-content" id="tab-ozet">
+  <div class="sk-ptitle"><b>Özet</b><span class="sk-pmonth"></span></div>
+  <!-- V103.1: Poster teması açılışı (yalnız Poster'de görünür) -->
+  <div id="pzHero"></div>
   <!-- V69.2: Yedek hatırlatıcı bandı -->
   <div id="backupBanner"></div>
   <div class="ozet-hero">
@@ -3257,6 +3740,9 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
     <div id="doughnutLegend" style="margin-top:14px"></div>
   </div>
 
+  <!-- V103.1: Poster teması · Gelir & Gider (Aylık Kalan ile birleşik; yalnız Poster'de görünür) -->
+  <div id="pzFlow"></div>
+
   <!-- Aylık Kalan Geçmişi -->
   <div class="chart-card" id="monthlyRemainingCard">
     <div class="chart-card-header">
@@ -3268,7 +3754,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
   </div>
 
   <!-- Gelir / Gider Bar -->
-  <div class="chart-card">
+  <div class="chart-card sk-barcard">
     <div class="chart-card-header">
       <span class="chart-card-title" style="font-size:15px;letter-spacing:-.3px">Gelir & Gider</span>
       <span class="chart-card-sub">Son 6 ay</span>
@@ -3419,12 +3905,14 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
 <div class="tab-content" id="tab-ayarlar">
   <div class="settings-tab">
 
-    <div style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-.3px;margin-bottom:4px">Hesap</div>
-    <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:16px">Vault · Kişisel Bütçe</div>
+    <div class="sk-hide" style="font-size:20px;font-weight:900;color:var(--text);letter-spacing:-.3px;margin-bottom:4px">Hesap</div>
+    <div class="sk-hide" style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:16px">Vault · Kişisel Bütçe</div>
+    <div class="sk-ptitle"><b>Hesap</b><span>Vault · kişisel bütçe</span></div>
 
     <!-- Cüzdan -->
     <div class="settings-group">
       <div class="settings-row">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12"/><path d="M20 12v4h-4a2 2 0 0 1 0 -4h4"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">Cüzdan İsmi</div>
           <div class="settings-row-sub">Üstte görünen isim</div>
@@ -3436,6 +3924,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
     <!-- Kategoriler -->
     <div class="settings-group">
       <div class="settings-row tappable" onclick="openCategories()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">Kategori Yönetimi</div>
           <div class="settings-row-sub">Ekle ve düzenle: ad, renk, ikon</div>
@@ -3448,6 +3937,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
     <div class="settings-section-label">Bütçe</div>
     <div class="settings-group">
       <div class="settings-row">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">Aylık Tasarruf Hedefi</div>
           <div class="settings-row-sub">Bu ay ayırmak istediğin miktar</div>
@@ -3459,12 +3949,26 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
       </div>
     </div>
 
+    <!-- V103: Tema (ek temalar) -->
+    <div class="settings-section-label">Görünüm</div>
+    <div class="settings-group">
+      <div class="settings-row tappable" onclick="openSkinSheet()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-4a4 4 0 1 1 4 4h-4"/><path d="M21 3a16 16 0 0 0 -12.8 10.2"/><path d="M21 3a16 16 0 0 1 -10.2 12.8"/><path d="M10.6 9a9 9 0 0 1 4.4 4.4"/></svg></span>
+        <div class="settings-row-left">
+          <div class="settings-row-title">Tema</div>
+          <div class="settings-row-sub" id="skinSub">Klasik</div>
+        </div>
+        <span class="settings-chevron">›</span>
+      </div>
+    </div>
+
     <!-- V100: Görünüm -->
     <div class="settings-group">
       <div class="settings-row">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span>
         <div class="settings-row-left">
-          <div class="settings-row-title">Görünüm</div>
-          <div class="settings-row-sub">Koyu ya da açık tema</div>
+          <div class="settings-row-title">Renk</div>
+          <div class="settings-row-sub" id="themeSegSub">Koyu ya da açık</div>
         </div>
         <div class="th-seg" id="themeSeg"><button data-t="dark" onclick="setTheme('dark')">Koyu</button><button data-t="light" onclick="setTheme('light')">Açık</button><button data-t="auto" onclick="setTheme('auto')">Sistem</button></div>
       </div>
@@ -3474,6 +3978,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
     <div class="settings-section-label">Claude</div>
     <div class="settings-group">
       <div class="settings-row tappable" onclick="openAiSheet()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">Claude Anahtarı</div>
           <div class="settings-row-sub" id="aiKeySub">Girilmedi</div>
@@ -3485,6 +3990,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
     <!-- Veri -->
     <div class="settings-group">
       <div class="settings-row tappable" onclick="exportData()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">Dışa Aktar</div>
           <div class="settings-row-sub" id="exportSubLabel">JSON dosyası olarak indir</div>
@@ -3492,6 +3998,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
         <span class="settings-chevron">›</span>
       </div>
       <div class="settings-row tappable" onclick="document.getElementById('importFileTab').click()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4l0 12"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">İçe Aktar</div>
           <div class="settings-row-sub">JSON dosyasından yükle</div>
@@ -3500,6 +4007,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
       </div>
       <!-- V94: banka ekstresi -->
       <div class="settings-row tappable" onclick="bsPickFile()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">Ekstre Yükle</div>
           <div class="settings-row-sub">Bankadan indirdiğin Excel hesap hareketleri</div>
@@ -3507,6 +4015,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
         <span class="settings-chevron">›</span>
       </div>
       <div class="settings-row tappable" id="bsUndoRow" style="display:none" onclick="bsUndoLast()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title">Ekstre Yüklemesini Geri Al</div>
           <div class="settings-row-sub"></div>
@@ -3519,6 +4028,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
     <!-- Tehlikeli bölge -->
     <div class="settings-group">
       <div class="settings-row tappable danger-row" onclick="resetAll()">
+        <span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg></span>
         <div class="settings-row-left">
           <div class="settings-row-title" style="color:var(--danger)">Tüm Verileri Sıfırla</div>
           <div class="settings-row-sub">Bu işlem geri alınamaz</div>
@@ -3527,7 +4037,7 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
       </div>
     </div>
 
-    <div style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v102.2 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.5 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -3724,6 +4234,17 @@ html[data-theme="light"] :is(.overlay,.modal-overlay,.confirm-modal){background:
     <div style="height:30px"></div>
   </div>
 </div>
+<!-- V103: Tema seçim sayfası -->
+<div class="add-sheet-overlay" id="skinSheetOv" onclick="if(event.target===this)closeSkinSheet()"></div>
+<div class="add-sheet" id="skinSheet">
+  <div class="add-sheet-handle"></div>
+  <div class="add-sheet-header"><span class="add-sheet-title">Tema</span><button class="add-sheet-close" onclick="closeSkinSheet()">&times;</button></div>
+  <div class="add-sheet-body">
+    <div class="sk-list" id="skinList"></div>
+    <div class="sk-note">Temalar yalnız görünüşü değiştirir; rakamların, hesapların ve verin aynı kalır. Ek temalar koyu çalışır.</div>
+  </div>
+</div>
+
 <!-- V97.6: Claude anahtarı sayfası -->
 <div class="add-sheet-overlay" id="aiSheetOv" onclick="if(event.target===this)closeAiSheet()"></div>
 <div class="add-sheet" id="aiSheet">
@@ -5739,6 +6260,7 @@ function renderMonthly() {
   }
 
   renderFeedbackPill(fb);
+  if (document.documentElement.getAttribute('data-skin') === 'siluet') { const ic = document.getElementById('insightCarousel'); if (ic && !document.getElementById('slFbMas')) { const h = document.createElement('div'); h.className = 'sl-fbmas'; h.id = 'slFbMas'; ic.insertBefore(h, ic.firstChild); } _pzMascot('slFbMas', '_w'); } // V103.5
   const allTxsSorted = data.transactions.slice().sort((a,b) => b.date.localeCompare(a.date) || (b.ts||0) - (a.ts||0));
   renderTxList(document.getElementById('txList'), allTxsSorted, true);
 }
@@ -5859,13 +6381,18 @@ function renderWalletHero(balance, fb) {
       </div>
     </div>`;
 
+  // V103.2: Poster teması — aynı rakamlar, poster düzeni
+  const _skW = document.documentElement.getAttribute('data-skin') || '', _pzW = !!_skW; // V103.3: her ek tema kendi kartını çizer
+  const _o = { dayState, _waiting, todaySpent, spentLabel };
+  const card = _skW === 'poster' ? _pzWalletCard(balance, fb, _o) : _skW === 'siluet' ? _slWalletCard(balance, fb, _o) : _skW === 'gece' ? _gcWalletCard(balance, fb, _o) : walletCard;
+
   // V72: bütçe sayfaları
   const budgets = budgetList();
 
   el.innerHTML = `
     <div class="hero-carousel">
       <div class="hero-track" id="heroTrack" onscroll="_onHeroScroll()">
-        <div class="hero-page">${walletCard}</div>
+        <div class="hero-page">${card}</div>
         ${budgets.map(b => `<div class="hero-page">${budgetPageHtml(b)}</div>`).join('')}
       </div>
       <div class="hero-ctrl">
@@ -5893,6 +6420,78 @@ function renderWalletHero(balance, fb) {
     else _heroIdx = 0;
   }
   _armBarFills(); // V77 — cüzdan barları görününce dolsun
+  if (_pzW) _pzMascot('pzWMas', '_w');
+}
+// V103.2: Poster · Cüzdan ana kartı. Rakamlar renderWalletHero'nun hesapladıklarıyla aynı.
+function _pzWalletCard(balance, fb, o) {
+  const daily = o._waiting ? fmtTL(0) : (fb.daily < 0 ? '−' : '') + fmtTL(Math.abs(Math.round(fb.daily)));
+  const hlc = o._waiting ? ' m' : o.dayState === 3 ? ' r' : o.dayState === 2 ? ' y' : '';
+  const big = s => s.length > 9 ? ' sm' : '';
+  const stk = (t, b, f) => `<span class="pz-istk" style="--b:${b};--f:${f}">${t}</span>`;
+  let head, sticker, row = '';
+  if (fb.income > 0) {
+    head = `<div class="pz-wph${big(daily)}" onclick="openDailyLimitSheet()">Bugünün<br>limiti<br><span class="pz-hl${hlc}" id="heroDaily">${daily}</span></div>`;
+    sticker = o._waiting ? stk(o.spentLabel, 'var(--surface3)', 'var(--text)')
+      : o.todaySpent <= 0 ? stk(o.spentLabel, '#FFE97A', '#0A0A0D')
+      : o.todaySpent > fb.daily ? stk(o.spentLabel, '#FF4B5C', '#fff') : stk(o.spentLabel, 'var(--text)', '#0A0A0D');
+    const ex = _incExpected(monthKey());
+    row = `<div class="pz-wrow">
+      <div class="hero-balwrap" onclick="event.stopPropagation();_heroBubbleToggle()"><div class="pz-wk">Toplam varlığın</div><div class="hero-balance pz-wv">${fmtTL(balance)}</div></div>
+      <div style="text-align:right"><div class="pz-wk">Kalan para</div><div class="pz-wv" id="heroRemain" style="color:${o._waiting ? 'var(--muted)' : fb.remaining >= 0 ? '#19E68C' : '#FF4B5C'}">${fmtTL(Math.round(fb.remaining))}</div><div class="pz-ws">${fb.daysLeft} gün kaldı${ex > 0 ? ` · <span style="color:#19E68C">+${fmtTL(Math.round(ex))} bekleniyor</span>` : ''}</div></div>
+    </div>`;
+  } else {
+    const b = fmtTL(balance);
+    head = `<div class="hero-balwrap" onclick="event.stopPropagation();_heroBubbleToggle()"><div class="pz-wph${big(b)}">Toplam<br>varlığın<br><span class="pz-hl${balance < 0 ? ' r' : ' w'} hero-balance">${b}</span></div></div>`;
+    sticker = stk('gelirini girince limit çıkar', 'var(--surface3)', 'var(--text)');
+  }
+  return `<div class="wallet-hero-combined pz-wcard" id="heroRing"><div class="wallet-hero-inner"><div class="hero-top"><div style="width:100%">
+    <div class="pz-wmas" id="pzWMas"></div>${head}<div class="pz-wst">${sticker}</div>
+    <div id="heroBubble" class="dl-bubble hero-bubble"></div>${row}</div></div></div></div>`;
+}
+// V103.3: tema yardımcıları
+function _skGreet() { const h = new Date().getHours(); return h < 5 ? 'iyi geceler' : h < 11 ? 'günaydın' : h < 17 ? 'iyi günler' : h < 22 ? 'iyi akşamlar' : 'iyi geceler'; }
+function _skToday() { const d = new Date(); return d.getDate() + ' ' + MONTH_NAMES[d.getMonth()] + ', ' + ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'][d.getDay()]; }
+const _SL_SUN = '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9.5" fill="currentColor"/><g stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M24 5.5v5M24 37.5v5M5.5 24h5M37.5 24h5M10.9 10.9l3.5 3.5M33.6 33.6l3.5 3.5M10.9 37.1l3.5-3.5M33.6 14.4l3.5-3.5"/></g></svg>';
+const _SL_COINS = '<svg viewBox="0 0 48 48"><rect x="9" y="31" width="30" height="9" rx="4.5" fill="currentColor"/><rect x="11" y="21.5" width="26" height="9" rx="4.5" fill="currentColor"/><rect x="9" y="12" width="30" height="9" rx="4.5" fill="currentColor"/></svg>';
+// Siluet · Cüzdan: selam, toplam varlık ortada, iki karo (günlük limit · kalan para). Rakamlar renderWalletHero ile aynı.
+function _slWalletCard(balance, fb, o) {
+  const daily = o._waiting ? fmtTL(0) : (fb.daily < 0 ? '−' : '') + fmtTL(Math.abs(Math.round(fb.daily)));
+  const over = o.todaySpent > fb.daily && fb.daily > 0;
+  const tiles = fb.income > 0 ? `<div class="sl-tiles">
+      <div class="sl-tile${over ? ' inv' : ''}" onclick="openDailyLimitSheet()"><div class="sl-tl">Günlük limit</div><span class="sl-disc">${_SL_SUN}</span><div class="sl-tv" id="heroDaily">${daily}</div><div class="sl-ts">${o.spentLabel}</div></div>
+      <div class="sl-tile"><div class="sl-tl">Kalan para</div><span class="sl-disc">${_SL_COINS}</span><div class="sl-tv" id="heroRemain" style="color:${o._waiting ? 'var(--muted)' : fb.remaining >= 0 ? 'var(--accent)' : 'var(--danger)'}">${fmtTL(Math.round(fb.remaining))}</div><div class="sl-ts">${fb.daysLeft} gün kaldı</div></div>
+    </div>` : `<div class="sl-ts" style="text-align:center;margin-top:14px">Gelirini girince günlük limitin çıkar.</div>`;
+  return `<div class="wallet-hero-combined sl-wcard" id="heroRing"><div class="wallet-hero-inner"><div class="hero-top"><div style="width:100%">
+    <div class="sl-head"><div class="sl-hello">${_skGreet()}.</div><div class="sl-date">${_skToday()}</div></div>
+    <div class="hero-balwrap" onclick="event.stopPropagation();_heroBubbleToggle()"><div class="sl-lbl">Toplam varlığın</div><div class="hero-balance sl-big">${fmtTL(balance)}</div></div>
+    <div id="heroBubble" class="dl-bubble hero-bubble"></div>${tiles}</div></div></div></div>`;
+}
+// Gece · Cüzdan: daktilo selam, serif cümle, yuvarlak portre, büyük serif rakam, iki sütun.
+function _gcWalletCard(balance, fb, o) {
+  const daily = o._waiting ? fmtTL(0) : (fb.daily < 0 ? '−' : '') + fmtTL(Math.abs(Math.round(fb.daily)));
+  const say = !(fb.income > 0) ? 'Gelirini gir,<br>limitin çıksın.' : o._waiting ? 'Maaşın kalanı<br>bekleniyor.'
+    : o.todaySpent <= 0 ? 'Henüz harcama yok,<br>bugün sakin.' : o.todaySpent > fb.daily ? 'Bugün limitini<br>aştın.' : 'Bugün limitin<br>içindesin.';
+  const cols = fb.income > 0 ? `<div class="gc-dd">
+      <div onclick="openDailyLimitSheet()"><div class="gc-m">Günlük limit</div><div class="gc-v" id="heroDaily">${daily}</div><div class="gc-s">${o.spentLabel}</div></div>
+      <div><div class="gc-m">Kalan para</div><div class="gc-v" id="heroRemain">${fmtTL(Math.round(fb.remaining))}</div><div class="gc-s">${fb.daysLeft} gün kaldı</div></div>
+    </div>` : '';
+  return `<div class="wallet-hero-combined gc-wcard" id="heroRing"><div class="wallet-hero-inner"><div class="hero-top"><div style="width:100%">
+    <div class="gc-m gc-c">${_skGreet().replace(/^./, c => c.toLocaleUpperCase('tr'))}. Bugün ${_skToday()}.</div>
+    <div class="gc-say">${say}</div>
+    <div class="gc-por"><div class="gc-mas" id="pzWMas"></div></div>
+    <div class="hero-balwrap gc-c" onclick="event.stopPropagation();_heroBubbleToggle()" style="display:block"><div class="gc-m">Toplam varlığın</div><div class="hero-balance gc-big">${fmtTL(balance)}</div></div>
+    <div id="heroBubble" class="dl-bubble hero-bubble"></div>${cols}</div></div></div></div>`;
+}
+// V103.2: Poster karakteri — kullanıcının bugünkü finansal karakteri (Finansal Analiz ile aynı sınıflama), uygulamanın karakter motoruyla
+const _pzMasMap = {};
+function _pzMascot(hostId, slot) {
+  try {
+    const host = document.getElementById(hostId); if (!host || typeof VM === 'undefined' || !VM.spawn) return;
+    let key = 'ACEMI'; try { key = _planClassifyChar(calcFreeBudget(monthKey())).key || key; } catch (e) {}
+    const m = _pzMasMap[slot];
+    if (m && m.inst && m.inst.el && m.inst.el.firstChild) { host.appendChild(m.inst.el.firstChild); m.inst.el = host; if (key !== m.key) m.inst.setChar(key, false); m.key = key; }
+    else _pzMasMap[slot] = { inst: VM.spawn(host, key), key };
+  } catch (e) {}
 }
 
 // ── V72: BÜTÇELER — serbest/kategori · aylık/tek seferlik ──
@@ -6640,9 +7239,16 @@ function renderTxList(container, txs, limitTo5, prefix) {
       shownCount++;
     }
     if (!itemsHtml) break;
+    const _pzD = !!document.documentElement.getAttribute('data-skin'); // V103.2 · V103.3: bütün ek temalar
+    const _lab = _pzD ? (() => { const dd = new Date(date + 'T00:00:00'); return `<span class="pz-dl"><b>${dd.getDate()}</b><i>${label === 'Bugün' || label === 'Dün' ? label : MONTH_NAMES[dd.getMonth()]}</i></span>`; })() : `<span>${label}</span>`;
+    if (document.documentElement.getAttribute('data-skin') === 'siluet') { // V103.5: solda tarih sütunu (23 / Kasım / −902₺)
+      const dd = new Date(date + 'T00:00:00');
+      allDatesHtml += `<div class="tx-date-group sl-dg"><div class="sl-dcol"><b>${dd.getDate()}</b><i>${label === 'Bugün' || label === 'Dün' ? label : MONTH_NAMES[dd.getMonth()]}</i><s>${totalStr}</s></div><div class="tx-items-wrap">${itemsHtml}</div></div>`;
+      continue;
+    }
     allDatesHtml += `<div class="tx-date-group">
       <div class="tx-date-label">
-        <span>${label}</span>
+        ${_lab}
         <span class="tx-date-total" style="color:${totalColor}">${totalStr}</span>
       </div>
       <div class="tx-items-wrap">${itemsHtml}</div>
@@ -12341,9 +12947,9 @@ function renderHabits() {
 }
 
 // V96.6: Paran nereye gidiyor — gelirin yüzde kaçı hangi kaleme gidiyor (Aylık Plan dökümüyle aynı hesap: calcFreeBudget)
-function renderMoneyFlow(fb) {
-  const el = document.getElementById('moneyFlowCard'); if (!el) return;
-  if (!fb || !fb.income) { el.innerHTML = ''; return; }
+// V103.1: hesap tek yerde — Klasik kart ve Poster açılışı aynı rakamı kullanır
+function _moneyFlowData(fb) {
+  if (!fb || !fb.income) return null;
   const debtExtra = Math.max(0, Math.round(fb.income - fb.recTotal - fb.debtTotal - fb.goalTotal - fb.savTarget - (fb.budgetCharge || 0) - (fb.capGap || 0) - (fb.goalExtra || 0) - fb.available));
   const items = [
     { l: 'Sabit giderler',  v: fb.recTotal - _orphanDebtPaid(monthKey()), c: '#F97316' }, // V100.4: silinmiş borcun taksiti borç satırında
@@ -12363,6 +12969,13 @@ function renderMoneyFlow(fb) {
   const tot = segs.reduce((a, x) => a + x.v, 0) || 1;
   const ok = rem >= 0, col = ok ? '#2DB866' : '#FF453A';
   const keep = ok ? (segs.find(x => x.rem) || { p: 0 }).p : Math.round(out / base * 100);
+  return { items, segs, rem, out, base, tot, ok, col, keep };
+}
+function renderMoneyFlow(fb) {
+  const el = document.getElementById('moneyFlowCard'); if (!el) return;
+  const D = _moneyFlowData(fb); if (!D) { el.innerHTML = ''; return; }
+  const { items, segs, rem, out, base, tot, ok, col, keep } = D;
+  if (document.documentElement.getAttribute('data-skin') === 'siluet') { const G = ['#F3F3F1', '#A9A9A6', '#77777A', '#55555A', '#3E3E42', '#2E2E31']; items.forEach((x, i) => { x.c = G[i % G.length]; }); segs.forEach(x => { if (!x.rem) { const it = items.find(y => y.l === x.l); if (it) x.c = it.c; } else x.c = '#8FC79B'; }); } // V103.5
   el.innerHTML = `<div class="mf-card" style="--mfc:${ok ? 'rgba(45,184,102,.08)' : 'rgba(255,69,58,.09)'}"><div class="mf-glow"></div><div class="mf-in">
     <div class="mf-over">Bu ay · Paran nereye gidiyor</div>
     <div class="mf-hero"><div class="mf-big" style="color:${col}">%${keep}</div>
@@ -12688,18 +13301,78 @@ function _ink(a) { return 'rgba(' + (_isLight() ? '22,22,30' : '255,255,255') + 
 function _surf(d) { return _isLight() ? '#FFFFFF' : d; }
 function _inkText() { return _isLight() ? '#17171C' : '#F0EFE8'; }
 function themePref() { try { return localStorage.getItem('vault_theme') || 'dark'; } catch (e) { return 'dark'; } }
+// V103: ek temalar (skin). Klasik = bugünkü görünüm (ücretsiz). Diğerleri ücretli; satın alma gelene kadar kilit 'vault_skins' listesiyle açılır.
+// ready:false olan tema seçilemez (kuralları henüz yazılmadı). İsimler çalışma adı.
+const VAULT_SKINS = [
+  { id: '',       name: 'Klasik', sub: 'VAULT’un bugünkü görünümü',             free: true,  ready: true,  sw: '<b style="color:#2DB866">VAULT</b>' },
+  { id: 'poster', name: 'Poster', sub: 'Dev yazı, renkli çıkartmalar, karakterin', free: false, ready: true, sw: '<b>Bu ay</b><b><i style="background:#19E68C;color:#05130B;padding:0 3px;border-radius:3px;display:inline-block;transform:rotate(-2deg)">24.642</i></b>' },
+  { id: 'siluet', name: 'Siluet', sub: 'Siyah-beyaz karolar, sade selam, tek renk karakter', free: false, ready: true, sw: '<b style="text-align:center">iyi<br>günler.</b>' },
+  { id: 'gece',   name: 'Gece',   sub: 'Gece kâğıdı, ince serif, daktilo etiketler', free: false, ready: true, sw: '<b style="font-family:Georgia,serif;font-weight:400;font-size:15px;text-align:center">Bu ay<br>sakin.</b>' }
+];
+const SKINS_LOCKED = false; // V103.4: satış gelene kadar bütün temalar açık. true yapılınca kilit (vault_skins) geri gelir; erken betikteki kontrol de geri eklenmeli.
+function skinOwned() { if (!SKINS_LOCKED) return VAULT_SKINS.map(k => k.id).filter(Boolean); try { return JSON.parse(localStorage.getItem('vault_skins') || '[]') || []; } catch (e) { return []; } }
+function skinPref() {
+  let s = ''; try { s = localStorage.getItem('vault_skin') || ''; } catch (e) {}
+  const k = VAULT_SKINS.find(x => x.id === s);
+  return (k && (k.free || skinOwned().includes(s))) ? s : '';
+}
+const _SKIN_FONTS = { siluet: 'family=Figtree:wght@400;500;600;700;800', gece: 'family=Gilda+Display&family=Fragment+Mono' };
+function _skinFont(s) { const f = _SKIN_FONTS[s]; if (!f || document.getElementById('skinFont_' + s)) return; const k = document.createElement('link'); k.rel = 'stylesheet'; k.id = 'skinFont_' + s; k.href = 'https://fonts.googleapis.com/css2?' + f + '&display=swap'; document.head.appendChild(k); }
+function applySkin(rerender) {
+  const s = skinPref(); _skinFont(s);
+  if (s) document.documentElement.setAttribute('data-skin', s); else document.documentElement.removeAttribute('data-skin');
+  applyTheme(rerender);
+}
+function setSkin(id) {
+  const k = VAULT_SKINS.find(x => x.id === id); if (!k) return;
+  if (!k.ready) { showToast(k.name + ' teması hazırlanıyor.'); return; }
+  if (!k.free && !skinOwned().includes(id)) { showToast(k.name + ' teması henüz satışta değil.'); return; }
+  try { if (id) localStorage.setItem('vault_skin', id); else localStorage.removeItem('vault_skin'); } catch (e) {}
+  applySkin(true); renderSkinList();
+}
+function renderSkinList() {
+  const el = document.getElementById('skinList'); if (!el) return;
+  const cur = skinPref(), own = skinOwned();
+  el.innerHTML = VAULT_SKINS.map(k => {
+    const on = k.id === cur, can = k.ready && (k.free || own.includes(k.id));
+    const st = on ? 'Seçili' : !k.ready ? 'Hazırlanıyor' : can ? 'Seç' : 'Kilitli';
+    return `<button class="sk-opt${on ? ' on' : ''}${k.ready ? '' : ' soon'}" onclick="setSkin('${k.id}')"><span class="sk-sw">${k.sw}</span><span class="sk-txt"><span class="sk-name">${k.name}</span><span class="sk-sub" style="display:block">${k.sub}</span></span><span class="sk-state">${st}</span></button>`;
+  }).join('');
+  const sub = document.getElementById('skinSub'); if (sub) sub.textContent = (VAULT_SKINS.find(x => x.id === cur) || VAULT_SKINS[0]).name;
+}
+function openSkinSheet() { renderSkinList(); document.getElementById('skinSheetOv').classList.add('show'); document.getElementById('skinSheet').classList.add('show'); }
+function closeSkinSheet() { document.getElementById('skinSheetOv').classList.remove('show'); document.getElementById('skinSheet').classList.remove('show'); }
+// Geliştirici: satın alma gelene kadar kilidi elle aç / kapat (konsoldan). Örn. vaultSkinUnlock('poster')
+// V103.1: telefonda denemek için Hesap'taki sürüm yazısına 2 saniye içinde 7 kez dokun → hazır temaların kilidi açılır
+let _devTaps = [];
+function _devTap() {
+  const t = Date.now(); _devTaps = _devTaps.filter(x => t - x < 2000); _devTaps.push(t);
+  if (_devTaps.length >= 7) { _devTaps = []; VAULT_SKINS.filter(k => !k.free && k.ready).forEach(k => { if (!skinOwned().includes(k.id)) vaultSkinUnlock(k.id); }); showToast('Deneme: hazır temaların kilidi açıldı.'); }
+}
+function vaultSkinUnlock(id, off) { const o = skinOwned().filter(x => x !== id); if (!off) o.push(id); try { localStorage.setItem('vault_skins', JSON.stringify(o)); } catch (e) {} applySkin(true); renderSkinList(); return o; }
 function applyTheme(rerender) {
-  const p = themePref(), l = p === 'light' || (p === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+  const sk = skinPref();
+  const p = themePref(), l = !sk && (p === 'light' || (p === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
   document.documentElement.setAttribute('data-theme', l ? 'light' : 'dark');
   const m = document.getElementById('metaTheme'); if (m) m.setAttribute('content', l ? '#F2F1EC' : '#0F0F11');
-  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === p));
+  _skinSync();
   if (rerender) { try { renderAll(); } catch (e) {} }
 }
+// V103: Hesap › Görünüm satırlarını seçili tema ve renkle eşitle (açılışta da renderAll içinden çağrılır)
+function _skinSync() {
+  const sk = skinPref(), p = themePref();
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === p));
+  const seg = document.getElementById('themeSeg'); if (seg) seg.classList.toggle('off', !!sk);
+  const segSub = document.getElementById('themeSegSub'); if (segSub) segSub.textContent = sk ? 'Bu tema yalnız koyu' : 'Koyu ya da açık';
+  const sub = document.getElementById('skinSub'); if (sub) sub.textContent = (VAULT_SKINS.find(x => x.id === sk) || VAULT_SKINS[0]).name;
+}
+try { _skinSync(); } catch (e) {} // açılıştaki ilk renderAll bu tanımlardan önce çalışıyor; burada bir kez eşitle
 function setTheme(p) { try { localStorage.setItem('vault_theme', p); } catch (e) {} applyTheme(true); }
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (themePref() === 'auto') applyTheme(true); }); } catch (e) {}
 function renderOzetStats() {
   aiKeyRenderSub(); // V97.6
   document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === themePref())); // V100
+  renderSkinList(); // V103
   renderBackupBanner(); // V69.2
   const mk = currentMonth;
   const balance = calcBalance();
@@ -12720,7 +13393,8 @@ function renderOzetStats() {
   const subEl = document.getElementById('ozetBalanceSub');
   // V95.8: Gelir/Gider kutularını tekrar etmesin — toplam varlığın ay başından bugüne değişimi
   const _startBal = balance - (_in - _out);
-  if (subEl) subEl.innerHTML = `Ay başında <strong style="color:var(--text)">${fmtTL(Math.round(_startBal))}</strong> → şimdi <strong style="color:${balance>=_startBal?'var(--accent)':'var(--danger)'}">${fmtTL(Math.round(balance))}</strong>`;
+  if (subEl && document.documentElement.getAttribute('data-skin')) subEl.innerHTML = `ay başında <strong style="color:var(--text)">${fmtTL(Math.round(_startBal))}</strong> idi`; // V103.5: temalarda rakam tekrar etmesin
+  else if (subEl) subEl.innerHTML = `Ay başında <strong style="color:var(--text)">${fmtTL(Math.round(_startBal))}</strong> → şimdi <strong style="color:${balance>=_startBal?'var(--accent)':'var(--danger)'}">${fmtTL(Math.round(balance))}</strong>`;
 
   // 4-card stats (2x2)
   const goals = data.savingsGoals || [];
@@ -12751,6 +13425,127 @@ function renderOzetStats() {
   renderWishSummaryCard();
   renderMonthlyRemaining();
   _updateDonutMonthLabel();
+  const _skO = document.documentElement.getAttribute('data-skin'); // V103.1 · V103.3
+  try { if (_skO === 'poster') renderPosterOzet(fb); else if (_skO === 'siluet' || _skO === 'gece') _skOzet(_skO, fb); } catch (e) { console.error(e); }
+}
+
+// ═══ V103.1: POSTER TEMASI · ÖZET ═══
+// Yeni hesap yok: Kalan = calcFreeBudget().remaining (Özet'teki Kalan), yüzde = _moneyFlowData (Paran nereye gidiyor),
+// seri = calcStreakData, aylar = _monthlyRemainingData + calcMonthData + monthSavRate (Klasik'teki liste, grafik ve Yıllık ile aynı).
+function renderPosterOzet(fb) {
+  const hero = document.getElementById('pzHero'), flow = document.getElementById('pzFlow');
+  if (!hero || !flow) return;
+  const hide = !!data.hideAmounts, sd = calcStreakData();
+  let ph, line = '';
+  if (fb && fb.income > 0) {
+    const rem = Math.round(fb.remaining), D = _moneyFlowData(fb);
+    ph = rem >= 0 ? `Bu ay<br>elinde<br><span class="pz-hl">${fmtTL(rem)}</span><br>kaldı.`
+                  : `Bu ay<br><span class="pz-hl r">${hide ? '••••' : fmtTL(-rem)}</span><br>açıktasın.`;
+    if (D) line = D.ok ? `Gelirinin <span class="pz-hl w">${pct(D.keep)}</span> cebinde.` : `Gelirinin <span class="pz-hl w">${pct(D.keep)}</span> çıktı.`;
+  } else {
+    ph = `Bu ay<br>henüz<br><span class="pz-hl w">gelir</span><br>yok.`;
+    line = 'Gelirini girince burası dolar.';
+  }
+  const stk = [];
+  if (sd && sd.streak > 0) stk.push(`<span class="pz-stk" style="--x:52%;--y:30px;--r:7deg;--b:#FFE97A;--f:#0A0A0D">seri ${sd.streak} gün</span>`);
+  hero.innerHTML = `<div class="pz-hero"><div class="pz-ph">${ph}</div>${stk.join('')}<div class="pz-mas" id="pzMas"></div><div class="pz-line">${line}</div></div>`;
+  _pzMascot('pzMas', '_o'); // V103.2: ortak
+  flow.innerHTML = _pzFlowHTML();
+}
+// V103.3: Siluet / Gece · Özet açılışı (rakamlar renderPosterOzet ile aynı kaynaklardan)
+function _skOzet(sk, fb) {
+  const hero = document.getElementById('pzHero'), flow = document.getElementById('pzFlow'); if (!hero || !flow) return;
+  const D = fb && fb.income > 0 ? _moneyFlowData(fb) : null, rem = fb && fb.income > 0 ? Math.round(fb.remaining) : null;
+  const mk = monthKey(), m = parseInt(mk.split('-')[1], 10), y = mk.split('-')[0];
+  if (sk === 'siluet') {
+    hero.innerHTML = ''; if (false) hero.innerHTML = `<div class="sl-oz"><div class="sl-hello">${MONTH_NAMES[m - 1].toLocaleLowerCase('tr')}.</div><div class="sl-date">${y} · ${fb && fb.daysLeft != null ? fb.daysLeft + ' gün kaldı' : ''}</div>${D ? `<div class="sl-ozk">Gelirinin <b>${pct(D.keep)}</b> ${D.ok ? 'cebinde kalıyor' : 'çıktı'}.</div>` : ''}</div>`;
+  } else {
+    const say = rem == null ? 'Bu ay henüz<br>gelir yok.' : rem >= 0 ? `Bu ay elinde<br>${fmtTL(rem)} kaldı.` : `Bu ay<br>${data.hideAmounts ? '••••' : fmtTL(-rem)} açıktasın.`;
+    hero.innerHTML = `<div class="gc-oz"><div class="gc-m gc-c">${MONTH_NAMES[m - 1]} ${y} · aya bakış</div><div class="gc-say">${say}</div>${D ? `<div class="gc-c" style="margin-top:10px"><span class="gc-tag">gelirinin ${pct(D.keep)} ${D.ok ? 'cebinde' : 'çıktı'}</span></div>` : ''}</div>`;
+  }
+  flow.innerHTML = _pzFlowHTML(sk);
+}
+// V103.5: Siluet · Gelir & Gider 'Net akış' (Ekn'in seçtiği kart). Her ay tek çubuk = o ay elinde kalan (Aylık Kalan ile aynı hesap). Aya dokununca üstteki rakam o ayı gösterir.
+let _slSel = null;
+function _slPick(mk) { _slSel = mk; const f = document.getElementById('pzFlow'); if (f) f.innerHTML = _slNetFlow(); }
+function _slNetFlow() {
+  const cur = monthKey(), hide = !!data.hideAmounts, d6 = _monthlyRemainingData(), by = {};
+  d6.forEach(x => { by[x.mk] = Math.round(x.fb.remaining); });
+  const slots = []; for (let i = 5; i >= 0; i--) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); slots.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')); }
+  const head = `<div class="sl-nfh"><b>Gelir & Gider</b><span>Son 6 ay</span></div>`;
+  if (!d6.length) return `<div class="sl-nf">${head}<div class="sl-ts" style="margin-top:14px">Henüz gelir girilmiş bir ay yok. Gelirini girince her ay elinde ne kaldığı burada görünür.</div></div>`;
+  const done = d6.filter(x => x.mk !== cur);
+  if (!_slSel || by[_slSel] == null) _slSel = (done.length ? done[done.length - 1] : d6[d6.length - 1]).mk;
+  const S = _slSel, md = calcMonthData(S), r = by[S], m = +S.split('-')[1], name = MONTH_NAMES[m - 1], now = S === cur;
+  const ek = ({ Ocak: '’ta', Şubat: '’ta', Mart: '’ta', Nisan: '’da', Mayıs: '’ta', Haziran: '’da', Temmuz: '’da', Ağustos: '’ta', Eylül: '’de', Ekim: '’de', Kasım: '’da', Aralık: '’ta' })[name] || '’de';
+  const top = now ? `<div class="sl-nfl">${name}${ek} şu an elinde</div><div class="sl-nfb" style="color:${r >= 0 ? 'var(--accent)' : 'var(--danger)'}">${!hide && r > 0 ? '+' : ''}${fmtTL(r)}</div><div class="sl-nfs">ay bitince kesinleşir</div>`
+    : r >= 0 ? `<div class="sl-nfl">${name}${ek} elinde kalan</div><div class="sl-nfb" style="color:var(--accent)">${hide ? '' : '+'}${fmtTL(r)}</div><div class="sl-nfs">${fmtTL(Math.round(md.income))} geldi, ${fmtTL(Math.round(md.expense))} gitti</div>`
+    : `<div class="sl-nfl">${name}${ek}</div><div class="sl-nfb">${hide ? '••••' : fmtTL(-r)} açık</div><div class="sl-nfs">${fmtTL(Math.round(md.income))} geldi, ${fmtTL(Math.round(md.expense))} gitti</div>`;
+  const W = Math.max(240, Math.min(window.innerWidth || 390, 480) - 32 - 36), H = 150, gap = 10;
+  const ghost = slots.filter(mk => by[mk] == null).length, shown = slots.filter(mk => by[mk] != null);
+  const gw = ghost ? 58 : 0, n = shown.length, cw = Math.min(64, (W - gw - (ghost ? gap : 0) - gap * (n - 1)) / n);
+  const X = k => gw + (ghost ? gap : 0) + k * (cw + gap);
+  const vals = shown.map(mk => by[mk]), maxP = Math.max(1, ...vals.map(v => Math.max(v, 0))), maxN = Math.max(0, ...vals.map(v => Math.max(-v, 0)));
+  const negRoom = maxN > 0 ? 24 : 0, top0 = 26, bot = 24 + negRoom, span = H - top0 - bot + negRoom, base = top0 + span * maxP / (maxP + maxN || 1), sc = span / (maxP + maxN || 1);
+  let g = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(255,255,255,.12)"/>`;
+  if (ghost) g += `<text x="${gw / 2}" y="${base - 10}" text-anchor="middle" font-size="12" fill="var(--muted)">kayıt yok</text><text x="${gw / 2}" y="${H + negRoom - 2}" text-anchor="middle" font-size="12" fill="var(--muted)">${MONTH_NAMES[+slots[0].split('-')[1] - 1].slice(0, 3)}${ghost > 1 ? '–' + MONTH_NAMES[+slots[ghost - 1].split('-')[1] - 1].slice(0, 3) : ''}</text>`;
+  shown.forEach((mk, k) => {
+    const v = by[mk], x = X(k), on = mk === S, isNow = mk === cur, neg = v < 0, h = Math.max(4, Math.abs(v) * sc), y = neg ? base : base - h, col = neg ? 'var(--danger)' : 'var(--accent)', rr = Math.min(10, cw / 2, h / 2);
+    g += `<g onclick="_slPick('${mk}')" style="cursor:pointer"><rect x="${x - gap / 2}" y="0" width="${cw + gap}" height="${H + negRoom}" fill="transparent"/>`;
+    g += isNow ? `<rect x="${x + 1}" y="${y}" width="${cw - 2}" height="${h}" rx="${rr}" fill="${neg ? 'rgba(224,100,78,.14)' : 'rgba(143,199,155,.14)'}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 4"/>`
+               : `<rect x="${x}" y="${y}" width="${cw}" height="${h}" rx="${rr}" fill="${col}" opacity="${on ? 1 : .4}"/>`;
+    g += `<text x="${x + cw / 2}" y="${neg ? base + h + 15 : y - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? 'var(--text)' : 'var(--muted)'}">${!hide && v > 0 ? '+' : ''}${fmtTL(v)}</text>`;
+    g += `<text x="${x + cw / 2}" y="${H + negRoom - 2}" text-anchor="middle" font-size="12" font-weight="${on ? 800 : 600}" fill="${on ? 'var(--text)' : 'var(--muted)'}">${MONTH_NAMES[+mk.split('-')[1] - 1].slice(0, 3)}${isNow && cw > 50 ? ' · sürüyor' : ''}</text>`;
+    if (on) g += `<circle cx="${x + cw / 2}" cy="${H + negRoom + 8}" r="3" fill="var(--text)"/>`;
+    g += `</g>`;
+  });
+  const cmp = document.getElementById('cmpEntryBtn'), showCmp = !cmp || cmp.style.display !== 'none';
+  return `<div class="sl-nf">${head}${top}<svg width="${W}" height="${H + negRoom + 14}" style="display:block;margin-top:18px;overflow:visible">${g}</svg>
+    <div class="sl-nfh2">Aya dokun, üstteki rakam o ayı gösterir</div>${showCmp ? `<button class="pz-btn" onclick="openCompare()">Ayları karşılaştır</button>` : ''}</div>`;
+}
+function _pzFlowHTML(sk) {
+  sk = sk || 'poster';
+  if (sk === 'siluet') return _slNetFlow();
+  const cur = monthKey(), hide = !!data.hideAmounts, data6 = _monthlyRemainingData(), byMk = {};
+  data6.forEach(x => { byMk[x.mk] = Math.round(x.fb.remaining); });
+  const slots = []; for (let i = 5; i >= 0; i--) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); slots.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')); }
+  const head = `<div class="pz-sech"><h2>Gelir & Gider</h2><span class="pz-chip">son 6 ay</span></div>`;
+  if (!data6.length) return head + `<div class="pz-card"><div class="pz-empty">Henüz gelir girilmiş bir ay yok. Gelirini girince her ay elinde ne kaldığı burada görünür.</div></div>`;
+  const W = Math.max(240, Math.min(window.innerWidth || 390, 480) - 40 - 36), H = 150, gap = 10, cw = (W - gap * 5) / 6;
+  const vals = slots.map(mk => byMk[mk]), maxP = Math.max(1, ...vals.filter(v => v != null).map(v => Math.max(v, 0))), maxN = Math.max(0, ...vals.filter(v => v != null).map(v => Math.max(-v, 0)));
+  const negRoom = maxN > 0 ? 0.35 : 0, span = H - 26 - 8, base = 8 + span * (1 - negRoom) , upS = (span * (1 - negRoom)) / maxP, dnS = maxN > 0 ? (span * negRoom) / maxN : 0;
+  let g = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(255,255,255,.12)" stroke-width="${sk === 'poster' ? 2 : 1}"/>`;
+  if (sk !== 'poster') {
+    const cx = i => i * (cw + gap) + cw / 2, yv = v => v < 0 ? base + Math.max(4, -v * dnS) : base - Math.max(4, v * upS), pts = [];
+    slots.forEach((mk, i) => { const v = byMk[mk]; if (v != null) pts.push([cx(i), yv(v), mk === cur, v]); });
+    if (sk === 'siluet') {
+      let d = ''; pts.forEach((q, k) => { if (!k) d = `M${q[0]},${q[1]}`; else { const p0 = pts[k - 1], c = (p0[0] + q[0]) / 2; d += ` C${c},${p0[1]} ${c},${q[1]} ${q[0]},${q[1]}`; } });
+      if (pts.length > 1) g += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>`;
+      pts.forEach(q => { g += q[2] ? `<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>` : `<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="${q[3] < 0 ? 'var(--danger)' : 'var(--accent)'}"/>`; });
+    } else {
+      pts.forEach(q => { g += `<line x1="${q[0]}" x2="${q[0]}" y1="${base}" y2="${q[1]}" stroke="var(--text)" stroke-width="1"/><circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="${q[2] ? 'var(--surface)' : 'var(--text)'}" stroke="var(--text)" stroke-width="1.2"/>`; });
+    }
+    slots.forEach((mk, i) => { if (byMk[mk] == null) g += `<circle cx="${cx(i)}" cy="${base}" r="2.5" fill="none" stroke="#5E5D66"/>`;
+      const m = parseInt(mk.split('-')[1], 10), now = mk === cur; g += `<text x="${cx(i)}" y="${H - 2}" text-anchor="middle" font-size="12" font-weight="700" fill="${now ? 'var(--text)' : 'var(--muted)'}" class="sk-axis">${MONTH_NAMES[m - 1].slice(0, 3)}</text>`; });
+  } else
+  slots.forEach((mk, i) => {
+    const x = i * (cw + gap), v = byMk[mk], m = parseInt(mk.split('-')[1], 10), lab = MONTH_NAMES[m - 1].slice(0, 3), now = mk === cur;
+    if (v == null) g += `<rect x="${x + cw / 2 - 3}" y="${base - 3}" width="6" height="6" rx="2" fill="#5E5D66" transform="rotate(45 ${x + cw / 2} ${base})"/>`;
+    else {
+      const neg = v < 0, h = Math.max(4, neg ? -v * dnS : v * upS), y = neg ? base : base - h, col = neg ? '#FF4B5C' : '#19E68C';
+      g += now ? `<rect x="${x + 1}" y="${y}" width="${cw - 2}" height="${h}" rx="${Math.min(10, h / 2)}" fill="${neg ? 'rgba(255,75,92,.14)' : 'rgba(25,230,140,.14)'}" stroke="${col}" stroke-width="2" stroke-dasharray="5 4"/>`
+               : `<rect x="${x}" y="${y}" width="${cw}" height="${h}" rx="${Math.min(10, h / 2)}" fill="${col}"/>`;
+    }
+    g += `<text x="${x + cw / 2}" y="${H - 2}" text-anchor="middle" font-size="12" font-weight="800" fill="${now ? '#F2F1EB' : '#8E8D97'}" font-family="Montserrat,sans-serif">${lab}</text>`;
+  });
+  const rows = data6.map(({ mk }, i) => {
+    const md = calcMonthData(mk), r = byMk[mk], m = parseInt(mk.split('-')[1], 10), now = mk === cur, sr = now ? null : monthSavRate(mk);
+    const sign = !hide && r > 0 ? '+' : '';
+    return `<div class="pz-row${i ? '' : ' f'}"><span class="n">${MONTH_NAMES[m - 1]}<small>${fmtTL(Math.round(md.income))} geldi · ${fmtTL(Math.round(md.expense))} gitti</small></span><span class="a" style="color:${now ? 'var(--text)' : r >= 0 ? '#19E68C' : '#FF4B5C'}">${sign}${fmtTL(r)}<small>${now ? 'sürüyor' : sr != null ? _pctS(sr) + ' tasarruf' : ''}</small></span></div>`;
+  }).join('');
+  const cmp = document.getElementById('cmpEntryBtn'), showCmp = !cmp || cmp.style.display !== 'none';
+  return head + `<div class="pz-card"><div class="pz-lbl">HER AY ELİNDE KALAN</div><svg width="${W}" height="${H}" style="display:block;margin-top:12px;overflow:visible">${g}</svg>
+    <div style="margin-top:8px">${rows}</div>${showCmp ? `<button class="pz-btn" onclick="openCompare()">Ayları karşılaştır</button>` : ''}</div>`;
 }
 
 
@@ -12858,10 +13653,8 @@ function renderDebtSummaryCard() {
 let _donutMode = 'expense'; // 'expense' | 'income'
 let _donutMonth = monthKey(); // hangi ay gösteriliyor
 
-function renderMonthlyRemaining() {
-  const el = document.getElementById('monthlyRemainingList');
-  if (!el) return;
-
+// V103.1: son 6 ayın 'elinde kalan'ı — Klasik liste ve Poster Gelir & Gider aynı hesaptan
+function _monthlyRemainingData() {
   const months = [];
   for (let i = 5; i >= 0; i--) {
     const d = new Date();
@@ -12873,6 +13666,12 @@ function renderMonthlyRemaining() {
     if (mk < monthKey()) fb = Object.assign({}, fb, { remaining: monthEndLeft(mk) }); // V95.5: biten ay = karnedeki rakam
     months.push({ mk, fb });
   }
+  return months;
+}
+function renderMonthlyRemaining() {
+  const el = document.getElementById('monthlyRemainingList');
+  if (!el) return;
+  const months = _monthlyRemainingData();
 
   if (!months.length) { el.innerHTML = '<div style="font-size:13px;color:var(--muted);padding:8px 0">Veri yok</div>'; return; }
 
@@ -13044,6 +13843,9 @@ function setupChartObservers() {
     y: { ticks: { color: '#6B6A72', font: { family: 'Montserrat', size: 11 }, callback: v => fmtNum(v) + '₺', maxTicksLimit: 5 }, grid: { color: _ink(0.04), drawBorder: false }, border: { dash: [3,3] } }
   };
   const animConfig = { duration: 900, easing: 'easeOutQuart' }; // V92: 2200→900ms
+  const _pz = document.documentElement.getAttribute('data-skin') === 'poster'; // V103.1
+  const _skc = document.documentElement.getAttribute('data-skin'); // V103.5
+  if (_skc) { baseScales.x.grid = { display: false }; baseScales.y.grid = { display: false }; baseScales.y.border = { display: false }; }
 
   observe('barChart', () => {
     if (typeof Chart === 'undefined') { _needChart(setupChartObservers); return; } // V92: lazy
@@ -13082,7 +13884,7 @@ function setupChartObservers() {
     if (!lCtx) return;
     charts.line = new Chart(lCtx, {
       type: 'line',
-      data: { labels, datasets: [{ label: 'Birikim', data: cumulativeNets, borderColor: '#4ADE80', borderWidth: 2.5, backgroundColor: 'rgba(74,222,128,0.15)', tension: 0.45, fill: true, pointBackgroundColor: '#4ADE80', pointBorderColor: _surf('#18181C'), pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7 }] },
+      data: { labels, datasets: [{ label: 'Birikim', data: cumulativeNets, borderColor: _pz ? '#19E68C' : _skc === 'siluet' ? '#8FC79B' : _skc === 'gece' ? '#E8E6E1' : '#4ADE80', borderWidth: _pz ? 4 : _skc ? 3 : 2.5, backgroundColor: _pz ? 'rgba(25,230,140,0.10)' : _skc === 'siluet' ? 'rgba(143,199,155,0.12)' : _skc === 'gece' ? 'rgba(232,230,225,0.05)' : 'rgba(74,222,128,0.15)', tension: 0.45, fill: true, pointBackgroundColor: '#4ADE80', pointBorderColor: _surf('#18181C'), pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: { duration: 2200, easing: 'easeOutQuart', x: { duration: 0 }, y: { duration: 2200, easing: 'easeOutQuart', from: (ctx) => ctx.chart.scales.y.bottom } }, plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(24,24,28,0.95)', borderColor: _ink(0.08), borderWidth: 1, titleFont: { family: 'Montserrat', weight: '800' }, bodyFont: { family: 'Montserrat' }, callbacks: { label: ctx => ' Birikim: ' + fmtNum(ctx.raw) + '₺' } } }, scales: { ...baseScales, y: { ...baseScales.y, min: 0, suggestedMax: Math.max(...cumulativeNets) > 0 ? undefined : 10000 } } }
     });
   });
@@ -13866,6 +14668,7 @@ function renderAll() {
   updateAppLogo();
   populateCatSelects();
   _privSync();
+  try { _skinSync(); const _mk = currentMonth.split('-'); document.querySelectorAll('.sk-pmonth').forEach(e => { e.textContent = MONTH_NAMES[+_mk[1] - 1] + ' ' + _mk[0]; }); } catch(e) {} // V103 · V103.5
   try { bsRenderUndoRow(); } catch(e) {} // V94.2
   _snapshotDayLimit(); // V94.9: bugünün limitini kaydet — geçmiş günler sonradan değişmesin
   // V92: Cüzdan sekmesi görünmüyorsa çizme — switchTab('aylik') girişte zaten renderMonthly() çağırıyor
