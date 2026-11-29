@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
 <!-- V91: Finansal İpuçları — maskotlu ders motoru (5 Kutu · Acil Fon · Borç Kartopu · Asgari Tuzağı) + onboarding ders dili -->
+<!-- V103.10: Siluet · konu renkleri geri geldi (Ekn: 'çoğu şeyin rengi gitmiş'; onaylanan taslak). Gövde siyah-beyaz; her bölümün kendi rengi simgesinde, ilerleme halkasında, kutucuklarında: Gelirler yeşil, Ödemeler mor, Kart mavi, Borçlar somon, Birikim turkuaz, Hedefler leylak. Analiz karolarının simgeleri ve yoldaki noktalar konu renginde, puan şeridi skora göre, simülasyon çizgisi mavi; alt sayfalar (kartopu somon, sızıntı mavi, cüzdanlar kendi renginde, abonelik mercan, hedefler mavi, alışkanlık turuncu, karne yeşil); Yıllık Özet'te artı aylar yeşil ve karo simgeleri renkli; VAULT'a Sor simgesi mor. Klasik'ten kalan parçalar Siluet'e çevrildi: cüzdan düzenleme (üstte cüzdanın kendi renginde büyük simge), istatistik sayfası (bölüm renginde çubuk ve çizgi), Kart Ekle ayracı ve taksit başlıkları, 'Nereye gidecek' kutusu, Claude anahtarı düğmeleri, Kategoriler'deki kırmızı gölge. -->
+<!-- V103.9: Siluet · Özet'te VAULT'a Sor kartı ile Finansal Analiz kartı birbirine yapışıktı (aralarında 0px), artık diğer kartlar gibi 14px. Kartın altındaki yazma satırında anlamsız 'Aç' yazıyordu; artık 'VAULT’a bir şey sor…' (anahtar yoksa 'Anahtarı girince sorabilirsin'). -->
+<!-- V103.8: Siluet · Finansal Analiz, alt sayfaları, Yıllık Özet, VAULT'a Sor ve Özet'teki iki kapı yapısal olarak yeniden (V103.6'da bunlarda yalnız renk değişmişti). Analiz: karakter ortada, 'normal bir ayda kalan' büyük rakam, puan ve ay sonu karoları, beyaz 'İlk adımın' kartı, tarih sütunlu 'Önündeki yol', simge daireli karolar, beyaz çizgili simülasyon karosu. Alt sayfalar: hesap dökümü fiş düzeninde, puan 78/100 + kapsül şerit, kartopu tarih sütunlu, sızıntı/cüzdan/abonelik karo ve satırlarla, hedefler/alışkanlık/karne/simülasyon Siluet parçalarıyla, karo ayrıntısı büyük oran + sınır işaretli kapsül şerit. Yıllık Özet: net tasarruf + 12 aylık şerit, simge daireli karolar. VAULT'a Sor: ortada simge dairesi, mektup düzeni, sohbet balonları, kapsül yazma satırı. Klasik değişmedi. -->
 <!-- V103.7: Siluet · Aylık Plan yapısal olarak yeniden (yalnız renk değil): Ödemeler, Gelirler, Borçlar, Birikim, Hedefler yapılacaklar listesi düzeninde (simge dairesi aynı zamanda işaret: bekleyen siyah daire, tamam beyaz daire + tik; üstte '3/4 ödendi' ve kutucuklar, borçta taksit kutucukları, birikimde ilerleme halkası); kredi kartı 20 kapsüllük limit şeridi ve ekstre işaret satırı; bölüm başlığında ödenen/toplam halkası, yuvarlak +, açıkken özet gizli; Günlük limit grafiği başlığı ve Günlük analiz Siluet diliyle; Özet'teki istek listesi kartı. Klasik değişmedi. -->
 <!-- V103.6: Siluet'te gri filtre kestirmeleri kaldırıldı, her bölüm tek tek tasarlandı: Bu Ay Dağılım halka yerine sıralı kalem listesi (simge dairesi, tutar, oran çubuğu), karakter düz siluet (beyaz gövde, oyulmuş yüz), Yıllık Özet, borç ve hedef kartları, Finansal Analiz ve alt sayfaları, Karşılaştır, istatistik, karne, kazanımlar, cüzdan sayfaları ve ders grafikleri Siluet bileşenleriyle. -->
 <!-- V103.5: Siluet bütün uygulamada ve Ekn'in Stoic çizimine göre: Cüzdan'da ortalı selam ve 'Bu gidişle' satırında karakter, işlemlerde solda tarih sütunu (23 / Kasım / −902₺), Gelir & Gider 'Net akış' kartı (aya dokununca o ay), Aylık Plan / Özet / Hesap başlıkları, Hesap satırlarında simge daireleri; iç sayfalar (formlar, alttan açılan sayfalar, geçmiş, Finansal Analiz, Karşılaştır, istatistik, VAULT'a Sor, onay, dersler ve ders sayfaları) Siluet dilinde. Klasik değişmedi. -->
@@ -3077,10 +3080,6 @@ html[data-skin="siluet"] :is(#tab-plan,#nxSheet) *{--glow:transparent!important}
 html[data-skin="siluet"] :is(.plan-char-card,.nx-top,.nx-act,.nx-tile,.nx-road,.nx-next,.nx-door,.nx-full){background:var(--surface)!important;border-color:transparent!important;box-shadow:none!important;border-radius:22px!important}
 html[data-skin="siluet"] :is(.plan-char-gradient,.plan-char-gradient::before){background:var(--surface)!important}
 html[data-skin="siluet"] .plan-char-gradient::before{display:none}
-html[data-skin="siluet"] .plan-char-bigname{color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;background:none!important}
-html[data-skin="siluet"] .nx-act-btn{background:var(--text)!important;color:#0B0B0B!important;box-shadow:none!important;border-radius:22px!important}
-html[data-skin="siluet"] .nx-label{color:var(--muted)!important}
-html[data-skin="siluet"] .nx-label :is(i,span[class*="dot"]){background:var(--text)!important}
 html[data-skin="siluet"] .fl-entry{background:var(--surface)!important;border:none!important;box-shadow:none!important;border-radius:22px!important}
 html[data-skin="siluet"] .fl-eemo{background:#000!important;border-radius:99px!important}
 html[data-skin="siluet"] .fl-eemo svg{stroke:var(--text)!important}
@@ -3106,11 +3105,6 @@ html[data-skin="siluet"] #dlg stop{stop-color:#8FC79B}
 html[data-skin="siluet"] #dlDot{fill:var(--text)}
 html[data-skin="siluet"] #dailyLimitBox [style*="border-radius:20px;background:rgba(45,184,102"],html[data-skin="siluet"] #dailyLimitBox [style*="border-radius:20px;background:rgba(255,69,58"]{background:#000!important;border-color:transparent!important}
 html[data-skin="siluet"] #dailyLimitBox [style*="border-radius:20px;background:rgba(255,69,58"] span{color:var(--text)!important}
-html[data-skin="siluet"] .aiw{border:none!important;border-radius:22px!important;box-shadow:none!important}
-html[data-skin="siluet"] .aiw-over{color:var(--muted)!important}
-html[data-skin="siluet"] .aiw-over svg{display:none}
-html[data-skin="siluet"] .aiw-btn{background:var(--text)!important;color:#0B0B0B!important;border-radius:22px!important}
-html[data-skin="siluet"] .vaq-chip{border:none!important;border-radius:18px!important}
 html[data-skin="siluet"] .collapse-icon-wrap svg,html[data-skin="siluet"] .collapse-icon-wrap svg :not([stroke="none"]){stroke:var(--text)!important}
 html[data-skin="siluet"] :is(.rec-icon,.goal-emoji-wrap){background:#000!important;border-radius:99px!important}
 html[data-skin="siluet"] :is(.rec-icon,.goal-emoji-wrap) svg,html[data-skin="siluet"] :is(.rec-icon,.goal-emoji-wrap) svg :not([stroke="none"]){stroke:var(--text)!important}
@@ -3128,7 +3122,6 @@ html[data-skin="siluet"] .ach-badge:not(.locked) .ach-badge-ic{background:var(--
 html[data-skin="siluet"] .ach-badge:not(.locked) .ach-badge-ic svg,html[data-skin="siluet"] .ach-badge:not(.locked) .ach-badge-ic svg :not([stroke="none"]){stroke:#0B0B0B!important}
 /* Siluet · renk disiplini: ana ekranlarda tek renk yeşil (para), iç sayfalarda ve analizde tam tek renk (Stoic). Grafikler gri tonlarda okunur. */
 html[data-skin="siluet"]{--warning:#E8C26A;--blue:#7FB2E8;--purple:#B79CF0;--danger:#E0644E}
-html[data-skin="siluet"] #tab-ozet .card:has(.year-nav) :is(.year-hero-card,.year-stat,.year-hl-card,.year-cats-card,.year-ext-card){background:var(--surface2)!important}
 html[data-skin="siluet"] .streak-stat-val{color:var(--text)!important}
 html[data-skin="siluet"] .streak-stat-box:nth-child(2) .streak-stat-val{color:var(--accent)!important}
 html[data-skin="siluet"] .goal-bar-fill{background:var(--text)!important}
@@ -3222,33 +3215,11 @@ html[data-skin="siluet"] #cmpPage .cmp-note{background:#1C1C1C!important;border:
 html[data-skin="siluet"] #debtSummaryCard{margin-top:6px}
 html[data-skin="siluet"] .chart-card:has(#lineChart) .chart-card-sub{display:none}
 .slb-h{margin-top:6px}
-html[data-skin="siluet"] .nx-tile{background:#1C1C1C!important;border:none!important;border-radius:22px!important;min-height:150px}
-html[data-skin="siluet"] .nx-tile::before{display:none}
-html[data-skin="siluet"] .nx-tile::after{content:'';position:absolute;right:14px;top:14px;width:12px;height:12px;border-radius:99px;background:var(--c)}
-html[data-skin="siluet"] .nx-tile-k{font-size:15px;font-weight:700;color:var(--text);padding-right:20px;white-space:normal;line-height:1.2}
-html[data-skin="siluet"] .nx-tile-n{margin-top:auto;font-weight:800;letter-spacing:-1.2px;color:var(--text)!important}
-html[data-skin="siluet"] .nx-tile-s{min-height:0;font-size:12.5px;color:var(--muted)}
-html[data-skin="siluet"] .nx-simg{opacity:.5}
 html[data-skin="siluet"] :is(.nx-top,.nx-act,.nx-road,.nx-next,.nx-door){background:#1C1C1C!important;border:none!important;box-shadow:none!important}
 html[data-skin="siluet"] .nx-act::before,html[data-skin="siluet"] .nx-top::before{display:none}
 html[data-skin="siluet"] .nx-label{font-size:20px!important;font-weight:800!important;letter-spacing:-.4px!important;text-transform:none!important;color:var(--text)!important;margin-top:26px!important}
 html[data-skin="siluet"] .nx-label :is(i,span[class*="dot"]){display:none}
-html[data-skin="siluet"] .nx-dot{box-shadow:none;border:3px solid #1C1C1C;outline:2px solid var(--c)}
 html[data-skin="siluet"] .card:has(.year-nav) .year-nav > div:first-child{font-size:22px!important;font-weight:800!important}
-html[data-skin="siluet"] .year-hero-card{text-align:center;background:#000!important;border:none!important}
-html[data-skin="siluet"] .year-hero-card::before{display:none}
-html[data-skin="siluet"] :is(.year-stat,.year-hl-card,.year-ext-card,.year-cats-card){background:#262626!important;border:none!important;border-radius:20px!important}
-html[data-skin="siluet"] :is(.year-stat-label,.year-hl-label,.year-cats-title,.year-hero-overline,.year-hero-score-label,.year-months-title){text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;color:var(--muted)!important}
-html[data-skin="siluet"] .year-hero-overline-dot{display:none}
-html[data-skin="siluet"] .year-hero-top{flex-direction:column;align-items:center;text-align:center;gap:14px}
-html[data-skin="siluet"] .year-hero-right{text-align:center}
-html[data-skin="siluet"] .year-hero-saving{font-size:clamp(38px,12vw,48px);font-weight:800}
-html[data-skin="siluet"] :is(.year-stat-val,.year-hl-val,.year-cat-amt){font-weight:800;color:var(--text)!important}
-html[data-skin="siluet"] .year-cat-bar-fill{background:var(--text)!important}
-html[data-skin="siluet"] .year-hl-icon svg,html[data-skin="siluet"] .year-hl-icon svg :not([stroke="none"]),html[data-skin="siluet"] .year-cat-row svg,html[data-skin="siluet"] .year-cat-row svg :not([stroke="none"]){stroke:var(--text)!important}
-html[data-skin="siluet"] .year-hl-icon{border-radius:99px!important;background:#000!important;width:38px;height:38px}
-html[data-skin="siluet"] .year-cat-bar-track{height:6px;background:#3A3A3A}
-html[data-skin="siluet"] .year-cat-row{padding:4px 0}
 html[data-skin="siluet"] #statsPage [style*="45,184,102"]{border-color:transparent!important}
 /* Siluet · Aylık Plan grafik kartı + Günlük analiz */
 html[data-skin="siluet"] .sl-dlc{background:#1C1C1C!important;border:none!important;border-radius:22px!important;box-shadow:none!important}
@@ -3346,6 +3317,418 @@ html[data-skin="siluet"] .fl-hint2{border:none!important;background:#000!importa
 html[data-skin="siluet"] .fl-hint2 span{background:#1C1C1C!important;color:var(--text)!important;border-radius:99px!important}
 html[data-skin="siluet"] .fl-hint2 b{color:var(--text)!important}
 html[data-skin="siluet"] .fl-hint2 :is(small,em,i){color:var(--muted)!important}
+/* V103.8: Siluet · Finansal Analiz ana sayfası (karakter ortada, büyük rakam, karolar, tarih sütunlu yol) */
+html[data-skin="siluet"] .nx-top{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+html[data-skin="siluet"] .nx-state{padding:0!important}
+.slz-char{background:none!important;border:none!important;box-shadow:none!important}
+.slz-char .plan-char-gradient{display:flex!important;flex-direction:column;align-items:center;text-align:center;padding:0 8px 4px!important;min-height:0!important;background:none!important}
+.slz-char .vm-plan-tap{position:relative!important;right:auto!important;top:auto!important;order:-1;width:136px!important;height:136px!important;border-radius:99px;background:#1C1C1C;margin:4px 0 14px}
+.slz-ck{font-size:13px;font-weight:600;color:var(--muted)}
+.slz-cn{font-size:clamp(36px,12vw,48px);font-weight:800;letter-spacing:-1.4px;line-height:1.05;color:var(--text);margin-top:2px}
+.slz-cg{font-size:15px;font-weight:500;color:var(--muted);margin-top:6px;line-height:1.4;max-width:300px}
+.slz-hero{cursor:pointer;margin-top:2px}.slz-hk{font-size:13px;font-weight:600;color:var(--muted)}
+.slz-hs{font-size:13px;font-weight:500;color:var(--muted);line-height:1.45;margin:8px auto 0;max-width:320px}
+.slz-pill{display:inline-block;margin-top:14px;background:#000;color:var(--text);border-radius:99px;padding:9px 16px;font-size:13px;font-weight:700}
+.slz-neg{color:var(--danger)!important}.slz-pos{color:var(--accent)!important}.slz-warn{color:var(--warning)!important}
+.slz-two{margin-top:10px}.slz-two .sl-tv small{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px}
+.slz-caps{display:flex;gap:3px;margin-top:12px}.slz-caps i{flex:1;height:10px;border-radius:99px;background:#333}.slz-caps i.on{background:var(--text)}.slz-caps i.neg{background:var(--danger)}
+.slz-door{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:14px 16px;border-radius:99px;background:#1C1C1C;cursor:pointer}
+.slz-door span{font-size:14px;font-weight:700;color:var(--text)}.slz-door em{font-style:normal;color:var(--muted);font-size:18px}
+.slz-act{background:var(--text);color:#0B0B0B;border-radius:22px;padding:18px}
+.slz-ak{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#5A5A5A}.slz-ak i{width:8px;height:8px;border-radius:99px;background:var(--warning)}.slz-ak i.bad{background:var(--danger)}.slz-ak i.good{background:#2E9E55}
+.slz-at{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-top:6px}
+.slz-av{font-size:clamp(32px,10vw,40px);font-weight:800;letter-spacing:-1.2px;line-height:1.05;margin-top:8px;font-variant-numeric:tabular-nums}
+.slz-as{font-size:14px;font-weight:500;color:#3A3A3A;line-height:1.45;margin-top:8px}
+.slz-ab{display:block;width:100%;margin-top:16px;background:#0B0B0B;color:var(--text);border:none;border-radius:99px;padding:14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.slz-am{display:block;width:100%;margin-top:8px;background:none;border:none;color:#3A3A3A;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+html[data-skin="siluet"] .nx-next{border:none!important;background:#1C1C1C!important;border-radius:99px!important;color:var(--text)!important;font-size:14px!important;padding:14px 18px!important}
+html[data-skin="siluet"] .plan-step-row{background:#1C1C1C!important;border:none!important;border-radius:22px!important}
+html[data-skin="siluet"] .plan-step-num{background:#000!important;color:var(--text)!important;border:none!important;box-shadow:none!important}
+html[data-skin="siluet"] :is(.plan-step-btn){background:var(--text)!important;color:#0B0B0B!important;border:none!important;border-radius:99px!important;box-shadow:none!important}
+html[data-skin="siluet"] .nx-road{background:#1C1C1C!important;border:none!important;border-radius:22px!important;padding:6px 16px!important}
+.slz-road{padding:4px 0}
+.slz-ri{display:grid;grid-template-columns:62px 18px 1fr;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.slz-rd{text-align:right;padding:12px 0 14px}.slz-rd b{display:block;font-size:15px;font-weight:800;color:var(--text);line-height:1.1}.slz-rd i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}.slz-rd s{display:block;text-decoration:none;font-size:11px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.2}
+.slz-rl{position:relative}.slz-rl::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#333}
+.slz-ri:first-child .slz-rl::before{top:18px}.slz-ri:last-of-type .slz-rl::before{bottom:auto;height:18px}
+.slz-rl i{position:absolute;left:2px;top:14px;width:14px;height:14px;border-radius:99px;background:var(--text);box-shadow:0 0 0 4px #1C1C1C}
+.slz-ri.fin .slz-rl i{background:var(--accent)}.slz-ri.bad .slz-rl i{background:var(--danger)}
+.slz-rt{padding:12px 0 14px;border-bottom:1px solid #262626}.slz-ri:last-of-type .slz-rt{border-bottom:none}
+.slz-rt b{display:block;font-size:15px;font-weight:700;color:var(--text);line-height:1.25}.slz-ri.fin .slz-rt b{color:var(--accent)}.slz-ri.bad .slz-rt b{color:var(--danger)}
+.slz-rt span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:3px;line-height:1.4}
+.slz-rhint{font-size:12px;font-weight:500;color:var(--muted);line-height:1.5;padding:4px 0 10px 90px}.slz-rhint b{color:var(--text)}
+html[data-skin="siluet"] .nx-road-empty .nx-road-t{color:var(--text)}
+html[data-skin="siluet"] .nx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:is(.slz-two,html[data-skin="siluet"] .year-grid,html[data-skin="siluet"] .year-highlights-row,html[data-skin="siluet"] .year-extremes-row){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:360px){.slz-t .sl-tl{padding-right:40px;font-size:14px}.slz-t .sl-disc{width:36px;height:36px}.slz-t .sl-disc svg{width:22px;height:22px}}
+.slz-t{min-height:150px;display:flex;flex-direction:column}.slz-t .sl-tv{margin-top:auto;padding-top:26px;white-space:normal;overflow-wrap:anywhere}.slz-full{grid-column:1/-1}
+.slz-sim{min-height:0;padding-bottom:12px}.slz-sim .sl-tv{padding-top:22px}.slz-simg{display:block;width:100%;height:70px;margin-top:12px}
+.slz-cta{display:inline-block;margin-top:12px;background:#000;color:var(--text);border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700}
+/* V103.8: Siluet · Yıllık Özet (12 aylık şerit, simge daireli karolar) */
+html[data-skin="siluet"] .card:has(.year-nav){background:none!important;border:none!important;box-shadow:none!important;padding:0!important}
+html[data-skin="siluet"] .year-nav{margin:26px 2px 10px}
+html[data-skin="siluet"] .year-hero-card{background:none!important;border:none!important;overflow:visible!important}
+html[data-skin="siluet"] :is(.year-grid,.year-highlights-row,.year-extremes-row){display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+html[data-skin="siluet"] :is(.year-highlights-row,.year-extremes-row,.year-cats-card){background:none!important;border:none!important;padding:0!important}
+.slz-yh{padding-bottom:14px}
+.slz-ys{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:18px;align-items:end}
+.slz-yc{display:flex;flex-direction:column;align-items:center;gap:6px}.slz-yc span{font-size:10px;font-weight:600;color:var(--muted)}
+.slz-yc.cur span{color:var(--text);font-weight:800}.slz-yc.fut span{color:#4A4A4A}
+.slz-yb{height:66px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.slz-yb i{display:block;width:72%;max-width:18px;border-radius:99px;background:var(--text)}.slz-yb i.neg{background:var(--danger)}
+.slz-yb i.now{height:18px;background:none;border:1.5px dashed #6A6A6A}.slz-yb i.no{height:4px;background:#2A2A2A}
+.slz-yl{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;font-weight:600;color:var(--muted);text-align:left}.slz-yl b{color:var(--text);font-weight:700}
+.slz-cr .slc-ri svg,.slz-cr .slc-ri svg :not([stroke="none"]){stroke:var(--text)!important}
+.slz-cr{display:flex;align-items:center;gap:12px;background:#1C1C1C;border-radius:20px;padding:10px 14px 10px 10px;margin-top:8px}
+.slz-ct{flex:1;min-width:0}.slz-ct > div{display:flex;justify-content:space-between;gap:10px}.slz-ct b{font-size:15px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slz-ct em{font-style:normal;font-size:15px;font-weight:800;color:var(--text);white-space:nowrap}
+.slz-ct i{display:block;height:8px;border-radius:99px;background:#2A2A2A;margin-top:8px;overflow:hidden}.slz-ct s{display:block;height:100%;border-radius:99px;background:var(--text)}
+html[data-skin="siluet"] .year-months-title{font-size:20px!important;font-weight:800!important;text-transform:none!important;letter-spacing:-.4px!important;color:var(--text)!important;margin:26px 2px 10px!important}
+html[data-skin="siluet"] #yearMonthList{background:#1C1C1C;border-radius:22px;padding:2px 14px}
+html[data-skin="siluet"] .year-month-item{border-bottom:1px solid #262626!important}
+html[data-skin="siluet"] .year-month-name{font-size:15px!important;font-weight:700!important}
+html[data-skin="siluet"] :is(.year-month-sav,.year-month-net){font-size:14px!important;font-weight:800!important}
+html[data-skin="siluet"] .ymb-bar-track{background:#262626!important;border-radius:99px!important;height:8px!important}
+html[data-skin="siluet"] .ymb-bar-fill{border-radius:99px!important}
+html[data-skin="siluet"] .ymb-bar-fill[style*="--accent"]{background:var(--text)!important}
+html[data-skin="siluet"] .ymb-bar-label{color:var(--muted)!important;text-transform:none!important;letter-spacing:0!important}
+html[data-skin="siluet"] .ymb-bar-amt{color:var(--text)!important}
+html[data-skin="siluet"] .ymb-extra-val[style*="#0A84FF"]{color:var(--text)!important}
+/* V103.8: Siluet · Özet'teki Finansal Analiz kapısı, VAULT'a Sor kartı, ders girişi */
+.slz-fa{background:#1C1C1C;border-radius:22px;padding:18px;margin-bottom:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.slz-fa-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.slz-fa-top > span{font-size:13px;font-weight:600;color:var(--muted)}
+.slz-fa-sc{width:52px;height:52px;border-radius:99px;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.slz-fa-sc b{font-size:18px;font-weight:800;color:var(--text);line-height:1}.slz-fa-sc i{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);margin-top:2px}
+.slz-fa-h{font-size:clamp(28px,9vw,34px);font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--text);margin-top:4px}
+.slz-fa-h em{font-style:normal}.slz-fa-h em.mid{color:var(--warning)}.slz-fa-h em.high{color:var(--danger)}.slz-fa-h em.low{color:var(--accent)}
+.slz-fa-c{font-size:14px;font-weight:500;color:var(--muted);margin-top:8px}
+.slz-fa-go{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:var(--text);color:#0B0B0B;border-radius:99px;padding:13px 18px;font-size:15px;font-weight:700}.slz-fa-go em{font-style:normal}
+.slz-va{background:#1C1C1C;border-radius:22px;padding:14px;margin-bottom:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.slz-va-top{display:flex;align-items:center;gap:12px}.slz-va-top .slc-ri svg{width:20px;height:20px;stroke:var(--text)}
+.slz-va-b{margin:12px 0 0 52px;background:#262626;border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:14px;font-weight:500;line-height:1.45;color:var(--text)}
+.slz-va-in{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;background:#000;border-radius:99px;padding:6px 6px 6px 16px}.slz-va-in span{font-size:14px;font-weight:600;color:var(--muted)}
+.slz-va-in i{width:36px;height:36px;border-radius:99px;background:var(--text);display:grid;place-items:center;flex:none}.slz-va-in i svg{width:18px;height:18px;stroke:#0B0B0B}
+html[data-skin="siluet"] .fl-entry .fl-ek{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;color:var(--muted)!important}
+html[data-skin="siluet"] .fl-entry .fl-eemo{background:#000!important;color:var(--text)!important;border-radius:99px!important}
+html[data-skin="siluet"] .fl-entry .fl-ego{background:var(--text)!important;color:#0B0B0B!important}
+/* V103.8: Siluet · VAULT'a Sor sayfası: ortada simge dairesi + büyük başlık (anahtar yokken / hazırken), mektup düzeni, sohbet balonları, kapsül yazma satırı */
+html[data-skin="siluet"] .va-page{background:#000}
+html[data-skin="siluet"] .va-title{font-size:17px}
+html[data-skin="siluet"] .aiw{background:#1C1C1C!important;border:none!important;box-shadow:none!important;border-radius:24px!important;padding:20px 18px!important}
+html[data-skin="siluet"] .aiw::before{display:none}
+html[data-skin="siluet"] .aiw-over{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;color:var(--muted)!important}
+html[data-skin="siluet"] .aiw-over svg{display:none}
+html[data-skin="siluet"] .aiw:not(:has(.aiw-letter)){text-align:center}
+html[data-skin="siluet"] .aiw:not(:has(.aiw-letter)) .aiw-top{justify-content:center;gap:8px}
+html[data-skin="siluet"] .aiw:not(:has(.aiw-letter)) .aiw-h::before{content:'';display:block;width:88px;height:88px;margin:4px auto 18px;border-radius:99px;background:#000 url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B79CF0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z'/%3E%3C/svg%3E") center/42px no-repeat}
+html[data-skin="siluet"] .aiw-h{font-size:24px!important;font-weight:800!important;letter-spacing:-.6px!important;line-height:1.2!important;margin-bottom:8px!important}
+html[data-skin="siluet"] .aiw-p{font-size:14px!important;line-height:1.5!important}
+html[data-skin="siluet"] .aiw-btn{background:var(--text)!important;color:#0B0B0B!important;border-radius:99px!important;padding:14px!important;font-size:15px!important;font-weight:700!important;margin-top:18px!important}
+html[data-skin="siluet"] .aiw-opt{background:#000!important;border-radius:18px!important;text-align:left}
+html[data-skin="siluet"] .aiw-sw.on{background:var(--text)!important}html[data-skin="siluet"] .aiw-sw.on i{background:#0B0B0B!important}
+html[data-skin="siluet"] .aiw-letter p{font-size:16px!important;line-height:1.6!important;color:var(--text)!important}
+html[data-skin="siluet"] .aiw-letter p:first-child{font-size:22px!important;font-weight:800!important;letter-spacing:-.5px!important;line-height:1.25!important}
+html[data-skin="siluet"] .aiw-letter p.q{background:var(--text)!important;color:#0B0B0B!important;border:none!important;border-radius:20px 20px 20px 6px!important;padding:14px 16px!important}
+html[data-skin="siluet"] .aiw-foot button{background:#000!important;color:var(--text)!important;border-radius:99px!important;padding:8px 14px!important}
+html[data-skin="siluet"] .vaq-h{font-size:20px!important;font-weight:800!important;letter-spacing:-.4px!important;text-transform:none!important;color:var(--text)!important;margin:26px 2px 12px!important}
+html[data-skin="siluet"] .vaq-h button{background:#1C1C1C!important;color:var(--muted)!important;border-radius:99px!important;padding:7px 12px!important;font-size:12px!important}
+html[data-skin="siluet"] .vaq-chip{background:#1C1C1C!important;border:none!important;border-radius:99px!important;color:var(--text)!important;font-size:14px!important;font-weight:600!important;padding:13px 18px!important}
+html[data-skin="siluet"] .vaq-msg{font-size:15px!important;border-radius:22px!important}
+html[data-skin="siluet"] .vaq-msg.u{background:var(--text)!important;color:#0B0B0B!important;border-bottom-right-radius:6px!important}
+html[data-skin="siluet"] .vaq-msg.a{background:#1C1C1C!important;color:var(--text)!important;border-bottom-left-radius:6px!important}
+html[data-skin="siluet"] .vaq-msg.w{background:#1C1C1C!important}
+html[data-skin="siluet"] .vaq-row{background:#1C1C1C;border-radius:28px;padding:6px 6px 6px 4px;align-items:flex-end}
+html[data-skin="siluet"] .vaq-in{background:transparent!important;border:none!important;min-height:44px!important;font-size:15px!important}
+html[data-skin="siluet"] .vaq-send{width:44px!important;height:44px!important;padding:0!important;border-radius:99px!important;background:var(--text)!important;color:#0B0B0B!important;display:grid;place-items:center}
+html[data-skin="siluet"] .vaq-send svg{width:20px;height:20px}
+html[data-skin="siluet"] .vaq-note{font-size:12px!important;color:var(--muted)!important;text-align:center}
+/* V103.8: Siluet · Finansal Analiz alt sayfaları A — puan, kartopu, sızıntı, cüzdanlarım, abonelikler (sistem: notlar/siluet_sistem.md) */
+.sla-lede{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.25;color:var(--text);margin:2px 2px 14px}
+.sla-split{display:flex;gap:3px;height:16px;margin:0 0 12px}.sla-split i{border-radius:99px;min-width:5px;background:#333}
+.sla-split .s1,.sla-fr i.s1{background:rgba(243,243,241,.92)}.sla-split .s2,.sla-fr i.s2{background:rgba(243,243,241,.62)}.sla-split .s3,.sla-fr i.s3{background:rgba(243,243,241,.4)}.sla-split .s4,.sla-fr i.s4{background:rgba(243,243,241,.24)}.sla-split .k{background:var(--accent)}.sla-split .e{background:#262626}
+.sla-fis{background:#1C1C1C;border-radius:22px;padding:2px 14px}
+.sla-fr{display:flex;align-items:flex-start;gap:12px;padding:12px 0}.sla-fr + .sla-fr{border-top:1px solid #262626}
+.sla-fr > i{flex:none;width:26px;height:26px;border-radius:99px;background:#000;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;line-height:1;color:var(--text)}
+.sla-fr > i.p{color:var(--accent)}.sla-fr > i:is(.s1,.s2){color:#0B0B0B}
+.sla-frt{flex:1;min-width:0}.sla-frt b{display:block;font-size:14px;font-weight:700;color:var(--text);line-height:1.3}.sla-frt span{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.45;margin-top:3px}
+.sla-frv{font-size:15px;font-weight:800;white-space:nowrap;color:var(--text);font-variant-numeric:tabular-nums;padding-top:3px}.sla-frv.pos{color:var(--accent)}
+.sla-tot{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--text);color:#0B0B0B;border-radius:22px;padding:14px 18px;margin-top:10px}
+.sla-tot span{font-size:14px;font-weight:700;line-height:1.25}.sla-tot b{font-size:clamp(22px,7.4vw,30px);font-weight:800;letter-spacing:-.8px;white-space:nowrap;font-variant-numeric:tabular-nums}.sla-tot.neg b{color:#B23A26}
+:is(.sla-note,.sla-foot){font-size:12.5px;font-weight:500;line-height:1.5;color:var(--muted)}.sla-note{background:#1C1C1C;border-radius:18px;padding:12px 14px;margin-top:10px}.sla-foot{margin:12px 4px 4px}
+:is(.sla-note,.sla-foot,.sla-ins) b{color:var(--text);font-weight:700}
+.slc-h2.sla-h2{margin:24px 2px 10px;gap:10px}
+/* puan */
+.sla-score{background:#1C1C1C;border-radius:22px;padding:18px 14px 16px;text-align:center}
+.sla-st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted)}.sla-st i{width:8px;height:8px;border-radius:99px;background:var(--text)}
+.sla-st i.pos,.sla-hl.pos em{background:none;color:var(--accent)}.sla-st i.pos{background:var(--accent)}.sla-st i.warn{background:var(--warning)}.sla-st i.neg{background:var(--danger)}
+.sla-hl em{font-style:normal}.sla-hl.warn em{color:var(--warning)}.sla-hl.neg em{color:var(--danger)}
+.sla-sn{margin-top:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}.sla-sn b{font-size:clamp(56px,18vw,72px);font-weight:800;letter-spacing:-3px;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}.sla-sn small{font-size:18px;font-weight:700;color:var(--muted);margin-left:4px}
+.sla-caps{display:flex;gap:3px;margin-top:14px;cursor:pointer}.sla-caps i{flex:1;height:22px;border-radius:99px;background:#333}.sla-caps i.on{background:var(--text)}
+.sla-hint{font-size:12px;font-weight:500;color:var(--muted);margin-top:8px}
+.slc-head.sla-hl{margin:18px 4px 6px}
+.sla-p{font-size:14px;font-weight:500;line-height:1.5;color:var(--muted);margin:0 6px}.sla-p b{color:var(--text)}
+.sla-m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;text-align:left}.sla-m3 > div{background:#262626;border-radius:16px;padding:12px 10px;min-width:0}
+.sla-m3 span{display:block;font-size:12px;font-weight:600;color:var(--muted)}.sla-m3 .sc-cp-m-v{display:block;font-size:18px;letter-spacing:-.4px;margin-top:10px;overflow:hidden}
+.sla-break{margin-top:12px;background:#262626;border-radius:18px;padding:12px 14px;text-align:left}.sla-break[hidden]{display:none}
+.sla-bh{font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:6px;line-height:1.4}
+.sla-br{display:grid;grid-template-columns:66px 1fr auto 28px;align-items:center;gap:8px;padding:6px 0;font-size:13px}.sla-br span{font-weight:600;color:var(--text)}
+.sla-brc{display:flex;gap:3px}.sla-brc i{flex:1;height:8px;border-radius:99px;background:#3A3A3A}.sla-brc i.warn{background:var(--warning)}.sla-brc i.neg{background:var(--danger)}
+.sla-br b{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}.sla-br em{font-style:normal;font-weight:800;text-align:right;color:var(--muted)}.sla-br em.warn{color:var(--warning)}.sla-br em.neg{color:var(--danger)}
+.sla-bf{font-size:11px;font-weight:500;color:var(--muted);margin-top:8px;line-height:1.4}
+.sla-trend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}.sla-tcap{width:100%;font-size:12px;font-weight:600;color:var(--muted)}
+.sla-tc{background:#000;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--text)}.sla-tc.pos{color:var(--accent)}.sla-tc.neg{color:var(--danger)}
+/* ortak kahraman ve listeler */
+.sla-lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.sld-big.sla-big{overflow-wrap:anywhere}.sld-big.sla-big.pos{color:var(--accent)}.sld-big.sla-big.warn{color:var(--warning)}.sld-big.sla-big.neg{color:var(--danger)}
+.sla-sub{font-size:13px;font-weight:500;color:var(--muted);margin-top:6px;line-height:1.4;min-height:18px}.sla-sub b{color:var(--text)}
+.sla-early{color:var(--accent);font-weight:700}
+.sla-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:10px}.sla-3 > div{background:#1C1C1C;border-radius:18px;padding:12px 12px 13px;min-width:0}
+.sla-3 b{display:block;font-size:clamp(18px,5.6vw,24px);font-weight:800;letter-spacing:-.5px;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}.sla-3 b.warn{color:var(--warning)}.sla-3 b.neg{color:var(--danger)}.sla-3 span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}
+.sla-ins{display:flex;align-items:center;gap:12px;background:#1C1C1C;border-radius:22px;padding:12px 14px 12px 10px;margin-top:10px;font-size:13px;font-weight:500;line-height:1.45;color:var(--muted)}
+.sla-ins .slc-ri{color:var(--text)}.sla-ins .slc-ri.bad{color:var(--danger)}.sla-ins .slc-ri.warn{color:var(--warning)}.sla-ins .slc-ri.good{color:var(--accent)}
+.sla-list{background:#1C1C1C;border-radius:22px;padding:2px 14px 2px 10px;margin-top:10px}
+.sla-lr{padding:12px 0}.sla-lr + .sla-lr{border-top:1px solid #262626}.sla-lr.off{opacity:.5}
+.sla-top{display:flex;align-items:center;gap:12px}
+.sla-cnt{font-size:13px!important;color:var(--text)!important}.sla-let{color:var(--text)!important;font-size:16px!important}
+.sla-wic svg,.sla-wic svg :not([stroke="none"]){stroke:var(--text)!important}
+.slc-rd.neg{color:var(--danger)}
+.sla-bar{height:6px;border-radius:99px;background:#2E2E2E;margin:10px 0 0 52px;overflow:hidden}.sla-bar i{display:block;height:100%;border-radius:99px;background:var(--text)}
+.sla-caps10{display:flex;gap:3px;margin:10px 0 0 52px}.sla-caps10 i{flex:1;height:10px;border-radius:99px;background:#333}.sla-caps10 i.on{background:var(--text)}.sla-caps10.warn i.on{background:var(--warning)}.sla-caps10.neg i.on{background:var(--danger)}
+.sla-xb{flex:none;width:34px;height:34px;border-radius:99px;border:none;background:#000;color:var(--muted);display:grid;place-items:center;cursor:pointer;position:relative}.sla-xb::after{content:'';position:absolute;inset:-5px}.sla-xb.on{background:var(--text);color:#0B0B0B}
+/* kartopu */
+.sla-q{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 4px 12px;font-size:14px;font-weight:600;color:var(--text)}.sla-q b{font-size:17px;font-weight:800;white-space:nowrap}
+input[type=range].sc-range.sla-range{height:8px}
+input[type=range].sc-range.sla-range::-webkit-slider-thumb{width:28px;height:28px;background:var(--text);border:4px solid #141414;box-shadow:none}
+.sla-tl{position:relative}.sla-tl::before{content:'';position:absolute;left:25px;top:16px;bottom:16px;width:2px;background:#262626}
+.sla-sr{display:flex;align-items:center;gap:14px;padding:7px 0;position:relative}
+.sla-dc{width:52px;flex:none;text-align:center;background:#1C1C1C;border-radius:16px;padding:8px 0;position:relative}.sla-dc b{display:block;font-size:17px;font-weight:800;color:var(--text);line-height:1.1}.sla-dc i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--muted)}
+.sla-sr:last-child .sla-dc{background:var(--text)}.sla-sr:last-child .sla-dc :is(b,i){color:#0B0B0B}
+.sla-srt{flex:1;min-width:0}.sla-srt b{display:block;font-size:15px;font-weight:700;color:var(--text);overflow-wrap:anywhere}.sla-srt span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.sla-sr em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap;flex:none}
+@media (max-width:360px){:is(.sla-bar,.sla-caps10){margin-left:0}.sla-br{grid-template-columns:58px 1fr auto 24px}}
+/* V103.8: Siluet · karo ayrıntı sayfası (Zorunlu ödemeler, Taksit yükü, acil fon) ve alt sayfa başlıkları */
+html[data-skin="siluet"] #nxSheet .nx-lede,html[data-skin="siluet"] .nx-lede{font-size:22px!important;font-weight:700!important;letter-spacing:-.4px!important;line-height:1.25!important;color:var(--text)!important;text-align:center;margin:2px 8px 16px!important}
+html[data-skin="siluet"] :is(#nxSheetTitle,#drvSheetTitle){font-size:20px!important;font-weight:800!important;letter-spacing:-.4px}
+.slz-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--warning)}.slz-dot.ok{background:var(--accent)}.slz-dot.bad{background:var(--danger)}
+.slz-dn{font-size:clamp(48px,15vw,60px);font-weight:800;letter-spacing:-2px;line-height:1;margin-top:6px;color:var(--text);font-variant-numeric:tabular-nums}.slz-dn.warn{color:var(--warning)}.slz-dn.bad{color:var(--danger)}
+.slz-dcaps{display:flex;gap:3px;margin-top:16px}.slz-dcaps i{flex:1;height:16px;border-radius:99px;background:#333;position:relative}.slz-dcaps i.on{background:var(--text)}.slz-dcaps i.on.warn{background:var(--warning)}.slz-dcaps i.on.bad{background:var(--danger)}
+.slz-dcaps i.th::after{content:'';position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--text);border-radius:2px}
+.slz-dth{font-size:12px;font-weight:600;color:var(--muted);margin-top:8px}
+.slz-dm .slc-h2{margin-top:20px}.slz-dm .sla-ins .slc-ri svg{width:20px;height:20px}.slz-dm .sla-ins .slc-ri{width:36px;height:36px;flex:none}.slz-dmh{font-size:13px;font-weight:600;color:var(--muted);margin:16px 2px 0}
+.slz-dbtn{margin-top:14px!important;background:var(--text)!important;color:#0B0B0B!important}
+/* ══ V103.8: SİLUET · Analiz alt sayfaları B — Hedeflerim, Alışkanlıklarım, Aylık karne, Ya şöyle olursa? (yapısal; Klasik'e dokunmaz) ══ */
+.slb-neg{color:var(--danger)!important}.slb-pos{color:var(--accent)!important}
+.slb-lbl{font-size:13px;font-weight:600;color:var(--muted)}
+/* Hedeflerim */
+.slb-g{background:#1C1C1C;border-radius:22px;padding:16px 16px 14px;margin-bottom:10px}
+.slb-gt{display:flex;align-items:center;gap:14px;margin-bottom:8px}.slb-gt .slg-ring{margin:0}
+.slb-gp{font-size:12px;font-weight:800;color:var(--text);letter-spacing:-.3px}
+.slb-gb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:12px}
+.slb-gb > span{font-size:13px;font-weight:600;color:var(--muted);width:84px}
+.slb-gbt{height:14px;border-radius:99px;background:#2E2E2E;overflow:hidden}.slb-gbt i{display:block;height:100%;border-radius:99px;background:var(--text)}.slb-gbt i.pos{background:var(--accent)}
+.slb-gb b{font-size:18px;font-weight:800;color:var(--text);text-align:right;white-space:nowrap;min-width:58px;line-height:1.05;font-variant-numeric:tabular-nums}.slb-gb b.pos{color:var(--accent)}
+.slb-gb b small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.slb-gn{font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.45;margin-top:12px}
+.slb-gs{font-size:13px;font-weight:500;color:var(--muted);margin-top:8px;line-height:1.4}
+.slb-gl{background:#1C1C1C;border-radius:22px;overflow:hidden}
+.slb-gr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;font-size:14px;font-weight:600;color:var(--muted)}
+.slb-gr + .slb-gr{border-top:1px solid #262626}
+.slb-gr b{color:var(--text);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.slb-gr.tot{background:var(--text);color:#0B0B0B;border-top:none}.slb-gr.tot b{color:#0B0B0B;font-size:17px;white-space:nowrap}.slb-gr.tot.neg{background:var(--danger)}
+.slb-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slb-g3 > div{background:#1C1C1C;border-radius:20px;padding:12px 8px;text-align:center;min-width:0}
+.slb-g3b{height:72px;display:flex;align-items:flex-end;justify-content:center}.slb-g3b i{width:26px;border-radius:99px;background:var(--text)}.slb-g3b i.neg{background:var(--danger)}
+.slb-g3 b{display:block;font-size:clamp(13px,4vw,16px);font-weight:800;color:var(--text);margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slb-g3 span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+/* Alışkanlıklarım */
+html[data-skin="siluet"] #habitsSection .wk-card{background:#1C1C1C;border:none;border-radius:22px;padding:16px 16px 14px;margin-bottom:0}
+html[data-skin="siluet"] #habitsSection .wk-title{font-size:15px;font-weight:700;color:var(--text);letter-spacing:0;text-transform:none}
+html[data-skin="siluet"] #habitsSection .wk-sub{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;text-transform:none}
+html[data-skin="siluet"] #wkBars{height:150px;gap:8px;margin-top:14px}
+html[data-skin="siluet"] #wkBars .wk-lbl{font-size:12px;font-weight:600}
+.slb-wc em{font-style:normal;font-size:11px;font-weight:700;color:var(--danger);white-space:nowrap;line-height:1}
+.slb-wb{width:100%;max-width:30px;border-radius:99px;background:rgba(243,243,241,.38);min-height:8px;transition:height .5s cubic-bezier(.32,0,.15,1)}
+.slb-wb.hi{background:var(--danger)}.slb-wb.lo{background:var(--accent)}
+.slb-in{display:flex;gap:12px;align-items:flex-start;background:#1C1C1C;border-radius:22px;padding:14px 14px 14px 12px;margin-top:10px}
+.slb-in .slc-ri svg{width:19px;height:19px;stroke:var(--text)!important}
+.slb-inb{flex:1;min-width:0}
+.slb-int{font-size:12px;font-weight:700;color:var(--muted)}.slb-int.neg{color:var(--danger)}.slb-int.warn{color:var(--warning)}.slb-int.pos{color:var(--accent)}
+.slb-int2{font-size:15px;font-weight:700;color:var(--text);line-height:1.4;margin-top:3px}.slb-int2 b{color:var(--text)!important;font-weight:800}
+.slb-ins{font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.5;margin-top:4px}
+/* Aylık karne */
+.slb-rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.slb-rh b{font-size:20px;font-weight:800;color:var(--text);text-align:center}
+.slb-rn{width:40px;height:40px;border-radius:99px;background:#1C1C1C;border:none;color:var(--text);font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;flex:none;-webkit-tap-highlight-color:transparent}
+.slb-rn:disabled{opacity:.25;cursor:default}
+.slb-rg{background:#1C1C1C;border-radius:22px;padding:22px 18px 20px;text-align:center}
+.slb-rgl{width:96px;height:96px;margin:0 auto;border-radius:99px;background:var(--text);color:#0B0B0B;display:grid;place-items:center;font-size:54px;font-weight:800;line-height:1}
+.slb-rgs{font-size:15px;font-weight:600;color:var(--text);line-height:1.45;margin-top:14px}
+.slb-rt{margin-top:10px}.slb-rt .sl-tile{background:#1C1C1C;cursor:default;min-height:0}.slb-rt .sl-tl{padding-right:0}.slb-rt .sl-tv{margin-top:16px}
+.slb-caps{display:flex;gap:2px;margin-top:12px}.slb-caps i{flex:1;height:12px;border-radius:99px;background:#333}.slb-caps i.on{background:var(--text)}
+.slb-caps.warn i.on{background:var(--warning)}.slb-caps.neg i.on{background:var(--danger)}
+.slb-rsp{display:flex;align-items:flex-end;gap:4px;height:30px;margin-top:12px}.slb-rsp i{flex:1;max-width:14px;border-radius:99px;background:rgba(243,243,241,.38)}
+.slb-rsp i.now{background:var(--text)}.slb-rsp i.neg{background:var(--danger)}.slb-rsp i.nil{background:#262626;height:4px}
+.slb-rl{margin-top:10px}
+/* Ya şöyle olursa? */
+html[data-skin="siluet"] .sc-presets{gap:8px;padding:2px 2px 14px}
+html[data-skin="siluet"] .sc-chip{background:#000!important;border:none!important;box-shadow:none!important;color:var(--text)!important;font-weight:700;font-size:13px;padding:10px 15px}
+html[data-skin="siluet"] .sc-chip svg{stroke:currentColor!important}
+html[data-skin="siluet"] .sc-chip.on{background:var(--text)!important;color:#0B0B0B!important}
+.slb-cp{background:#1C1C1C!important;border:none!important;border-radius:22px!important;padding:18px 16px 16px!important;box-shadow:none!important}
+.slb-cp::before{display:none!important}
+.slb-cph{text-align:center}
+.slb-big{font-size:clamp(34px,11vw,44px);font-weight:800;letter-spacing:-1.3px;line-height:1.05;color:var(--text);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slb-cph .sc-cp-m-d{font-size:13px;margin-top:4px}
+.slb-cp .sc-chart{margin:10px -4px 2px}
+html[data-skin="siluet"] #scLine{stroke:var(--text);stroke-width:2}
+html[data-skin="siluet"] :is(#scAG0,#scAG1){stop-color:#F3F3F1}
+html[data-skin="siluet"] #scAG0{stop-opacity:.14}
+html[data-skin="siluet"] #scEndDot{fill:var(--text)}
+html[data-skin="siluet"] #scEndVal{display:none}
+html[data-skin="siluet"] #scGhost{stroke:#5A5A5A}
+html[data-skin="siluet"] #scZero{stroke:#3A3A3A}
+html[data-skin="siluet"] :is(#scScrubDot,#scScrubDotB){fill:var(--text)}
+html[data-skin="siluet"] #scScrubLine{stroke:rgba(243,243,241,.4)}
+html[data-skin="siluet"] #scScrubRect{fill:#F3F3F1;stroke:none}
+html[data-skin="siluet"] #scScrubT1{fill:#5A5A5A;letter-spacing:0;font-weight:700}
+html[data-skin="siluet"] #scScrubT2{fill:#0B0B0B}
+html[data-skin="siluet"] #scScrubT3{fill:#3A3A3A}
+html[data-skin="siluet"] #scXlab text{fill:var(--muted)}
+.slb-lr{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid #262626}
+.slb-ln{width:22px;height:22px;border-radius:99px;background:#000;box-shadow:inset 0 0 0 1.5px #F3F3F1;color:var(--text);font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+.slb-ld{width:44px;flex:none;text-align:center;line-height:1}.slb-ld b{display:block;font-size:18px;font-weight:800;color:var(--text)}.slb-ld i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px}
+.slb-lt{flex:1;min-width:0}.slb-lt b{display:block;font-size:14px;font-weight:700;color:var(--text);line-height:1.3}.slb-lt span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.slb-cpt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.slb-cpt .sc-cp-m{background:#262626!important;border:none!important;border-radius:18px!important;padding:12px!important}
+.slb-cpt .sc-cp-m-l{font-size:12px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important;margin-bottom:4px}
+.slb-cpt .sc-cp-m-v{font-size:20px;color:var(--text)}
+.slb-cps{display:flex;align-items:center;gap:14px;background:#262626;border-radius:18px;padding:12px 14px 12px 12px;margin-top:8px}
+.slb-cps .sc-cp-avatar{width:60px;flex:0 0 60px}
+.slb-cps .sc-cp-avatar-host{width:60px;height:60px;background:#000;border-radius:99px;padding:8px;box-sizing:border-box}
+.slb-cpsc{flex:1;min-width:0}
+.slb-cpr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.slb-cps .sc-cp-score{font-size:30px;color:var(--text);letter-spacing:-1px}
+.slb-cps .sc-cp-risk{text-transform:none;letter-spacing:0;font-size:13px;font-weight:700;margin-top:0;white-space:nowrap}
+.slb-cps .slb-caps{margin-top:8px}
+.slb-cps .sc-cp-charname{color:var(--muted)!important;font-size:12px;font-weight:600;margin-top:8px}
+.slb-cp .sc-cp-note{font-size:14px;font-weight:600;line-height:1.5;color:var(--muted);margin-top:14px}.slb-cp .sc-cp-note b{color:var(--text)}
+html[data-skin="siluet"] #planSimBlock > div:has(> #planScenSliders){background:#1C1C1C!important;border-radius:22px!important;margin-top:12px!important}
+html[data-skin="siluet"] .sc-q-card{border-bottom:1px solid #262626}
+html[data-skin="siluet"] .sc-q-label{font-size:15px;font-weight:700}
+html[data-skin="siluet"] .sc-q-card.active .sc-q-label{color:var(--text)}
+html[data-skin="siluet"] .sc-q-bigval{font-size:20px;text-decoration-color:#4A4A4A!important}
+html[data-skin="siluet"] input[type=range].sc-range{--sc-fill:#F3F3F1!important;--sc-glow:rgba(243,243,241,.14)!important;height:6px}
+html[data-skin="siluet"] input[type=range].sc-range::-webkit-slider-thumb{border-color:#1C1C1C;box-shadow:none}
+html[data-skin="siluet"] .sc-reset-btn{margin-top:12px;border:1.5px solid #3A3A3A;border-radius:99px;color:var(--text);font-weight:700}
+html[data-skin="siluet"] .sc-empty{color:var(--muted);font-size:14px}
+html[data-skin="siluet"] .sc-cockpit{background:#1C1C1C;border:none;border-radius:22px;box-shadow:none}
+html[data-skin="siluet"] .sc-cockpit::before{display:none}
+/* V103.10: Siluet · konu renkleri — gövde siyah-beyaz kalır; her bölümün kendi rengi simgesinde, ilerleme halkasında ve kutucuklarında */
+html[data-skin="siluet"]{--k-gelir:#8FC79B;--k-odeme:#A9A4F5;--k-kart:#7FB2E8;--k-borc:#E98B7F;--k-birikim:#7FD1C4;--k-hedef:#C9A6F2}
+html[data-skin="siluet"] .sl-disc[style*="color"] svg,html[data-skin="siluet"] .sl-disc[style*="color"] svg *{stroke:currentColor!important}
+.slz-caps i.good{background:var(--accent)}.slz-caps i.mid{background:var(--warning)}
+/* Aylık Plan: bölüm başlığı simgesi, halkası, kutucukları ve bekleyen satır simgeleri bölüm renginde */
+html[data-skin="siluet"] .card-collapse-header[onclick*="'income'"]{--k:var(--k-gelir)}
+html[data-skin="siluet"] .card-collapse-header[onclick*="'rec'"]{--k:var(--k-odeme)}
+html[data-skin="siluet"] .card-collapse-header[onclick*="'cards'"]{--k:var(--k-kart)}
+html[data-skin="siluet"] .card-collapse-header[onclick*="'debt'"]{--k:var(--k-borc)}
+html[data-skin="siluet"] .card-collapse-header[onclick*="'goal'"]{--k:var(--k-birikim)}
+html[data-skin="siluet"] .card-collapse-header[onclick*="'wish'"]{--k:var(--k-hedef)}
+html[data-skin="siluet"] .card-collapse-header .collapse-icon-wrap svg,html[data-skin="siluet"] .card-collapse-header .collapse-icon-wrap svg :not([stroke="none"]){stroke:var(--k,var(--text))!important}
+html[data-skin="siluet"] .card-collapse-header .collapse-icon-wrap.sl-rg::before{background:conic-gradient(var(--k,var(--text)) calc(var(--slr) * 1turn),#333 0)}
+html[data-skin="siluet"] #incomeBody{--k:var(--k-gelir)}html[data-skin="siluet"] #recBody{--k:var(--k-odeme)}html[data-skin="siluet"] #cardsBody{--k:var(--k-kart)}
+html[data-skin="siluet"] #debtBody{--k:var(--k-borc)}html[data-skin="siluet"] #goalBody{--k:var(--k-birikim)}html[data-skin="siluet"] #wishBody{--k:var(--k-hedef)}
+html[data-skin="siluet"] :is(#incomeBody,#recBody,#debtBody,#wishBody) .slp-ck:not(.on):not(.wait) svg,html[data-skin="siluet"] :is(#incomeBody,#recBody,#debtBody,#wishBody) .slp-ck:not(.on):not(.wait) svg :not([stroke="none"]){stroke:var(--k)!important}
+html[data-skin="siluet"] :is(#incomeBody,#recBody,#debtBody,#goalBody,#wishBody) .slp-ticks i.on{background:var(--k)}
+html[data-skin="siluet"] #debtBody .slp-tk i.on{background:var(--k)}
+html[data-skin="siluet"] #goalBody .slg-ring{background:conic-gradient(var(--k) calc(var(--p) * 1%),#3A3A3A 0)}
+html[data-skin="siluet"] #goalBody .slg-ring svg,html[data-skin="siluet"] #goalBody .slg-ring svg :not([stroke="none"]){stroke:var(--k)!important}
+html[data-skin="siluet"] #goalBody .slg-ring.full{background:var(--accent)}
+html[data-skin="siluet"] #cardsBody .slk-caps:not(.mid):not(.hi) i.on{background:var(--k)}
+html[data-skin="siluet"] #cardsBody .slk-top .slc-ri svg,html[data-skin="siluet"] #cardsBody .slk-top .slc-ri svg :not([stroke="none"]){stroke:var(--k)!important}
+/* V103.10: Siluet · konu renkleri alt sayfalarda, Yıllık Özet'te, VAULT'a Sor'da */
+html[data-skin="siluet"] #planSnowHost{--k:var(--k-borc)}
+html[data-skin="siluet"] #planLeakHost{--k:#7FB2E8}
+html[data-skin="siluet"] #planSubBlock{--k:#E98B7F}
+html[data-skin="siluet"] #planGoalBlock{--k:#7FB2E8}
+html[data-skin="siluet"] #habitsSection{--k:#F0A46B}
+html[data-skin="siluet"] #planSimBlock{--k:#B79CF0}
+html[data-skin="siluet"] #planReportBlock{--k:#8FC79B}
+/* puan */
+.sla-caps.pos i.on{background:var(--accent)}.sla-caps.warn i.on{background:var(--warning)}.sla-caps.neg i.on{background:var(--danger)}
+.sla-st i.pos{background:var(--accent)}.sla-st i.warn{background:var(--warning)}.sla-st i.neg{background:var(--danger)}
+/* kartopu: kaydırıcı ve tarih kutuları borç renginde, son borç (borçsuz) yeşil */
+html[data-skin="siluet"] #planSnowHost .sla-range::-webkit-slider-thumb{background:var(--k)}
+html[data-skin="siluet"] #planSnowHost .sla-dc b{color:var(--k)}
+html[data-skin="siluet"] #planSnowHost .sla-sr:last-child .sla-dc{background:var(--accent)}
+html[data-skin="siluet"] #planSnowHost .sla-sr:last-child .sla-dc b{color:#0B0B0B}
+/* sızıntı: çubuklar ve sıklık sayısı mavi */
+html[data-skin="siluet"] #planLeakHost .sla-bar i{background:var(--k)}
+html[data-skin="siluet"] #planLeakHost .sla-cnt{color:var(--k)!important}
+/* cüzdanlar: simge ve kapsüller cüzdanın kendi renginde (aşımda kırmızı, sınırda sarı) */
+html[data-skin="siluet"] #planBudgetBlock .sla-lr .sla-wic svg,html[data-skin="siluet"] #planBudgetBlock .sla-lr .sla-wic svg :not([stroke="none"]){stroke:var(--k)!important}
+html[data-skin="siluet"] #planBudgetBlock .sla-caps10:not(.warn):not(.neg) i.on{background:var(--k)}
+/* abonelikler: harf daireleri mercan, ampul sarı */
+html[data-skin="siluet"] #planSubBlock .sla-lr .sla-let{color:var(--k)!important}
+html[data-skin="siluet"] #planSubBlock .sla-ins .slc-ri,html[data-skin="siluet"] #planSubBlock .sla-ins .slc-ri svg{color:var(--warning);stroke:var(--warning)}
+/* hedefler: halka ve "mevcut hızla" çubuğu mavi ("tüm kalanla" yeşil kalır) */
+html[data-skin="siluet"] #planGoalBlock .slg-ring{background:conic-gradient(var(--k) calc(var(--p) * 1%),#3A3A3A 0)}
+html[data-skin="siluet"] #planGoalBlock .slg-ring.full{background:var(--accent)}
+html[data-skin="siluet"] #planGoalBlock .slb-gp{color:var(--k)}
+html[data-skin="siluet"] #planGoalBlock .slb-gbt i:not(.pos){background:var(--k)}
+html[data-skin="siluet"] #planGoalBlock .slb-g3b i{background:var(--k)}
+/* alışkanlıklar: içgörü simgeleri turuncu */
+html[data-skin="siluet"] #habitsSection .slb-in .slc-ri svg{stroke:var(--k)!important}
+/* karne: tasarruf kapsülleri ve limit uyumu yeşil */
+html[data-skin="siluet"] #planReportBlock .slb-rsp i{background:color-mix(in srgb,var(--k) 45%,transparent)}
+html[data-skin="siluet"] #planReportBlock .slb-rsp i.now{background:var(--k)}
+html[data-skin="siluet"] #planReportBlock .slb-caps:not(.warn):not(.neg) i.on{background:var(--k)}
+/* simülasyon: çizgi mavi (Analiz karosundaki gibi), işaretler mor, puan kapsülleri yeşil */
+html[data-skin="siluet"] #scLine{stroke:#7FB2E8}
+html[data-skin="siluet"] :is(#scAG0,#scAG1){stop-color:#7FB2E8}
+html[data-skin="siluet"] #scEndDot{fill:#7FB2E8}
+html[data-skin="siluet"] #planSimBlock .slb-ln{box-shadow:inset 0 0 0 1.5px var(--k);color:var(--k)}
+html[data-skin="siluet"] #planSimBlock .slb-caps:not(.warn):not(.neg) i.on{background:var(--accent)}
+/* karo ayrıntısı: "iyi" durumda kapsüller yeşil */
+.slz-dcaps i.on.ok{background:var(--accent)}
+/* Yıllık Özet: artıda kapanan aylar yeşil */
+.slz-yb i:not(.neg):not(.now):not(.no){background:var(--accent)}
+/* Özet: Analiz kapısındaki puan, VAULT'a Sor simgesi */
+.slz-fa-sc.low b{color:var(--accent)}.slz-fa-sc.mid b{color:var(--warning)}.slz-fa-sc.high b{color:var(--danger)}
+.slz-va-top .slc-ri svg{stroke:#B79CF0!important}
+/* V103.10: Siluet · Klasik'ten kalan parçalar: cüzdan düzenleme, istatistik, Kart Ekle ayracı, "Nereye gidecek" kutusu, Claude düğmeleri, Kategoriler; Özet borç/hedef kartı renkleri */
+.slz-bh{text-align:center;padding:4px 0 6px}.slz-bh b{display:block;font-size:22px;font-weight:800;color:var(--text);margin-top:12px;letter-spacing:-.4px}.slz-bh span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:2px}
+.slz-bhc{width:84px;height:84px;border-radius:99px;background:#000;display:grid;place-items:center;margin:0 auto}
+.slz-bhc svg,.slz-bhc svg :not([stroke="none"]){stroke:currentColor!important}
+html[data-skin="siluet"] .ef-label{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;color:var(--muted)!important}
+html[data-skin="siluet"] .ef-in{background:#262626!important;border:none!important;border-radius:16px!important;font-family:inherit!important}
+html[data-skin="siluet"] .ef-seg{background:#262626!important;border:none!important;border-radius:99px!important;padding:4px!important}
+html[data-skin="siluet"] .ef-seg-b{border-radius:99px!important;font-family:inherit!important}
+html[data-skin="siluet"] .ef-seg-b.active{background:var(--text)!important;color:#0B0B0B!important;box-shadow:none!important}
+html[data-skin="siluet"] .ef-order{background:#262626!important;border:none!important;border-radius:99px!important}
+html[data-skin="siluet"] .ef-order-btn{background:#000!important;border:none!important;border-radius:99px!important;color:var(--text)!important;font-family:inherit!important}
+html[data-skin="siluet"] .ef-color.sel{box-shadow:0 0 0 2px #1C1C1C,0 0 0 4px var(--text)!important;border-color:transparent!important}
+html[data-skin="siluet"] .bgt-cta{background:var(--text)!important;color:#0B0B0B!important;border-radius:99px!important;box-shadow:none!important;font-family:inherit!important}
+html[data-skin="siluet"] .bgt-cta::before,html[data-skin="siluet"] .bgt-cta::after{display:none!important}
+html[data-skin="siluet"] .bgt-cta-danger{background:transparent!important;border:none!important;color:var(--danger)!important}
+html[data-skin="siluet"] #statsPage{--k:var(--text)}
+html[data-skin="siluet"] #statsPage[data-k="rec"]{--k:var(--k-odeme)}html[data-skin="siluet"] #statsPage[data-k="debt"]{--k:var(--k-borc)}html[data-skin="siluet"] #statsPage[data-k="goal"]{--k:var(--k-birikim)}
+html[data-skin="siluet"] #statsItemLabel{font-size:20px!important;color:var(--text)!important}
+html[data-skin="siluet"] #statsPage .stats-list-label{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:800!important;color:var(--text)!important}
+html[data-skin="siluet"] #statsPage .stats-list-avg{color:var(--k)!important;font-size:12px!important}
+html[data-skin="siluet"] #statsPage .stats-row-bar-wrap{height:8px!important;background:#262626!important}
+html[data-skin="siluet"] #statsPage .stats-row-bar{background:var(--k)!important;opacity:.45}
+html[data-skin="siluet"] #statsPage .stats-row-bar[style*="#2DB866"]{opacity:1}
+html[data-skin="siluet"] .cc-divider span{color:var(--muted)!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important}
+html[data-skin="siluet"] .dl-bubble{background:#262626!important;border:none!important;border-radius:16px!important}
+html[data-skin="siluet"] .dl-bubble::after{border-bottom-color:#262626!important}
+html[data-skin="siluet"] .dl-bubble .dl-bh{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important}
+html[data-skin="siluet"] .ai-btn{border-radius:99px!important;font-family:inherit!important}
+html[data-skin="siluet"] .ai-btn{border:none!important;background:#262626!important}
+html[data-skin="siluet"] .ai-btn.pri{background:var(--text)!important;color:#0B0B0B!important;box-shadow:none!important}
+html[data-skin="siluet"] .cc-inst-head span{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important}
+html[data-skin="siluet"] :is(#catTabExpense,#catTabIncome).active{box-shadow:none!important}
+html[data-skin="siluet"] #debtSummaryCard{--k:var(--k-borc)}html[data-skin="siluet"] #wishSummaryCard{--k:var(--k-hedef)}
+html[data-skin="siluet"] :is(#debtSummaryCard,#wishSummaryCard) .slc-ri svg,html[data-skin="siluet"] :is(#debtSummaryCard,#wishSummaryCard) .slc-ri svg :not([stroke="none"]){stroke:var(--k)!important}
+html[data-skin="siluet"] #debtSummaryCard .sld-ticks i.on{background:var(--k)}
 /* ══ V103.3: GECE (Co–Star etkisi) — gece kâğıdı + silik perspektif, serif konuşur, daktilo ölçer, renk yok, ters etiket ══ */
 html[data-skin="gece"]{--bg:#0D0D0C;--surface:#151514;--surface2:#1C1C1A;--surface3:#262624;--border:#262624;--text:#E8E6E1;--muted:#8C8A85;--accent:#E8E6E1;--accent-dim:rgba(232,230,225,.10);--accent-glow:rgba(232,230,225,.06);--danger:#D2694F;--danger-dim:rgba(210,105,79,.14);--warning:#CDBA8C}
 html[data-skin="gece"] body,html[data-skin="gece"] #appWrap{background-color:#0D0D0C}
@@ -4231,7 +4614,7 @@ html[data-skin="gece"] .pz-row .a small,html[data-skin="gece"] .pz-row .n small{
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.7 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.10 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -6841,6 +7224,18 @@ function renderBudgetStatus() {
 
   const warnPath = '<path d="M12 9v4"/><path d="M12 16v.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7 -3L13.7 3.9a2 2 0 0 0 -3.4 0z"/>';
   const goodPath = '<path d="M5 12l5 5l10 -10"/>';
+  if (_isSl()) { // V103.8: Siluet · ortalı kullanım yüzdesi, üç karo (yolunda / sınırda / aşıldı), cüzdan satırları 10 kapsüllü
+    const tone = over.length ? 'neg' : near.length ? 'warn' : '';
+    el.innerHTML = `<div class="sla-bud">
+      <div class="sld-hero"><div class="sla-lbl">${B.length} cüzdan takipte</div><div class="sld-big sla-big ${tone}">%${pct}</div><div class="sla-sub">Toplam ${fmtTL(Math.round(spent))} / ${fmtTL(cap)} kullanıldı</div></div>
+      <div class="sla-3"><div><b>${okCount}</b><span>Yolunda</span></div><div><b class="${near.length ? 'warn' : ''}">${near.length}</b><span>Sınırda</span></div><div><b class="${over.length ? 'neg' : ''}">${over.length}</b><span>Aşıldı</span></div></div>
+      <div class="sla-ins"><span class="slc-ri ${icls}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icls === 'good' ? goodPath : warnPath}</svg></span><div>${insight}</div></div>
+      <div class="sla-list">${B.map(b => { const p = Math.min(100, b.amount > 0 ? b.spent / b.amount * 100 : 0), ov = b.amount > 0 && b.spent > b.amount, nr = !ov && b.amount > 0 && b.spent / b.amount >= .85, on = Math.round(p / 10);
+        return `<div class="sla-lr" style="--k:${b.color || 'var(--text)'}"><div class="sla-top"><div class="slc-ri sla-wic">${budgetIconSvg(b, 18)}</div><div class="slc-rt"><b>${esc(b.name)}</b><span>${b.period === 'monthly' ? 'aylık' : 'tek seferlik'}</span></div><div class="slc-rd${ov ? ' neg' : ''}">${fmtTL(Math.round(b.spent))}<small>/ ${fmtTL(b.amount)}</small></div></div><div class="sla-caps10 ${ov ? 'neg' : nr ? 'warn' : ''}">${Array.from({ length: 10 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div></div>`; }).join('')}</div>
+      <div class="sla-foot">Cüzdan harcamaların günlük limitine ve istatistiklerine zaten yansıyor — bu kart yalnız cüzdan hedeflerini özetler.</div>
+    </div>`;
+    return;
+  }
   el.innerHTML = `
     <div class="bs-card">
       <div class="bs-head">
@@ -7034,6 +7429,7 @@ function renderBudgetEdit(b) {
   document.getElementById('bgtBody').innerHTML = `
     <div class="wz-hd"><span class="wz-title">${esc(b.name)} · Düzenle</span><button class="wz-x" onclick="closeBudgetSheet()">&times;</button></div>
     <div class="wz-body" style="padding-top:6px">
+      ${_isSl() ? `<div class="slz-bh"><div class="slz-bhc" id="ebHeroIc" style="color:${_editColor}">${budgetIconSvg(b, 34)}</div><b>${esc(b.name)}</b><span>${fmtTL(b.amount)} · ${_editPeriod === 'monthly' ? 'her ay' : 'tek seferlik'}</span></div>` : ''}
       <div class="ef-label">Cüzdan Adı</div>
       <input class="ef-in" id="ebName" value="${esc(b.name)}">
       <div class="ef-label">Süre</div>
@@ -7053,7 +7449,7 @@ function renderBudgetEdit(b) {
     </div>`;
 }
 function _editSetPeriod(p) { _editPeriod = p; renderBudgetEdit(_editCurrent()); }
-function _editPickColor(c) { _editColor = c; document.querySelectorAll('#ebColors .ef-color').forEach(el=>el.classList.remove('sel')); if (event && event.currentTarget) event.currentTarget.classList.add('sel'); }
+function _editPickColor(c) { _editColor = c; const _h = document.getElementById('ebHeroIc'); if (_h) _h.style.color = c; document.querySelectorAll('#ebColors .ef-color').forEach(el=>el.classList.remove('sel')); if (event && event.currentTarget) event.currentTarget.classList.add('sel'); }
 function moveBudget(id, dir) {
   const ord = budgetList();
   const i = ord.findIndex(x => x.id === id);
@@ -11105,6 +11501,23 @@ function reportChangeMonth(dir) {
   renderMonthlyReportCard();
 }
 
+// V103.8: Siluet · Aylık karne — ay gezinme ortada, harf beyaz daire içinde (ters çevirme), altında odak cümlesi;
+// iki karo (tasarruf oranı + son 6 ayın kapsül çubukları, limit uyumu + 20 kapsül), satırlar tek karoda, "Ay sonu kalan" ters çevrili toplam satırı.
+function _slbReport(o) {
+  const nav = (d, on) => `<button class="slb-rn" onclick="reportChangeMonth(${d})"${on ? '' : ' disabled'} aria-label="${d < 0 ? 'Önceki ay' : 'Sonraki ay'}">${d < 0 ? '‹' : '›'}</button>`;
+  const sr = o.savRate, u = o.uyum, ml = monthEndLeft(o.pm), on = Math.round(Math.max(0, Math.min(100, u ?? 0)) / 5);
+  const spark = o.rates.filter(v => v !== null).length >= 2 ? `<div class="slb-rsp">${o.rates.map((v, i) => v === null ? '<i class="nil"></i>' : `<i class="${v < 0 ? 'neg' : ''}${i === o.rates.length - 1 ? ' now' : ''}" style="height:${Math.max(12, Math.round(Math.abs(v) / 60 * 100))}%"></i>`).join('')}</div>` : '';
+  const row = (l, v, c) => `<div class="slb-gr"><span>${l}</span><b class="${c || ''}">${v}</b></div>`;
+  return `<div class="slb-r"><div class="slb-rh">${nav(-1, o.idx > 0)}<b>${_mkLabel(o.pm)}</b>${nav(1, o.idx < o.ms.length - 1)}</div>` +
+    `<div class="slb-rg"><div class="slb-rgl">${o.grade}</div><div class="slb-rgs">${o.odak}</div></div>` +
+    `<div class="sl-tiles slb-rt"><div class="sl-tile"><div class="sl-tl">Tasarruf oranı</div><div class="sl-tv${(sr ?? 0) < 0 ? ' slb-neg' : ''}">${sr === null ? '—' : _pctS(sr)}</div>${spark}</div>` +
+    `<div class="sl-tile"><div class="sl-tl">Limit uyumu</div><div class="sl-tv">${u === null ? '—' : '%' + u}</div>${u === null ? '' : `<div class="slb-caps">${Array.from({ length: 20 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div>`}</div></div>` +
+    `<div class="slb-gl slb-rl">` + row('Gelir', '+' + fmtTL(o.income), 'slb-pos') + row('Gider', (o.expense > 0 ? '−' : '') + fmtTL(o.expense)) +
+    (o.debtPaid > 0 ? row('Ödenen taksit', '−' + fmtTL(o.debtPaid)) : '') + (o.savDep > 0 ? row('Birikime giden', fmtTL(o.savDep)) : '') +
+    (o.top ? row('En büyük kalem', esc(getCat(o.top[0]).name) + ' · ' + fmtTL(Math.round(o.top[1]))) : '') +
+    (o.rising ? row('En çok artan', esc(getCat(o.rising.id).name) + ' +' + fmtTL(Math.round(o.rising.inc)), 'slb-neg') : '') +
+    `<div class="slb-gr tot${ml < 0 ? ' neg' : ''}"><span>Ay sonu kalan</span><b>${(ml >= 0 ? '+' : '−') + fmtTL(Math.abs(Math.round(ml)))}</b></div></div></div>`;
+}
 function renderMonthlyReportCard() {
   const el = document.getElementById('monthlyReportBox');
   if (!el) return;
@@ -11187,6 +11600,7 @@ function renderMonthlyReportCard() {
       <span class="report-row-val" style="color:${color || 'var(--text)'}">${val}</span>
     </div>`;
 
+  if (_isSl()) { el.innerHTML = _slbReport({ pm, idx, ms, income, expense, savRate, uyum, debtPaid, savDep, top, rising, grade, odak, rates: _spRates }); return; } // V103.8
   el.innerHTML = `
   <div class="report-card">
     <div class="report-head">
@@ -11349,7 +11763,7 @@ function _nxCalcHtml() {
   const _cN = _planCalcCore(fb, {}), debt = Math.round(_cN.debtN || 0), _dNow = Math.round((fb.debtTotal || 0) + (fb.debtExtra || 0) + _orphanDebtPaid(monthKey())), _sts = _planDebtSchedule(12).starts || [], st = _sts[0] ? { m: _sts[0].m, name: _sts.filter(x => x.m === _sts[0].m).length > 1 ? null : _sts[0].name, k: _sts.filter(x => x.m === _sts[0].m).length, amt: _sts.filter(x => x.m === _sts[0].m).reduce((a, x) => a + x.amt, 0) } : null;
   const row = (l, v, s, cls) => `<div class="drv-row${cls ? ' ' + cls : ''}"><div><div class="drv-row-l">${l}</div>${s ? `<div class="drv-row-s">${s}</div>` : ''}</div><div class="drv-row-v">${v}</div></div>`;
   const W = ['%50', '%30', '%20'], mTxt = tm.used.length ? tm.used.map((x, i) => _mkLabel(x.mk).split(' ')[0] + ' ' + fmtTL(Math.round(x.v))).join(' · ') : '';
-  return `<div class="nx-calc"><div class="nx-lede" style="font-size:19px;margin-bottom:10px">${net < 0 ? 'Normal bir ayda ' + fmtTL(-net) + ' açık' : 'Normal bir ayda ' + fmtTL(net) + ' kalır'}: bu rakam nereden çıkıyor?</div>
+  const _h = `<div class="nx-calc"><div class="nx-lede" style="font-size:19px;margin-bottom:10px">${net < 0 ? 'Normal bir ayda ' + fmtTL(-net) + ' açık' : 'Normal bir ayda ' + fmtTL(net) + ' kalır'}: bu rakam nereden çıkıyor?</div>
     ${(() => { const nb = _cN.nb, real = Math.round(fb.income || 0), n = Math.round(nb.inc), _mkI = monthKey(), _pi = Math.round(_incExpected(_mkI)), _xi = Math.max(0, real - Math.round(data.transactions.reduce((a, t) => t.type === 'income' && t.recurringIncomeId && monthKey(t.date) === _mkI ? a + t.amount : a, 0))); return nb.reg > 0 ? row('Düzenli gelirin', '+' + fmtTL(n), _xi > 0 ? 'Bu ay toplam ' + fmtTL(real) + ' girdi; ' + (_pi > 0 ? 'düzenli gelirinden ' + fmtTL(_pi) + ' henüz gelmedi, ' : '') + fmtTL(_xi) + ' ek gelir her ay gelmeyebileceği için sayılmadı.' : real < n ? 'Bu ay şimdiye kadar ' + fmtTL(real) + ' girdi.' : '') : row('Gelirin', '+' + fmtTL(n), 'Düzenli gelir tanımlı değil; bu ayın geliri alındı.'); })()}
     ${_cN.adjRec > 0 ? row('Sabit giderler', '−' + fmtTL(Math.round(_cN.adjRec)), _cN.orphN > 0 ? 'Sildiğin bir kalemin bu ayki ' + fmtTL(Math.round(_cN.orphN)) + ' ödemesi sayılmadı; tekrarlamayacak.' : '') : ''}
     ${debt > 0 || _dNow > 0 ? row(debt !== Math.round(fb.debtTotal || 0) ? 'Taksitler (gelecek aydan itibaren)' : 'Taksitler', (debt > 0 ? '−' : '') + fmtTL(debt), debt !== Math.round(fb.debtTotal || 0) || fb.debtExtra > 0 ? (_debtNowTxt(monthKey()) ? _debtNowTxt(monthKey()).replace(/^bu ay/, 'Bu ay borca') + (fb.debtExtra > 0 ? ' (' + fmtTL(Math.round(fb.debtExtra)) + ' erken kapama / ek ödeme dahil)' : '') + '.' : '') + (st ? ' ' + _mkLabel(addMonthsToMk(monthKey(), st.m)).split(' ')[0] + ' ayında ' + (st.name ? '"' + esc(st.name) + '"' : st.k + ' taksit') + ' başlıyor.' : '') : '') : ''}
@@ -11358,10 +11772,70 @@ function _nxCalcHtml() {
     ${row(net < 0 ? 'Normal ayda açık (tahmin)' : 'Normal ayda kalan (tahmin)', (net < 0 ? '−' : '') + fmtTL(Math.abs(net)), '', 'tot')}
     <div class="nx-calc-note"><b>Bu, bu ayın rakamı değil;</b> her zamanki gibi harcadığın bir ayın hesabı. Geçmiş aylarda büyük bir harcama varsa rakamı aşağı çeker. <b>Bu ay</b> şu ana kadar günlük harcaman ${fmtTL(Math.round(fb.varSpent))}${_walletSpent(monthKey()) > 0 ? ', cüzdanlardan ' + fmtTL(Math.round(_walletSpent(monthKey()))) : ''}, elinde kalan ${fmtTL(Math.round(fb.remaining))} (Özet’teki "Kalan")${(() => { const e = _monthEndEst(fb); return e.left > 0 ? '; bu gidişle ay sonu ' + fmtTL(e.proj) + ' (Aylık Plan’daki ile aynı)' : ''; })()}.</div>
     <div class="nx-calc-sep">Puanın</div></div>`;
+  return _isSl() ? _slaCalc(_h, net) : _h;
+}
+// V103.8: Siluet · "Nasıl hesaplandı" fişi. Klasik'in ürettiği satırlardan kurulur (aynı metin, aynı rakam; yeni hesap yok):
+// cümle başlık, gelirin nereye gittiğini gösteren tek şerit, işaret daireli fiş satırları, ters basılı toplam.
+function _slaCalc(h, net) {
+  const t = document.createElement('div'); t.innerHTML = h;
+  const lede = t.querySelector('.nx-lede'), note = t.querySelector('.nx-calc-note'), rows = [...t.querySelectorAll('.drv-row')];
+  const tot = rows.find(r => r.classList.contains('tot')), body = rows.filter(r => r !== tot);
+  const V = r => r.querySelector('.drv-row-v').textContent.trim(), L = r => r.querySelector('.drv-row-l').innerHTML, S = r => { const x = r.querySelector('.drv-row-s'); return x ? x.innerHTML : ''; };
+  const num = v => { const n = +String(v).replace(/[^0-9]/g, ''); return isFinite(n) ? n : 0; };
+  let lvl = 0; const segs = [];
+  const fr = body.map(r => {
+    const v = V(r), sg = v.charAt(0) === '+' ? '+' : v.charAt(0) === '−' ? '−' : '';
+    const sh = sg === '−' ? 's' + Math.min(4, ++lvl) : '';
+    if (sh && num(v) > 0) segs.push({ c: sh, v: num(v) });
+    return `<div class="sla-fr"><i class="${sg === '+' ? 'p' : sh}">${sg || '·'}</i><div class="sla-frt"><b>${L(r)}</b>${S(r) ? `<span>${S(r)}</span>` : ''}</div><div class="sla-frv${sg === '+' ? ' pos' : ''}">${v.replace(/^[+−]/, '')}</div></div>`;
+  }).join('');
+  const inc = body.length && V(body[0]).charAt(0) === '+' ? num(V(body[0])) : 0, left = net > 0 ? num(tot ? V(tot) : 0) : 0;
+  const all = segs.reduce((a, x) => a + x.v, 0) + left, base = Math.max(inc, all);
+  const split = base > 0 && !data.hideAmounts ? `<div class="sla-split">${segs.map(x => `<i class="${x.c}" style="flex:${x.v / base}"></i>`).join('')}${left > 0 ? `<i class="k" style="flex:${left / base}"></i>` : ''}${base > all ? `<i class="e" style="flex:${(base - all) / base}"></i>` : ''}</div>` : '';
+  return `<div class="nx-calc sla-calc">
+    ${lede ? `<div class="sla-lede">${lede.innerHTML}</div>` : ''}${split}
+    <div class="sla-fis">${fr}</div>
+    ${tot ? `<div class="sla-tot${net < 0 ? ' neg' : ''}"><span>${L(tot)}</span><b>${V(tot)}</b></div>` : ''}
+    ${note ? `<div class="sla-note">${note.innerHTML}</div>` : ''}
+    <div class="slc-h2 sla-h2">Puanın</div></div>`;
+}
+// V103.8: Siluet · Finansal Analiz ana sayfası — karakter ortada, büyük rakam, puan/ay sonu karoları, tarih sütunlu "Önündeki yol", simge daireli karolar.
+const _SLZ_I = {
+  home: '<path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/>',
+  receipt: '<path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2"/><path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5"/>',
+  drop: '<path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z"/>',
+  cal: '<path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/>',
+  cert: '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 17h6"/><path d="M9 13h6"/>',
+  target: '<path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/>',
+  wallet: '<path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12"/><path d="M20 12v4h-4a2 2 0 0 1 0 -4h4"/>',
+  repeat: '<path d="M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3"/><path d="M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3"/>',
+  gauge: '<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M13.41 10.59l2.59 -2.59"/><path d="M7 12a5 5 0 0 1 5 -5"/>',
+  trend: '<path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/>',
+  arrow: '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',
+  coin: '<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"/><path d="M12 7v10"/>',
+  spark: '<path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/>'
+};
+const _SLZ_C = { '#2DB866': '#8FC79B', '#FFD60A': '#E8C26A', '#FF453A': '#E0644E', '#5AA9FF': '#7FB2E8', '#FF9F43': '#F0A46B', '#2DD4BF': '#7FD1C4', '#FF6B60': '#E98B7F', '#9BE15D': '#B5D98A', '#FF6FB5': '#E98BB5', '#B18CFF': '#B79CF0', '#2DD4BF ': '#7FD1C4' };
+function _slzC(c) { return _SLZ_C[c] || 'var(--text)'; } // V103.10: Siluet konu renkleri (Klasik rengin yumuşatılmışı)
+function _slzIco(k) { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${_SLZ_I[k] || _SLZ_I.gauge}</svg>`; }
+function _slzTileIco(label) { return _slzIco(/Sabit|Zorunlu/.test(label) ? 'home' : /Borç|Taksit/.test(label) ? 'receipt' : /kalan|açı/i.test(label) ? 'coin' : /Fark/.test(label) ? 'drop' : /gün/.test(label) ? 'cal' : /karne/.test(label) ? 'cert' : /Hedef/.test(label) ? 'target' : /Cüzdan/.test(label) ? 'wallet' : /Abonelik/.test(label) ? 'repeat' : 'gauge'); }
+function _slzState(fb, hasInc, net1, neg, score, vjTxt) {
+  const door = `<div class="slz-door" onclick="FL.journey()"><span>${esc(vjTxt)}</span><em>›</em></div>`;
+  if (!hasInc) return `<div class="slc-h2">Nasıl gidiyorum?<span>aylık tahmin</span></div><div class="sld-hero"><div class="slz-hs" style="margin-top:0">Bu ay için gelir kaydı yok. Gelirini ekleyince durumun burada görünür.</div></div>${door}`;
+  const tm = _planTypicalMonths(fb), n = tm.used.length, e = _monthEndEst(fb), r = Math.round(fb.remaining), on = Math.round(score / 10);
+  const avg = n ? (n > 1 ? `Son ${n} ayda sabit ve taksit dışı harcaman ayda ortalama ${fmtTL(Math.round(tm.tv))} tuttu.` : `Geçen ay sabit ve taksit dışı harcaman ${fmtTL(Math.round(tm.tv))} tuttu.`) : 'Geçmiş ay kaydın olmadığı için bu ayki harcama hızından hesaplandı.';
+  const end = e.left > 0, pv = end ? e.proj : r;
+  return `<div class="slc-h2">Nasıl gidiyorum?<span>aylık tahmin</span></div>
+    <div class="sld-hero slz-hero" onclick="nxOpen('puan')"><div class="slz-hk">${neg ? 'normal bir ayda açık' : 'normal bir ayda kalan'}</div><div class="sld-big${neg ? ' slz-neg' : ''}">${(neg ? '−' : '') + fmtTL(Math.abs(net1))}</div><div class="slz-hs">Her zamanki gibi harcadığın bir ayda ${neg ? 'bu kadar açık verirsin' : 'bu kadar kalır'}. ${avg}</div><span class="slz-pill">Nasıl hesaplandı</span></div>
+    <div class="sl-tiles slz-two">
+      <div class="sl-tile" onclick="nxOpen('puan')"><div class="sl-tl">Puanın</div><div class="sl-disc" style="color:${score < 45 ? '#E0644E' : score < 70 ? '#E8C26A' : '#8FC79B'}">${_slzIco('gauge')}</div><div class="sl-tv">${score}<small>/100</small></div><div class="slz-caps">${Array.from({ length: 10 }, (_, i) => `<i class="${i < on ? (score < 45 ? 'neg' : score < 70 ? 'mid' : 'good') : ''}"></i>`).join('')}</div></div>
+      <div class="sl-tile" onclick="nxOpen('puan')"><div class="sl-tl">${end ? 'Bu gidişle ay sonu' : 'Elinde kalan'}</div><div class="sl-disc" style="color:#7FB2E8">${_slzIco('trend')}</div><div class="sl-tv ${pv < 0 ? 'slz-neg' : 'slz-pos'}">${(pv < 0 ? '−' : '') + fmtTL(Math.abs(pv))}</div><div class="sl-ts">${end ? (r < 0 ? fmtTL(-r) + ' açıktasın' : 'şu an elinde ' + fmtTL(r) + ' var') : 'bu ay'}</div></div>
+    </div>${door}`;
 }
 function _nxMoney(v) { return v >= 1000000 ? String(v / 1000000).replace('.', ',') + ' milyon ₺' : fmtTL(v); }
 function renderPlanLayout(fb, core) {
   const $ = id => document.getElementById(id); if (!$('nxState')) return;
+  const SL = _isSl(); // V103.8: Siluet dalları aşağıda (aynı rakamlar, başka düzen)
   const hasInc = fb.income > 0, base = _planCalcCore(fb, {}), proj = _planProject(fb, {}, 36), net1 = Math.round(base.adjRemain || 0), neg = net1 < 0;
   // ── 1: bu ay nasıl gidiyorum
   const score = _planScore(base), scCol = score >= 70 ? '#2DB866' : score >= 45 ? '#FFD60A' : '#FF453A', C = 2 * Math.PI * 26;
@@ -11379,6 +11853,7 @@ function renderPlanLayout(fb, core) {
               + (e.left > 0 ? ' Bu gidişle ay sonunda ' + (e.proj < 0 ? '<b>' + fmtTL(-e.proj) + ' açık</b> verirsin.' : '<b>' + fmtTL(e.proj) + '</b> kalır.') : ''); })()} <u>Nasıl hesaplandı ›</u></div></div>
         <div class="nx-ring" onclick="nxOpen('puan')" role="button" aria-label="Puanın dökümü"><svg width="62" height="62" viewBox="0 0 62 62" style="transform:rotate(-90deg)"><circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle cx="31" cy="31" r="26" fill="none" stroke="${scCol}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - Math.max(0, Math.min(100, score)) / 100)}"/></svg><b style="color:${scCol}">${score}<small>PUAN</small></b></div></div>
       <div class="nx-door" onclick="FL.journey()"><span>${esc(vjTxt)}</span><em>›</em></div>`;
+  if (SL) $('nxState').innerHTML = _slzState(fb, hasInc, net1, neg, score, vjTxt);
   // ── 2: şimdi ne yapmalıyım
   const cards = _planStepCards(), c0 = cards[0], actW = $('nxActWrap');
   if (actW) actW.style.display = c0 ? '' : 'none';
@@ -11387,6 +11862,7 @@ function renderPlanLayout(fb, core) {
     const sents = String(c0.sub || '').replace(/<[^>]+>/g, '').split(/(?<=[.!?])\s+/).filter(Boolean), short = sents.length > 2 ? sents[sents.length - 1] : sents.join(' ');
     $('nxAct').innerHTML = `<div class="nx-act" style="--c:${col}"><div class="nx-act-k">İlk adımın</div><div class="nx-act-t">${String(c0.title).replace(/ — planın ilk adımı bu$/, '')}</div>${c0.val && c0.val !== '0₺' ? `<div class="nx-act-v">${c0.val}</div>` : ''}<div class="nx-act-s">${short}</div>
       ${c0.action || c0.more ? `<div class="nx-act-b">${c0.action ? `<button class="nx-act-btn" onclick="${c0.action.js}">${c0.action.label}</button>` : ''}${c0.more ? `<button class="nx-act-more" onclick="${c0.more.js}">${c0.more.label} ›</button>` : ''}</div>` : ''}</div>`;
+    if (SL) $('nxAct').innerHTML = `<div class="slz-act"><div class="slz-ak"><i class="${c0.cls || 'warn'}"></i>İlk adımın</div><div class="slz-at">${String(c0.title).replace(/ — planın ilk adımı bu$/, '')}</div>${c0.val && c0.val !== '0₺' ? `<div class="slz-av">${c0.val}</div>` : ''}<div class="slz-as">${short}</div>${c0.action ? `<button class="slz-ab" onclick="${c0.action.js}">${c0.action.label}</button>` : ''}${c0.more ? `<button class="slz-am" onclick="${c0.more.js}">${c0.more.label} ›</button>` : ''}</div>`;
     const nb = $('nxNext'), rest = cards.length - 1;
     if (nb) { nb.style.display = rest > 0 ? '' : 'none'; nb.innerHTML = `<span>Sıradaki <b>${rest} adım</b></span><span>${_nxStepsOpen ? '⌃' : '⌄'}</span>`; }
     const sb = $('planStepsBlock'); if (sb) sb.style.display = _nxStepsOpen && rest > 0 ? '' : 'none';
@@ -11417,8 +11893,12 @@ function renderPlanLayout(fb, core) {
         return `<div class="nx-road-i${fin ? ' fin' : ''}" style="--c:${fin ? '#2DB866' : e.c}" onclick="nxOpen('${e.go}')"><i class="nx-dot"></i><div><div class="nx-road-d">${e.lbl}${nn >= 1 ? ' · ' + nn + ' ay sonra' : ''}</div><div class="nx-road-t">${fin ? (totalCardsDebt() > 0.5 ? 'Taksitlerin biter' : 'Borçsuzsun') : e.t}</div><div class="nx-road-s">${fin ? (manyDebts ? 'Son borç: ' : '') + e.t + ' · ' + e.s.toLowerCase() + (snow && snow.months >= 1 && snow.months < nn ? ' · biten taksitleri sıradaki borca eklersen ' + lblN(snow.months) : '') : e.s}</div></div><div class="nx-road-go">›</div></div>`; }).join('')
       + (!hasGoals && !neg ? `<div class="nx-road-hint">Bu paraya bir amaç vermek istersen Aylık Plan’dan <b>hedef ekle</b>; ne zaman hazır olacağını burada görürsün.</div>` : '')
     : `<div class="nx-road-empty"><div class="nx-road-t">Önünde boş bir yol var</div><div class="nx-road-s" style="margin-top:6px">Borcun yok, hedefin de yok. Biriktirmek istediğin bir şey varsa Aylık Plan’dan bir hedef ekle; ne zaman hazır olacağını burada görürsün.</div></div>`;
+  if (SL && ev.length) $('nxRoad').innerHTML = '<div class="slz-road">' + ev.map(e => { const fin = e.debt && e.n === lastDebt, nn = Math.round(e.n), lb = String(e.lbl).split(' '), bad = !fin && /para biter/.test(e.t);
+      return `<div class="slz-ri${fin ? ' fin' : bad ? ' bad' : ''}" onclick="nxOpen('${e.go}')"><div class="slz-rd"><b>${lb[0]}</b>${lb[1] ? `<i>${lb[1]}</i>` : ''}${nn >= 1 ? `<s>${nn} ay sonra</s>` : ''}</div><div class="slz-rl"><i style="background:${fin ? 'var(--accent)' : bad ? 'var(--danger)' : _slzC(e.c)}"></i></div><div class="slz-rt"><b>${fin ? (totalCardsDebt() > 0.5 ? 'Taksitlerin biter' : 'Borçsuzsun') : e.t}</b><span>${fin ? (manyDebts ? 'Son borç: ' : '') + e.t + ' · ' + e.s.toLowerCase() + (snow && snow.months >= 1 && snow.months < nn ? ' · biten taksitleri sıradaki borca eklersen ' + lblN(snow.months) : '') : e.s}</span></div></div>`; }).join('')
+      + (!hasGoals && !neg ? `<div class="slz-rhint">Bu paraya bir amaç vermek istersen Aylık Plan’dan <b>hedef ekle</b>; ne zaman hazır olacağını burada görürsün.</div>` : '') + '</div>';
   // ── 4: karolar
-  const T = [], tile = (c, k, n, s, on, sm, gx) => T.push(`<div class="nx-tile" style="--c:${c}${gx ? ';--gx:90%' : ''}" onclick="${on}"><div class="nx-tile-k">${k}</div><div class="nx-tile-n${sm ? ' sm' : ''}">${n}</div><div class="nx-tile-s">${s}</div></div>`);
+  const T = [], tile = SL ? (c, k, n, s, on) => T.push(`<div class="sl-tile slz-t" onclick="${on}"><div class="sl-tl">${k}</div><div class="sl-disc" style="color:${_slzC(c)}">${_slzTileIco(k)}</div><div class="sl-tv${c === '#FF453A' ? ' slz-neg' : c === '#FFD60A' ? ' slz-warn' : ''}">${n}</div><div class="sl-ts">${s}</div></div>`)
+    : (c, k, n, s, on, sm, gx) => T.push(`<div class="nx-tile" style="--c:${c}${gx ? ';--gx:90%' : ''}" onclick="${on}"><div class="nx-tile-k">${k}</div><div class="nx-tile-n${sm ? ' sm' : ''}">${n}</div><div class="nx-tile-s">${s}</div></div>`);
   const stC = { ok: '#2DB866', warn: '#FFD60A', bad: '#FF453A' }, NAME = { 'Sabit gider yükü': 'Zorunlu ödemeler', 'Borç & taksit yükü': 'Taksit yükü', 'Ay sonunda az kalıyor': 'Normal ayda kalan', 'Ay sonu açığı': 'Normal ay açığı' };
   const fixedPct = hasInc ? Math.round(base.fixedRatio * 100) : 0;
   if (hasInc) (core.drivers || []).forEach((d, i) => { const big = d.pct > 0 ? '%' + d.pct : (d.big || (d.pct === 0 && /Borç/.test(d.label) ? '%0' : '')), fx = /Sabit gider/.test(d.label);
@@ -11435,8 +11915,10 @@ function renderPlanLayout(fb, core) {
     tile(over ? '#FF453A' : near ? '#FFD60A' : '#2DD4BF', 'Cüzdanlarım', over ? over + ' aşıldı' : near ? near + ' sınırda' : 'Yolunda', over || near ? B.length + ' cüzdandan ' + (over + near) + ' tanesine bak.' : (B.length === 1 ? 'Cüzdanın sınırın altında.' : B.length + ' cüzdanın hepsi sınırın altında.'), "nxOpen('budget')", 1, T.length % 2); }
   const subs = typeof getSubscriptions === 'function' ? getSubscriptions() : []; if (subs.length) { const act = subs.filter(x => x.active), yr = act.reduce((a, x) => a + x.amount, 0) * 12;
     tile('#FF6B60', 'Aboneliklerim', fmtTL(Math.round(yr)), act.length + ' abonelik · yılda bu kadar ediyor.', "nxOpen('subs')", 1, T.length % 2); }
-  if (T.length % 2) T[T.length - 1] = T[T.length - 1].replace('class="nx-tile"', 'class="nx-tile nx-full"');
-  if (hasInc) { const cum = proj.cum.slice(0, 13), mn = Math.min(...cum), mx = Math.max(...cum), W = 200, H = 110, up = cum[12] >= 0, col = up ? '#5AA9FF' : '#FF6B60';
+  if (T.length % 2) T[T.length - 1] = T[T.length - 1].replace('class="nx-tile"', 'class="nx-tile nx-full"').replace('class="sl-tile slz-t"', 'class="sl-tile slz-t slz-full"');
+  if (hasInc && SL) { const cum = proj.cum.slice(0, 13), up = cum[12] >= 0, mn = Math.min(0, ...cum), mx = Math.max(1, ...cum), W = 300, H = 70, X = i => (i / 12) * W, Y = v => H - 4 - ((v - mn) / Math.max(1, mx - mn)) * (H - 10), d = cum.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+    T.push(`<div class="sl-tile slz-t slz-full slz-sim" onclick="nxOpen('sim')"><div class="sl-tl">Ya şöyle olursa?</div><div class="sl-disc" style="color:#B79CF0">${_slzIco('spark')}</div><div class="sl-tv${up ? '' : ' slz-neg'}">${(up ? '≈' : '−') + fmtTL(Math.abs(Math.round(cum[12])))}</div><div class="sl-ts">${up ? 'Bu gidişle 12 ay sonra kenarda biriken para.' : 'Bu gidişle 12 ayda oluşacak açık.'}</div><svg class="slz-simg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d} L ${W} ${H} L 0 ${H} Z" fill="${up ? 'rgba(127,178,232,.12)' : 'rgba(224,100,78,.12)'}"/><path d="${d}" fill="none" stroke="${up ? '#7FB2E8' : 'var(--danger)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${X(12)}" cy="${Y(cum[12]).toFixed(1)}" r="4" fill="${up ? '#7FB2E8' : 'var(--danger)'}"/></svg><div class="slz-cta">Zam, gelir kaybı, büyük harcama: <v-nb>dene ›</v-nb></div></div>`); }
+  else if (hasInc) { const cum = proj.cum.slice(0, 13), mn = Math.min(...cum), mx = Math.max(...cum), W = 200, H = 110, up = cum[12] >= 0, col = up ? '#5AA9FF' : '#FF6B60';
     const X = i => (i / 12) * W, Y = v => H - 10 - ((v - mn) / Math.max(1, mx - mn)) * (H - 30), d = cum.map((v, i) => (i ? 'L' : 'M') + ' ' + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
     T.push(`<div class="nx-tile nx-full" style="--c:${col}" onclick="nxOpen('sim')"><svg class="nx-simg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="nxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".38"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d} L ${W} ${H} L 0 ${H} Z" fill="url(#nxg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
       <div class="nx-sim-tx"><div class="nx-tile-k">Ya şöyle olursa?</div><div class="nx-tile-n sm" style="padding-top:14px">${(up ? '≈' : '−') + fmtTL(Math.abs(Math.round(cum[12])))}</div><div class="nx-tile-s" style="min-height:0">${up ? 'Bu gidişle 12 ay sonra<br>kenarda biriken para.' : 'Bu gidişle 12 ayda<br>oluşacak açık.'}</div><div class="nx-sim-cta">Zam, gelir kaybı, büyük harcama: dene ›</div></div></div>`); }
@@ -11526,6 +12008,17 @@ function renderSubAudit(fb) {
       '</div>';
   }).join('');
 
+  if (_isSl()) { // V103.8: Siluet · ortalı yıllık tutar, karolar, harfli siyah daireler, siyah yuvarlak × / + düğmeleri
+    const X = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>', P = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>';
+    el.innerHTML = `<div class="sla-sub2">
+      <div class="sld-hero"><div class="sla-lbl">Bu abonelikler sana yılda</div><div class="sld-big sla-big">${fmtTL(Math.round(yearly))}</div><div class="sla-sub">${heroSub}</div></div>
+      <div class="sla-3"><div><b>${fmtTL(Math.round(monthly))}</b><span>Aylık</span></div><div><b>${activeSubs.length}</b><span>Aktif</span></div>${budgetDays > 0 ? `<div><b>${budgetDays} gün</b><span>Günlük bütçe</span></div>` : ''}</div>
+      <div class="sla-ins"><span class="slc-ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 1 7 7c0 3 -2 5 -3 6h-8c-1 -1 -3 -3 -3 -6a7 7 0 0 1 7 -7z"/><path d="M9.7 17l4.6 0"/><path d="M10 21l4 0"/></svg></span><div>${insight}</div></div>
+      <div class="sla-list">${ordered.map(s => `<div class="sla-lr${s.active ? '' : ' off'}"><div class="sla-top"><div class="slc-ri sla-let">${esc((s.desc || '?').trim().charAt(0).toLocaleUpperCase('tr'))}</div><div class="slc-rt"><b>${esc(s.desc)}</b><span>${s.active ? 'Aylık ' + fmtTL(s.amount) : 'Pasif'}</span></div><div class="slc-rd">${fmtTL(Math.round(s.amount * 12))}<small>/yıl</small></div>${s.active ? `<button class="sla-xb" onclick="pauseSubscription('${s.id}')" title="Pasife al" aria-label="Pasife al">${X}</button>` : `<button class="sla-xb on" onclick="resumeSubscription('${s.id}')" title="Geri aç" aria-label="Geri aç">${P}</button>`}</div></div>`).join('')}</div>
+      <div class="sla-foot">Bir aboneliği <b>×</b> ile pasife alırsan Ödemeler listesinden çıkar, sonraki aydan bütçene katılmaz ve günlük limitin artar. Geçmiş kayıtların korunur; buradan <b>+</b> ile geri açabilirsin.</div>
+    </div>`;
+    return;
+  }
   el.innerHTML =
     '<div class="subaud-hero"><div class="subaud-hero-label">Bu abonelikler sana yılda</div>' +
     '<div class="subaud-hero-val">' + fmtTL(Math.round(yearly)) + '</div>' +
@@ -11567,6 +12060,7 @@ function _renderPlanHero(fb, core) {
   const el = document.getElementById('planHero');
   if (!el) return;
 
+  if (!fb.income && _isSl()) { el.innerHTML = '<div class="sla-score"><div class="sla-st"><i></i>Durum</div><div class="slc-head sla-hl">Veri bekleniyor.</div><div class="sla-p">Gelir eklenince yapının tam analizi başlar.</div></div>'; return; }
   if (!fb.income) {
     el.innerHTML = `<div class="plan-hero">
       <div class="plan-hero-inner">
@@ -11664,6 +12158,22 @@ function _renderPlanHero(fb, core) {
     }
   } catch(e) {}
 
+  if (_isSl()) { // V103.8: Siluet · puan: büyük 78/100 + 20 kapsül (göstergenin yerine), cümle başlık, üç karo, kırılım kapsüllerle
+    const on = Math.round(score / 5), tone = rl === 'low' ? 'pos' : rl === 'mid' ? 'warn' : 'neg';
+    const bRow = (label, val, pts, max) => `<div class="sla-br"><span>${label}</span><div class="sla-brc">${[0, 1, 2].map(i => `<i class="${i < pts ? (pts >= 2 ? 'neg' : 'warn') : ''}"></i>`).join('')}</div><b>${val}</b><em class="${pts > 0 ? (pts >= 2 ? 'neg' : 'warn') : ''}">${pts > 0 ? '−' + max : '0'}</em></div>`;
+    el.innerHTML = `<div class="sla-score">
+      <div class="sla-st"><i class="${tone}"></i>Durum · ${rlLabel}</div>
+      <div class="sla-sn" onclick="_planToggleScoreBreak()" role="button" aria-label="Skor dökümünü aç"><b id="phScoreNum">${score}</b><small>/100</small></div>
+      <div class="sla-caps ${tone}" onclick="_planToggleScoreBreak()">${Array.from({ length: 20 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="sla-hint">skor · dokun, nasıl hesaplandığını gör</div>
+      <div class="slc-head sla-hl ${tone}">${headline}</div>
+      <div class="sla-p">${sub}</div>
+      <div class="sla-m3">${metrics.map(m => `<div><span>${m.label}</span><b class="sc-cp-m-v" style="color:${m.color}">${m.val}</b></div>`).join('')}</div>
+      <div class="sla-break" id="planScoreBreak" hidden><div class="sla-bh">Skor nasıl hesaplandı? 100'den baskı puanları düşülür:</div>${bRow('Sabit yük', '%' + Math.round(core.fixedRatio * 100), parts.fixed, _ded[0])}${bRow('Borç', '%' + Math.round(core.debtRatio * 100), parts.debt, _ded[1])}${bRow('Birikim', '%' + Math.round(core.savRatio * 100), parts.sav, _ded[2])}<div class="sla-bf">Eşikler: sabit yük %30/45/65 · borç %8/20/35 · birikim %12/5/açık</div></div>
+      ${trendHtml.replace('plan-trend-strip', 'sla-trend').replace('plan-trend-cap', 'sla-tcap').replace(/plan-trend-chip/g, 'sla-tc')}
+    </div>`;
+    return;
+  }
   el.innerHTML = `<div class="plan-hero">
     <div class="plan-hero-inner" style="--plan-accent:${accentColor}">
       <div class="plan-hero-glow" style="background:radial-gradient(circle,${glowColor} 0%,transparent 65%)"></div>
@@ -11706,6 +12216,10 @@ function _renderPlanChar(core) {
   const el = document.getElementById('planCharCard');
   if (!el) return;
   const ch = core.character;
+  if (_isSl()) { // V103.8: Siluet · karakter ortada siyah dairede, altında "para tarzın" ve büyük ad (karakter aynı yere çizilir: .plan-char-gradient)
+    el.innerHTML = `<div class="plan-char-card slz-char"><div class="plan-char-gradient"><div class="slz-ck">para tarzın</div><div class="slz-cn">${ch.name}</div><div class="slz-cg">${ch.tagline}</div></div><div class="plan-char-next"><div class="plan-char-next-arrow">→</div><div class="plan-char-next-text"><b>${ch.nextLabel}:</b> ${ch.next}</div></div></div>`;
+    return;
+  }
 
   el.innerHTML = `
     <div class="plan-char-card">
@@ -11729,6 +12243,10 @@ const _drvStColor = { ok:'var(--accent)', warn:'var(--warning)', bad:'var(--dang
 const _drvStBg = { ok:'rgba(45,184,102,.13)', warn:'rgba(255,214,10,.11)', bad:'rgba(255,69,58,.14)' };
 const drvMore = (d) => {
   const m = d.more || {};
+  if (_isSl()) { // V103.8: Siluet · ayrıntı satırları fiş düzeninde (Nasıl hesaplandı ile aynı parçalar), toplam beyaz zeminde
+    const R = rows => (rows || []).length ? `<div class="sla-fis">${rows.map(r => `<div class="sla-fr"><div class="sla-frt"><b>${r.l}</b>${r.s ? `<span>${r.s}</span>` : ''}</div><div class="sla-frv">${r.v}</div></div>`).join('')}</div>` : '';
+    return `<div class="slz-dm">${m.head ? `<div class="slz-dmh">${m.head}</div>` : ''}${m.title ? `<div class="slc-h2">${m.title}</div>` : ''}${R(m.rows)}${m.total ? `<div class="sla-tot"><span>${m.total.l}</span><b>${m.total.v}</b></div>` : ''}${m.title2 ? `<div class="slc-h2">${m.title2}</div>${R(m.rows2)}` : ''}${m.title3 && (m.rows3 || []).length ? `<div class="slc-h2">${m.title3}</div>${R(m.rows3)}` : ''}${d.act ? `<div class="sla-ins"><div class="slc-ri">${_slzIco('spark')}</div><div><b style="color:var(--text)">Ne yapmalı:</b> ${d.act}</div></div>` : ''}${m.btn ? `<button class="slz-ab slz-dbtn" onclick="event.stopPropagation();closeDrvSheet();${m.btn.js}">${m.btn.label}</button>` : ''}</div>`;
+  }
   return `<div class="drv-more">
     ${m.head ? `<div class="drv-more-head">${m.head}</div>` : ''}
     ${m.title ? `<div class="drv-more-title">${m.title}</div>` : ''}
@@ -11745,6 +12263,10 @@ const drvMore = (d) => {
 const drvCard = (d, i) => {
   const st = d.st || 'warn', c = _drvStColor[st];
   const num = d.pct > 0 ? '%' + d.pct : (d.big || (d.pct === 0 && /Borç/.test(d.label || '') ? '%0' : ''));
+  if (_isSl()) { // V103.8: Siluet · ortada büyük oran + durum, 20 kapsüllük şerit (sınır işaretli), açıklama
+    const on = Math.round((d.barPct || 0) / 5), thI = d.th ? Math.min(19, Math.round(d.th / 5)) : -1;
+    return `<div class="sla-score slz-dv"><div class="sla-st"><i class="slz-dot ${st}"></i>${_drvStLabel[st]}</div><div class="slz-dn ${st}">${num}</div>${d.barPct > 0 ? `<div class="slz-dcaps">${Array.from({ length: 20 }, (_, k) => `<i class="${k < on ? 'on ' + st : ''}${k === thI ? ' th' : ''}"></i>`).join('')}</div>${d.th ? `<div class="slz-dth">${d.thLabel}</div>` : ''}` : ''}<div class="sla-p" style="margin-top:12px">${d.detail}</div></div>` + drvMore(d);
+  }
   return `<div class="drv-sh-top">
       <div class="drv-num" style="color:${c}">${num}</div>
       <span class="drv-badge" style="background:${_drvStBg[st]};color:${c}">${_drvStLabel[st]}</span>
@@ -11820,10 +12342,44 @@ function _planSideCards() {
 function closeDrvSheet() { document.getElementById('drvSheetOv').classList.remove('show'); document.getElementById('drvSheet').classList.remove('show'); }
 
 // ── 4. Hedef & Zaman — big number tasarım dili ───────────────────────────────
+// V103.8: Siluet · Hedeflerim — her hedef: ilerleme halkası, iki hız yan yana kapsül çubuk (mevcut hızla / tüm kalanla) ve bitiş ayı.
+// Hedef yoksa: ortalı "normal ayda kalan", hesap satırları (toplam satırı ters çevrili), 3 ay / 6 ay / 1 yıl sütunları. Rakamlar Klasik'le aynı kaynaktan.
+function _slbGoals(fb, core) {
+  const goals = core.goals;
+  if (!goals.length) {
+    const _proj = _planProject(fb, {}, 12), M = [[3, '3 ay'], [6, '6 ay'], [12, '1 yıl']].map(([k, l]) => ({ l, v: Math.round(_proj.cum[k]) }));
+    const _tv = Math.round(_planTypicalVar(fb)), _gt = Math.round((fb.goalTotal || 0) + (fb.savTarget || 0)), neg = core.adjRemain < 0, R = Math.abs(Math.round(core.adjRemain));
+    const row = (label, val, minus) => `<div class="slb-gr"><span>${label}</span><b>${minus ? '−' : '+'}${fmtTL(Math.abs(val))}</b></div>`;
+    const real = _planRealRemain(), mx = Math.max(1, ...M.map(x => Math.abs(x.v)));
+    return `<div class="sld-hero"><div class="slb-lbl">${neg ? 'Normal ayda açık (tahmin)' : 'Normal ayda kalan (tahmin)'}</div><div class="sld-big${neg ? ' slb-neg' : ''}">${fmtTL(R)}</div>` +
+      `<div class="slb-gs">${neg ? 'Hedefe ayıracak para ancak bu açık kapanınca oluşur.' : 'Normal yaşarken artan para. Bir hedefe bağlı değil; hedefsiz para sessizce erir.'}</div></div>` +
+      `<div class="slc-h2">Bu para nasıl hesaplanıyor?</div><div class="slb-gl">` +
+      row(core.nb.reg > 0 ? 'Düzenli gelir' : 'Gelir', Math.round(core.adjIncome || 0), false) +
+      (core.adjRec > 0 ? row('Sabit giderler', Math.round(core.adjRec), true) : '') + (core.debtN > 0 ? row('Taksitler', Math.round(core.debtN), true) : '') +
+      (_gt > 0 ? row('Hedef katkıları', _gt, true) : '') + (_tv > 0 ? row('Tipik harcama (son aylara göre)', _tv, true) : '') +
+      `<div class="slb-gr tot${neg ? ' neg' : ''}"><span>${neg ? 'Normal ayda açık' : 'Normal ayda kalan'}</span><b>${neg ? '−' : '+'}${fmtTL(R)}</b></div></div>` +
+      (real ? `<div class="slb-gn">Kontrol — geçen aylarda gerçekte kalan: ${real.rows.map(x => _planAySade(x.m) + ' ' + fmtTL(Math.round(x.kalan))).join(' · ')} (ort. ${fmtTL(Math.round(real.avg))})</div>` : '') +
+      `<div class="slc-h2">${M.some(x => x.v < 0) ? 'Bu gidişle ne olur?' : 'Bu parayla ne birikir?'}</div>` +
+      `<div class="slb-g3">${M.map(x => `<div><div class="slb-g3b"><i class="${x.v < 0 ? 'neg' : ''}" style="height:${Math.max(8, Math.round(Math.abs(x.v) / mx * 100))}%"></i></div><b class="${x.v < 0 ? 'slb-neg' : ''}">${fmtTL(x.v)}</b><span>${x.l}</span></div>`).join('')}</div>` +
+      `<div class="slb-gn">Tahmini: harcamaların şimdiki ritminde sürdüğü varsayılır, borç bitişleri dahil — simülasyondaki eğriyle aynı hesap.</div>`;
+  }
+  const mxM = Math.max(1, ...goals.map(g => Math.max(g.curMonths || 0, g.optMonths || 0)));
+  const bar = (lbl, m, good) => `<div class="slb-gb"><span>${lbl}</span><div class="slb-gbt">${m ? `<i class="${good ? 'pos' : ''}" style="width:${Math.max(5, Math.round(m / mxM * 100))}%"></i>` : ''}</div>` +
+    `<b class="${good ? 'pos' : ''}">${m === null || m === undefined ? '—' : m === 0 ? 'tamam' : m + ' ay'}${m ? `<small>${_scMonthYear(m)}</small>` : ''}</b></div>`;
+  return goals.map(g => {
+    const imp = (g.optMonths && g.curMonths && g.optMonths < g.curMonths) ? g.curMonths - g.optMonths : 0;
+    return `<div class="slb-g"><div class="slb-gt"><div class="slg-ring${g.pct >= 100 ? ' full' : ''}" style="--p:${g.pct}"><span class="slb-gp">%${g.pct}</span></div>` +
+      `<div class="slp-t"><b>${esc(g.name)}</b><span>${fmtTL(Math.round(g.dep))} / ${fmtTL(g.target)}</span></div></div>` +
+      bar('Mevcut hızla', g.curMonths, false) + bar('Tüm kalanla', g.optMonths, imp > 0) +
+      (imp > 0 ? `<div class="slb-gn">${imp} ay erken — ay sonunda kalanının tamamını bu hedefe verirsen (tahmini).</div>` : '') +
+      (g.curMonths && g.curMonths > 48 ? `<div class="slb-gn">${g.curMonths} ay uzun bir süre. Aylık miktarı artırmak süreci gerçekten kısaltır.</div>` : '') + '</div>';
+  }).join('');
+}
 function _renderPlanGoalDetail(fb, core) {
   const el    = document.getElementById('planGoalDetail');
   if (!el) return;
   const goals = core.goals;
+  if (_isSl()) { el.innerHTML = _slbGoals(fb, core); return; } // V103.8
 
   if (!goals.length) {
 
@@ -12050,6 +12606,7 @@ function _scFillVars(d, v) {
 }
 function _scValColor(d, v) {
   if (v === 0) return 'var(--muted)';
+  if (_isSl()) return (d.id === 'extraIncome' ? v > 0 : d.id === 'plannedExp' ? false : v < 0) ? 'var(--accent)' : 'var(--danger)'; // V103.8: Siluet · renk yalnız anlamda (lehine yeşil, aleyhine kırmızı)
   if (d.id === 'extraIncome' && v < 0) return 'var(--danger)';
   return d.color;
 }
@@ -12323,6 +12880,14 @@ function _snowballCardHtml() {
   if (!base) return '';
   const inc = (calcFreeBudget(currentMonth).income||0);
   const maxE = Math.max(2000, Math.round(inc*0.2/500)*500);
+  if (_isSl()) return `<div class="sla-snow">
+    <div class="sld-hero"><div class="sla-lbl">Kartopu Planı · borçsuz tarih</div><div class="sld-big sla-big" id="snowFree">—</div><div class="sla-sub"><span id="snowSaved" class="sla-early"></span></div></div>
+    <div class="sla-q"><span>Ayda fazladan ödersen?</span><b id="snowVal">—</b></div>
+    <input type="range" class="sc-range sla-range" id="snowRange" min="0" max="${maxE}" step="250" value="${_snowExtra}" style="--sc-fill:var(--text);--sc-glow:rgba(243,243,241,.14);--sc-a:0%;--sc-b:0%" oninput="_snowMove(this)">
+    <div class="slc-h2 sla-h2">Hangi borç ne zaman biter</div>
+    <div id="snowRows" class="sla-tl"></div>
+    <div class="sla-foot">Sıra: en küçük borç önce; biten taksit bir sonrakine eklenir. Faiz hesaba katılmaz.${_cardInstPlan().length ? ' Kart taksitleri erken kapanmaz; fazlası diğer borçlarına gider.' : ''}</div>
+  </div>`; // V103.8: Siluet · ortalı borçsuz tarih, beyaz kaydırıcı, tarih sütunlu zaman çizgisi
   return `
   <div class="drv-card snow-card" style="margin-top:10px">
     <div class="drv-head">
@@ -12344,13 +12909,17 @@ function _snowRender() {
   const base = _planSnowball(0), cur = _planSnowball(_snowExtra);
   if (!base || !cur) return;
   const f = document.getElementById('snowFree');
-  if (f) f.textContent = _scMonthYear(cur.months);
+  if (f) f.textContent = _isSl() ? _slaMonFull(_scMonthYear(cur.months)) : _scMonthYear(cur.months);
   const s = document.getElementById('snowSaved');
   if (s) { const dd = base.months - cur.months; s.textContent = dd > 0 ? dd + ' ay erken' : ''; }
   const v = document.getElementById('snowVal');
   if (v) { v.textContent = _snowExtra > 0 ? '+' + fmtTL(_snowExtra) + '/ay' : '—'; v.style.color = _snowExtra > 0 ? 'var(--accent)' : 'var(--muted)'; }
   const rows = document.getElementById('snowRows');
-  if (rows) rows.innerHTML = cur.fin.map(x => {
+  if (rows && _isSl()) rows.innerHTML = cur.fin.map(x => { // V103.8: Siluet · tarih sütunu (ay / yıl), ad, serbest kalan taksit
+    const b = base.fin.find(y => y.name === x.name), my = _scMonthYear(x.m).split(' ');
+    return `<div class="sla-sr"><div class="sla-dc"><b>${my[0]}</b><i>${my[1]}</i></div><div class="sla-srt"><b>${esc(x.name)}</b><span>biter · +${fmtTL(x.freed)}/ay serbest</span></div>${b && b.m > x.m ? `<em>${b.m - x.m} ay erken</em>` : ''}</div>`;
+  }).join('');
+  else if (rows) rows.innerHTML = cur.fin.map(x => {
     const b = base.fin.find(y => y.name === x.name);
     const erken = (b && b.m > x.m) ? ` <i class="snow-early">${b.m - x.m} ay erken</i>` : '';
     return `<div class="snow-row"><span class="snow-nm">${esc(x.name)}</span><span class="snow-fig">${_scMonthYear(x.m)} · +${fmtTL(x.freed)}/ay${erken}</span></div>`;
@@ -12360,6 +12929,7 @@ function _snowRender() {
 }
 
 function _snowMove(inp) { _snowExtra = parseFloat(inp.value) || 0; _snowRender(); }
+function _slaMonFull(t) { const p = String(t).split(' '), i = _SC_AYLAR.indexOf(p[0]); return (i >= 0 ? MONTH_NAMES[i] : p[0]) + (p[1] ? ' ' + p[1] : ''); } // V103.8: "Ara 2027" → "Aralık 2027"
 
 // ═══ V89 — SIZINTI AVCISI: küçük ama sık harcamalar ═════════════════════════
 function _planLeaks() {
@@ -12383,6 +12953,14 @@ function _leakCardHtml() {
   const leaks = _planLeaks();
   if (!leaks.length) return '';
   const halfSum = Math.round(leaks.reduce((s, l) => s + l.total, 0) / 2);
+  if (_isSl()) { // V103.8: Siluet · ortalı "ayda cebinde kalır", sıklık dairesi + tutar + oran çubuğu
+    const mx = Math.max(...leaks.map(l => l.total), 1);
+    return `<div class="sla-leak">
+      <div class="sld-hero"><div class="sla-lbl">Bu kalemleri yarıya indirsen ayda</div><div class="sld-big sla-big pos">≈${fmtTL(halfSum)}</div><div class="sla-sub">cebinde kalır. Küçük görünen, yılda büyür.</div></div>
+      <div class="slc-h2 sla-h2">Küçük ama sık<span>son 30 gün</span></div>
+      <div class="sla-list">${leaks.map(l => `<div class="sla-lr"><div class="sla-top"><div class="slc-ri sla-cnt">×${l.count}</div><div class="slc-rt"><b>${esc(l.name)}</b><span>${l.count} kez · yılda ≈${fmtTL(Math.round(l.total * 12))}</span></div><div class="slc-rd">${fmtTL(Math.round(l.total))}</div></div><div class="sla-bar"><i style="width:${Math.max(4, Math.round(l.total / mx * 100))}%"></i></div></div>`).join('')}</div>
+    </div>`;
+  }
   const rows = leaks.map(l => `
     <div class="snow-row"><span class="snow-nm">${esc(l.name)} × ${l.count}</span>
     <span class="snow-fig">${fmtTL(Math.round(l.total))} · yılda ≈${fmtTL(Math.round(l.total * 12))}</span></div>`).join('');
@@ -12558,11 +13136,55 @@ function _scChartSvg() {
   </svg>`;
 }
 
+// V103.8: Siluet · Ya şöyle olursa? — gösterge yarım dairesi yok. Üstte ortada "12 ay sonra" büyük rakam, altında ince beyaz eğri + soluk dolgu;
+// borç bitişleri ve hedefler grafikte numaralı işaret, altında tarih sütunlu satırlar (etiket noktaya binmez); iki karo (normal ay, hedef);
+// puan büyük rakam + 20 kapsül şerit, yanında siluet karakter. Aynı id'ler — güncelleme kodu (_updatePlanImpact) ortak.
+function _slbCockpit() {
+  return `<div class="sc-cockpit slb-cp" id="scCockpit">
+    <div class="slb-cph"><div class="slb-lbl">12 ay sonra</div><div class="slb-big" id="scMYear">—</div><div class="sc-cp-m-d neu" id="scMYearD"></div></div>
+    <div class="sc-chart">${_scChartSvg()}</div>
+    <div class="slb-leg" id="slbLeg"></div>
+    <div class="slb-cpt">
+      <div class="sc-cp-m"><div class="sc-cp-m-l">Normal ay</div><div class="sc-cp-m-v" id="scMRem">—</div><div class="sc-cp-m-d neu" id="scMRemD"></div></div>
+      <div class="sc-cp-m" id="scMGoalBox"><div class="sc-cp-m-l" id="scMGoalL">Hedef</div><div class="sc-cp-m-v" id="scMGoal">—</div><div class="sc-cp-m-d neu" id="scMGoalD"></div></div>
+    </div>
+    <div class="slb-cps"><div class="sc-cp-avatar" id="scAvatarWrap"><div class="sc-cp-avatar-host" id="scAvatarHost"></div></div>
+      <div class="slb-cpsc"><div class="slb-cpr"><div class="sc-cp-score"><span id="scScoreNum">0</span><small>/100</small></div><div class="sc-cp-risk" id="scRiskLbl">—</div></div>
+        <div class="slb-caps" id="slbScCaps"></div><div class="sc-cp-charname" id="scCharName">—</div></div></div>
+    <div class="sc-cp-note" id="scNote"></div>
+  </div>`;
+}
+function _slbScoreCaps(score, risk) {
+  const el = document.getElementById('slbScCaps'); if (!el) return;
+  const on = Math.round(Math.max(0, Math.min(100, score)) / 5);
+  el.className = 'slb-caps' + (risk === 'high' ? ' neg' : risk === 'mid' ? ' warn' : '');
+  el.innerHTML = Array.from({ length: 20 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('');
+}
+function _slbSimMarks(S, core, X, Y, pt, H, pb) {
+  const ev = [];
+  S.drops.filter(d => d.m >= 1 && d.m <= 12).slice(0, 2).forEach(d => ev.push({ m: Math.max(0, d.m - 1), k: 'd', mm: Math.max(0, d.m - 1), t: esc(d.name || '') + ' biter', s: 'sonrasında aylık +' + fmtTL(d.amt) }));
+  (core.goals || []).filter(g => g.optMonths && g.optMonths <= 12).sort((a, b) => a.optMonths - b.optMonths).slice(0, 2)
+    .forEach(g => ev.push({ m: g.optMonths, k: 'g', mm: g.optMonths, t: esc(g.name || '') + ' parası tamam', s: 'ay sonunda kalanının tamamını verirsen' }));
+  ev.sort((a, b) => a.m - b.m || (a.k === 'd' ? -1 : 1));
+  let marks = '', flags = '', lastX = -99;
+  ev.forEach((e, i) => {
+    const x0 = X(e.m); let bx = Math.max(10, Math.min(330, x0)); if (bx - lastX < 22) bx = Math.min(330, lastX + 22); lastX = bx;
+    const yEnd = e.k === 'd' ? H - pb : Y(S.cum[e.m]);
+    marks += `<line x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="23" y2="${yEnd.toFixed(1)}" stroke="#3A3A3A" stroke-width="1" stroke-dasharray="2 4"/>`;
+    if (e.k === 'g') flags += `<circle cx="${x0.toFixed(1)}" cy="${yEnd.toFixed(1)}" r="4.5" fill="#000" stroke="#F3F3F1" stroke-width="2"/>`;
+    flags += `<circle cx="${bx.toFixed(1)}" cy="14" r="8.5" fill="#000" stroke="#F3F3F1" stroke-width="1.5"/><text x="${bx.toFixed(1)}" y="17.6" font-size="10" font-weight="800" fill="#F3F3F1" text-anchor="middle">${i + 1}</text>`;
+  });
+  document.getElementById('scMarks').innerHTML = marks;
+  document.getElementById('scFlags').innerHTML = flags;
+  const leg = document.getElementById('slbLeg');
+  if (leg) leg.innerHTML = ev.map((e, i) => { const my = _scMonthYear(e.mm).split(' ');
+    return `<div class="slb-lr"><div class="slb-ln">${i + 1}</div><div class="slb-ld"><b>${my[0]}</b><i>${my[1]}</i></div><div class="slb-lt"><b>${e.t}</b><span>${e.s}</span></div></div>`; }).join('');
+}
 function _scEnsureCockpit() {
   const host = document.getElementById('planScenResult');
   if (!host) return false;
-  if (_scUI.built && document.getElementById('scCockpit')) return true;
-  host.innerHTML = `
+  if (_scUI.built && document.getElementById('scCockpit') && !!document.querySelector('#scCockpit.slb-cp') === _isSl()) return true; // V103.8: tema değişince kokpit yeniden kurulur
+  if (_isSl()) host.innerHTML = _slbCockpit(); else host.innerHTML = `
    <div class="sc-cockpit" id="scCockpit">
      <div class="sc-cp-top">
        <div class="sc-cp-avatar" id="scAvatarWrap">
@@ -12679,6 +13301,7 @@ function _scDrawChart(fb, core, hasDelta) {
         <text x="${(right?x-15:x+15).toFixed(1)}" y="${(y-h+7).toFixed(1)}" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.75)" text-anchor="${right?'end':'start'}">${esc((g.name||'').slice(0,10))}</text>`;
     });
   document.getElementById('scFlags').innerHTML = flags;
+  if (_isSl()) _slbSimMarks(S, core, X, Y, pt, H, pb); // V103.8: işaretler numaralı, açıklaması grafiğin altında
 
   if (_scScrubM != null) _scScrubRender();
 
@@ -12738,7 +13361,7 @@ function _scScrubRender() {
   const t1 = document.getElementById('scScrubT1');
   const t2 = document.getElementById('scScrubT2');
   const t3 = document.getElementById('scScrubT3');
-  const ayAdi = m === 0 ? 'BUGÜN' : (_scMonthName(m).toLocaleUpperCase('tr') + ' · +' + m + ' AY');
+  const ayAdi = _isSl() ? (m === 0 ? 'Bugün' : _scMonthName(m) + ' · ' + m + ' ay sonra') : m === 0 ? 'BUGÜN' : (_scMonthName(m).toLocaleUpperCase('tr') + ' · +' + m + ' AY'); // V103.8: Siluet cümle düzeni
   t1.textContent = ayAdi;
   t2.textContent = (data && data.hideAmounts ? '' : '≈') + fmtTL(Math.round(sv));
   let l3 = '';
@@ -12819,6 +13442,7 @@ function _updatePlanImpact(fb, core) {
   // Skor + gauge + risk etiketi
   const score = _planScore(core);
   _scScoreTween(score);
+  if (_isSl()) _slbScoreCaps(score, core.riskLevel); // V103.8
   const nd = document.getElementById('scNeedle');
   if (nd) nd.style.transform = 'rotate(' + (score*1.8-90).toFixed(1) + 'deg)';
   const rl = document.getElementById('scRiskLbl');
@@ -12933,6 +13557,11 @@ function renderFinancialAdvice() {
     else if (core2.savRatio > 0.22)   headline2 = `Birikim marjı <em>güçlü.</em>`;
     else if (core2.savRatio > 0.10)   headline2 = `Yapı <em>dengeli.</em>`;
     else                               headline2 = `Esneklik <em>hâlâ dar.</em>`;
+    if (_isSl()) { // V103.8: Siluet · Finansal Analiz kapısı: büyük cümle, karakter adı, puan dairesi, beyaz düğme
+      const _sc = _planScore(core2), _h = headline2.replace(/<em>/, '<em class="' + core2.riskLevel + '">');
+      target.innerHTML = `<div class="slz-fa" onclick="switchTab('plan')"><div class="slz-fa-top"><span>Finansal Analiz</span><div class="slz-fa-sc ${core2.riskLevel}"><b>${_sc}</b><i>puan</i></div></div><div class="slz-fa-h">${_h}</div><div class="slz-fa-c">${ch2.name} · ${ch2.tagline.split('—')[0].trim()}</div><span class="slz-fa-go">Tam analizi gör <em>→</em></span></div>`;
+      return;
+    }
     previewHtml = `
       <div class="plan-preview-card" onclick="switchTab('plan')" style="margin-top:0">
         <div class="plan-preview-gradient" style="--prev-grad:${rlGrad2}">
@@ -13201,6 +13830,19 @@ function closeAchDet() {
 const _TR_MON = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
 const _DOW = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'], _DOWF = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar']; // V101.4: cümlede tam ad
 function _hIcon(paths, c, sw) { return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="' + (sw||1.7) + '" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>'; }
+// V103.8: Siluet · Alışkanlıklarım — gün grafiği kapsül çubuk (soluk beyaz, en pahalı gün kırmızı ve tutarı üstünde, en tutumlu yeşil);
+// içgörüler renkli rozetli kart yerine satır: siyah simge dairesi, cümle düzeninde küçük etiket (rengi anlama göre), kalın cümle, soluk açıklama.
+function _slbWeek(daySum, hiDay, loDay, posMin, max) {
+  return daySum.map((v, i) => {
+    const cls = i === hiDay ? 'hi' : (i === loDay && posMin < max) ? 'lo' : '', h = max > 0 ? Math.max(6, v / max * 100) : 6;
+    return `<div class="wk-col slb-wc">${i === hiDay && max > 0 && !data.hideAmounts ? `<em>${_slShortTL(v)}</em>` : ''}<div class="slb-wb ${cls}" style="height:${h}%"></div><div class="wk-lbl ${cls}">${_DOW[i]}</div></div>`;
+  }).join('');
+}
+function _slbIns(cards) {
+  const tone = c => c.tag.t === 'BÜYÜYEN' || /danger/.test(c.tag.c) ? 'neg' : /warning/.test(c.tag.c) ? 'warn' : /accent/.test(c.tag.c) ? 'pos' : '';
+  const sent = t => t.charAt(0) + t.slice(1).toLocaleLowerCase('tr');
+  return cards.map(c => `<div class="slb-in"><div class="slc-ri">${c.ic}</div><div class="slb-inb"><span class="slb-int ${tone(c)}">${sent(c.tag.t)}</span><div class="slb-int2">${c.t}</div><div class="slb-ins">${c.s}</div></div></div>`).join('');
+}
 function renderHabits() {
   const sec = document.getElementById('habitsSection');
   if (!sec) return;
@@ -13216,7 +13858,7 @@ function renderHabits() {
   const posVals = daySum.filter(x => x > 0);
   const posMin = posVals.length ? Math.min(...posVals) : 0;
   const hiDay = daySum.indexOf(max), loDay = daySum.indexOf(posMin);
-  document.getElementById('wkBars').innerHTML = daySum.map((v, i) => {
+  document.getElementById('wkBars').innerHTML = _isSl() ? _slbWeek(daySum, hiDay, loDay, posMin, max) : daySum.map((v, i) => {
     const h = max > 0 ? Math.max(4, v/max*100) : 4;
     const cls = i === hiDay ? 'hi' : (i === loDay && posMin < max) ? 'lo' : '';
     return '<div class="wk-col"><div class="wk-bar ' + cls + '" style="height:' + h + '%"></div><div class="wk-lbl ' + cls + '">' + _DOW[i] + '</div></div>';
@@ -13259,6 +13901,7 @@ function renderHabits() {
   // aya göre değişim
   if (monPct !== null && _cmpD >= 3 && Math.abs(monPct) >= 8) { const good = monPct <= 0; cards.push({ ic:_hIcon(good?'<path d="M5 12l5 5l10 -10"/>':'<path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/>', good?'#2DB866':'#FF453A', 2), bg:good?'rgba(45,184,102,.12)':'rgba(255,69,58,.12)', tag:{t:good?'İYİ GİDİŞ':'DİKKAT',c:good?'var(--accent)':'var(--danger)',bg:good?'rgba(45,184,102,.14)':'rgba(255,69,58,.14)'}, t:good?`Geçen ayın aynı gününe göre <b style="color:var(--accent)">%${Math.abs(monPct)} az</b> harcadın.`:`Geçen ayın aynı gününe göre <b style="color:var(--danger)">%${monPct} fazla</b> harcadın.`, s:`${_cmpD >= new Date(new Date().getFullYear(), new Date().getMonth(), 0).getDate() ? 'Geçen ayın tamamı' : 'Geçen ayın ilk ' + _cmpD + ' günü'} ${fmtTL(Math.round(totPrev))} → bu ay ${fmtTL(Math.round(totNow))}. ${good?'Böyle devam.':'Ay bitmeden tempoyu düşürmek fark yaratır.'}` }); }
 
+  if (_isSl()) { document.getElementById('habitsList').innerHTML = _slbIns(cards); return; } // V103.8
   document.getElementById('habitsList').innerHTML = cards.map(c => `
     <div class="ins"><div class="ins-ic" style="background:${c.bg}">${c.ic}</div>
       <div class="ins-b"><span class="ins-tag" style="background:${c.tag.bg};color:${c.tag.c}">${c.tag.t}</span>
@@ -13523,6 +14166,10 @@ function renderVaultAskCard() {
   if (!aiKeyGet()) { t = 'Bütçenle ilgili aklına geleni sor; VAULT rakamlarına bakıp cevaplasın.'; go = 'Kurmak için dokun'; }
   else if (saved && saved.text) { t = saved.text.split(/\n\s*\n/)[0]; go = 'Devamını oku ve soru sor'; }
   else { t = 'Bu haftanın değerlendirmesi hazırlanabilir. İstediğin soruyu da sorabilirsin.'; go = 'Aç'; }
+  if (_isSl()) { // V103.8: Siluet · VAULT'a Sor kartı sohbet gibi: soru balonu ve yazma satırı
+    el.innerHTML = `<div class="slz-va" onclick="openVaultAsk()"><div class="slz-va-top"><div class="slc-ri">${_slzIco('spark')}</div><div class="slp-t"><b>VAULT'a Sor</b><span>${saved && saved.label ? esc(saved.label) : 'rakamlarına bakıp cevaplar'}</span></div></div><div class="slz-va-b">${esc(t)}</div><div class="slz-va-in"><span>${aiKeyGet() ? 'VAULT’a bir şey sor…' : 'Anahtarı girince sorabilirsin'}</span><i>${_slzIco('arrow')}</i></div></div>`;
+    return;
+  }
   el.innerHTML = `<div class="vac" onclick="openVaultAsk()"><div class="vac-top"><span class="aiw-over">${spark} VAULT'a Sor</span><span class="aiw-week">${saved && saved.label ? esc(saved.label) : ''}</span></div>
     <div class="vac-t">${esc(t)}</div><div class="vac-go">${go} ›</div></div>`;
 }
@@ -13542,7 +14189,7 @@ function renderVaultAsk() {
     ${_vaBusy ? '<div class="vaq-msg w">VAULT düşünüyor…</div>' : ''}
     ${_vaErr ? `<div class="aiw-err" style="margin:4px 0 8px">${esc(_vaErr)}</div>` : ''}
     <div class="vaq-row"><textarea class="vaq-in" id="vaIn" rows="1" placeholder="Bütçenle ilgili bir şey sor…" oninput="_vaDraft=this.value" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();vaultAskSend()}">${esc(_vaDraft)}</textarea>
-      <button class="vaq-send" onclick="vaultAskSend()" ${_vaBusy ? 'disabled' : ''}>Sor</button></div>
+      <button class="vaq-send" aria-label="Sor" onclick="vaultAskSend()" ${_vaBusy ? 'disabled' : ''}>${_isSl() ? _slzIco('arrow') : 'Sor'}</button></div>
     <div class="vaq-note">Her soruda bütçe özetin Claude'a gider. Cevaplar genel bilgidir, yatırım tavsiyesi değildir.</div>`;
 }
 function vaultAskClear() { try { localStorage.removeItem(VA_CHAT); } catch (e) {} _vaErr = ''; renderVaultAsk(); }
@@ -14562,6 +15209,32 @@ function renderYillik() {
     } else {
       extEl.style.display = 'none';
     }
+  }
+
+  if (_isSl() && hasData) { // V103.8: Siluet · Yıllık Özet: büyük net tasarruf + 12 aylık şerit (her ay elinde kalan), simge daireli karolar, sıralı kategoriler. Rakamlar yukarıdaki hesaptan.
+    const AB = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], mx = Math.max(1, ...monthItems.filter(m => m.mk < _curMk).map(m => Math.abs(m.net)));
+    const strip = monthItems.map((m, i) => { const has = m.income || m.expense, cur = m.mk === _curMk, fut = m.mk > _curMk, h = has && !cur && !fut ? Math.max(4, Math.round(Math.abs(m.net) / mx * 64)) : 0;
+      return `<div class="slz-yc${fut ? ' fut' : ''}${cur ? ' cur' : ''}"><div class="slz-yb">${h ? `<i class="${m.net < 0 ? 'neg' : ''}" style="height:${h}px"></i>` : cur && has ? '<i class="now"></i>' : '<i class="no"></i>'}</div><span>${AB[i]}</span></div>`; }).join('');
+    const scoreLabel = !doneMos ? 'Ay bitince' : savRate >= 30 ? 'Harika' : savRate >= 20 ? 'İyi' : savRate >= 10 ? 'Orta' : savRate >= 0 ? 'Zayıf' : 'Açık';
+    const YC = { 'Toplam gelir': '#8FC79B', 'Ort. aylık gelir': '#8FC79B', 'En iyi ay': '#8FC79B', 'Toplam gider': '#E98B7F', 'Ort. aylık gider': '#E98B7F', 'Ödenen borç': '#E98B7F', 'Ort. serbest harcama': '#7FB2E8', 'Sabit giderler': '#A9A4F5', 'Birikime yatırılan': '#7FD1C4', 'En zor ay': '#E0644E' };
+    const T = (k, ic, v, sub, cls) => `<div class="sl-tile slz-t"><div class="sl-tl">${k}</div><div class="sl-disc" style="color:${YC[k] || 'var(--text)'}">${_slzIco(ic)}</div><div class="sl-tv${cls ? ' ' + cls : ''}">${v}</div><div class="sl-ts">${sub}</div></div>`;
+    if (heroEl) heroEl.innerHTML = `<div class="sld-hero slz-yh"><div class="slz-hk">Net tasarruf</div><div class="sld-big${!doneMos ? '' : saving >= 0 ? ' slz-pos' : ' slz-neg'}">${!doneMos ? '—' : (saving >= 0 ? '+' : '') + fmtTL(Math.round(saving))}</div><div class="slz-hs">${doneMos ? doneMos + ' biten ay · ayda ortalama ' + fmtTL(Math.round(saving / doneMos)) + (hasOpenMonth ? ' · bu ay hariç' : '') : 'İlk ay devam ediyor — ay bitince hesaplanır'}</div>
+      <div class="slz-ys">${strip}</div><div class="slz-yl"><span>her ay elinde kalan</span>${doneMos ? `<b>${scoreLabel} · tasarruf ${_pctS(savRate)}</b>` : ''}</div></div>
+      <div class="sl-tiles slz-two">${T('Toplam gelir', 'coin', fmtTL(totalIncome), viewYear + ' içinde')}${T('Toplam gider', 'receipt', fmtTL(totalExpense), viewYear + ' içinde')}</div>`;
+    const _avgSet = doneMos ? doneItems : activeItems, _avgN = _avgSet.length || 1, sum = f => _avgSet.reduce((a, m) => a + (m[f] || 0), 0), _w = sum('walletExp');
+    if (cardsEl) cardsEl.innerHTML = T('Ort. aylık gelir', 'trend', fmtTL(Math.round(sum('income') / _avgN)), doneMos ? _avgN + ' biten ayda ' + fmtTL(sum('income')) : 'Toplam ' + fmtTL(totalIncome))
+      + T('Ort. aylık gider', 'receipt', fmtTL(Math.round(sum('expense') / _avgN)), doneMos ? _avgN + ' biten ayda ' + fmtTL(sum('expense')) : 'Toplam ' + fmtTL(totalExpense))
+      + T('Ort. serbest harcama', 'drop', fmtTL(Math.round(sum('varExp') / _avgN)), 'Sabit, borç, birikim & cüzdan hariç' + (_w ? ' · cüzdan ' + fmtTL(Math.round(_w / _avgN)) : ''))
+      + T('Sabit giderler', 'home', fmtTL(Math.round(sum('recurPaid') / _avgN)), 'Aylık ort. · kira, fatura, abonelik');
+    if (hlEl && hlEl.style.display !== 'none') { const dp = activeItems.reduce((a, m) => a + m.debtPaid, 0), sd = activeItems.reduce((a, m) => a + m.savDeposit, 0);
+      const cd = data.debts.filter(d => { if (d.active) return false; const _lp = (d.closedEarly && d.closedEarly.mk) || (d.paidMonths || []).slice().sort().pop(); return !!(_lp && _lp.startsWith(String(viewYear))); }).length;
+      const cg = data.savingsGoals.filter(g => { const t = (g.deposits || []).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((a, d) => a + d.amount, 0); return t > 0 && g.deposits.reduce((a, d) => a + d.amount, 0) >= g.target; }).length;
+      hlEl.innerHTML = T('Ödenen borç', 'receipt', fmtTL(dp), cd > 0 ? cd + ' borç kapandı' : 'Bu yıl ödendi') + T('Birikime yatırılan', 'target', fmtTL(sd), cg > 0 ? cg + ' hedef tamamlandı' : 'Hedeflere eklendi'); }
+    if (catsEl && catsEl.style.display !== 'none') { const byCat = {}; data.transactions.filter(t => t.date && t.date.startsWith(String(viewYear)) && t.type === 'expense' && !t.isGoalDeposit && !t.isDebt && !t.isDebtExtra).forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + t.amount; });
+      const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5), mxc = top.length ? top[0][1] : 1;
+      catsEl.innerHTML = `<div class="slc-h2">En çok harcanan<span>${viewYear}</span></div>` + top.map(([id, amt], i) => { const cat = getCat(id); return `<div class="slz-cr"><div class="slc-ri">${catIconSvg(cat, 18)}</div><div class="slz-ct"><div><b>${esc(cat.name)}</b><em>${fmtTL(Math.round(amt))}</em></div><i><s style="width:${Math.round(amt / mxc * 100)}%;opacity:${i ? .55 : 1}"></s></i></div></div>`; }).join(''); }
+    if (extEl && extEl.style.display !== 'none' && doneItems.length) { const best = doneItems.reduce((a, b) => (b.net > a.net ? b : a)), worst = doneItems.reduce((a, b) => (b.net < a.net ? b : a)), rt = m => m.income > 0 ? ' · ' + _pctS(Math.round(((m.net + m.savDeposit) / m.income) * 100)) : '';
+      extEl.innerHTML = T('En iyi ay', 'trend', best.name, (best.net >= 0 ? '+' : '') + fmtTL(Math.round(best.net)) + rt(best), 'slz-pos') + T('En zor ay', 'cal', worst.name, (worst.net >= 0 ? '+' : '') + fmtTL(Math.round(worst.net)) + rt(worst), worst.net < 0 ? 'slz-neg' : ''); }
   }
 
   // ── Aylık accordion başlık ──
@@ -15889,6 +16562,7 @@ function openStatsPage(type, id) {
   if (!items.length) { showToast(TOAST_WARN + ' Henüz kayıt yok'); return; }
   _statsData = items;
   _statsActive = items.length - 1;
+  document.getElementById('statsPage').dataset.k = type; // V103.10: Siluet bölüm rengi
   const labelEl = document.getElementById('statsItemLabel');
   if (type === 'rec') { const r = data.recurring.find(r=>r.id===id); if(labelEl&&r) labelEl.textContent=r.desc; }
   else if (type === 'debt') { const d = data.debts.find(d=>d.id===id); if(labelEl&&d) labelEl.textContent=d.name; }
@@ -16004,7 +16678,7 @@ function renderStatsChart() {
   _statsChart = new Chart(ctx, {
     type: 'line',
     data: { labels, datasets: [{ data: vals,
-      borderColor: _sl ? '#F3F3F1' : 'rgba(45,184,102,.95)', borderWidth: _sl ? 3 : 2.5,
+      borderColor: _sl ? (getComputedStyle(document.getElementById('statsPage')).getPropertyValue('--k').trim() || '#F3F3F1') : 'rgba(45,184,102,.95)', borderWidth: _sl ? 3 : 2.5,
       backgroundColor: grad, tension: 0.35, fill: true,
       pointBackgroundColor: _sl ? '#8FC79B' : '#2DB866',
       pointBorderColor:     _sl ? '#141414' : _surf('#0d1a0f'),
