@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V103.21: İşlemi düzenlemek artık Gider/Gelir ekleme sayfasının aynısında açılır (kategori hapı, büyük tutar, açıklama, Dün/Bugün, Nakit/kart/cüzdan düğmeleri). Eski "İşlemi Düzenle" sayfası (ayrı, eski görünümlü form) ekranda çıkmaz; kurallar aynı (saveTxEdit). Sabit gider, taksit ve birikim kaydında tutar kilitli. -->
 <!-- V103.20: Kategori renk paleti renkler bitince büyür: 22 renk dolunca açık tonlar, onlar da dolunca koyu tonlar eklenir (66 renge kadar). Hepsi dolarsa aynı renk yeniden seçilebilir; kategori eklemek hiçbir zaman engellenmez. -->
 <!-- V103.19: Formlar ve kategori renkleri. Kart ekleme formu üç adım (Kart · Bugünkü borç · Faiz ve ödeme planı), "asgarisini ödedin mi?" sorusu ve düz cümleyle özet. Kategori rengi artık hazır paletten seçilir (22 ayrı renk); aynı türde başka kategorinin kullandığı ya da ona çok yakın renk seçilemez. Kategori seçimi yenilendi: 4 sütun, yuvarlak renkli simge, seçili kategori kendi renginde. Siluet'te kategori renkleri Özet dağılım listesinde (simge + çubuk) ve kategori seçiminde görünür. -->
 <!-- V103.18: Kredi kartı kartı daha anlaşılır (dört tema). Büyük rakam artık Güncel Borç (eskiden Güncel Dönem Harcaması); altında ne yapılacağını söyleyen tek cümle; ekstre kutusunda "Öde ›"; kutuda Bu dönem harcama, Önceki ekstreden devreden, Kesimde tahmini faiz, Bu ay ödeme planı satırları ve "Kaç ayda biter? Hesapla ›". Ayrı kırmızı "Devreden borç" kutusu ve "Asgari ödeme" satırı kalktı (bilgi cümlede ve ekstre kutusunda). -->
@@ -7570,7 +7571,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.20 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.21 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -11133,7 +11134,7 @@ function openEditTx(id) {
     }).join('') + _CAT_EDIT_CELL;
   }
 
-  document.getElementById('txEditModal').classList.add('show');document.getElementById('txEditSheet').classList.add('show');document.body.style.overflow='hidden';
+  _openTxSheetEdit(tx); // V103.21: düzenleme, ekleme sayfasının aynısında
 }
 
 // V103.17: düzenlemede cüzdan ve ödeme yöntemi. Gider sayfasındaki düğmelerin aynısı (taksit yok; taksitli alışveriş ve kart faizi burada değişmez).
@@ -11356,7 +11357,31 @@ function _updateCatChip() {
   </div>`;
 }
 
+// V103.21: düzenleme modu. Alanlar ekleme sayfasında doldurulur; kaydederken değerler eski düzenleme alanlarına aktarılıp saveTxEdit çağrılır (kurallar tek yerde).
+let _sheetEditId = null, _sheetAmtLock = false;
+function _openTxSheetEdit(tx) {
+  _sheetEditId = tx.id; _sheetType = tx.type === 'income' ? 'income' : 'expense'; _sheetCatId = tx.category; _sheetDateStr = tx.date; _dpSelected = tx.date;
+  _sheetPayMethod = _editPay; _sheetCardId = _editTxCard; _sheetInst = 1; _sheetBudgetId = _editBudgetId;
+  _sheetAmtLock = !!(tx.isRecurring || tx.isDebt || tx.isDebtExtra || tx.isGoalDeposit || tx.isCardInstallment);
+  _renderTxPayChips(); _sheetSetTheme(_sheetType);
+  const amtEl = document.getElementById('txSheetAmount'), descEl = document.getElementById('txSheetDesc'), saveBtn = document.getElementById('txSaveBtn');
+  amtEl.value = _numIn(tx.amount); if (_sheetAmtLock) amtEl.setAttribute('readonly', ''); else amtEl.removeAttribute('readonly'); amtEl.style.opacity = _sheetAmtLock ? '.45' : '';
+  descEl.value = tx.desc || ''; saveBtn.disabled = false;
+  _txDateSync(); _buildSheetCatGrid(); _txSheetGoStep2();
+  document.getElementById('txSheetOverlay').classList.add('show'); document.getElementById('txSheet').classList.add('show'); document.body.style.overflow = 'hidden';
+}
+function _txSheetSaveEdit() {
+  const amtEl = document.getElementById('txSheetAmount'), descEl = document.getElementById('txSheetDesc');
+  const cat = _sheetCatId || 'diger';
+  document.getElementById('editTxDesc').value = descEl.value.trim() || getCat(cat).name;
+  document.getElementById('editTxAmount').value = amtEl.value;
+  document.getElementById('editTxDate').value = _dpSelected || _sheetDateStr || today();
+  _editTxCat = cat; _editPay = _sheetPayMethod === 'card' && _sheetCardId ? 'card' : 'cash'; _editTxCard = _editPay === 'card' ? _sheetCardId : null; _editBudgetId = _sheetBudgetId;
+  saveTxEdit(); // başarılıysa closeTxEdit ile _editTxId boşalır
+  if (!_editTxId) closeTxSheet();
+}
 function openTxSheet(type) {
+  _sheetEditId = null; _sheetAmtLock = false; { const _a = document.getElementById('txSheetAmount'); if (_a) _a.style.opacity = ''; }
   _sheetType   = type || 'expense';
   _sheetCatId  = null;
   _sheetDateStr = today();
@@ -11397,6 +11422,7 @@ function openTxSheet(type) {
 }
 
 function closeTxSheet() {
+  if (_sheetEditId) { _sheetEditId = null; _sheetAmtLock = false; _editTxId = null; _editTxCat = null; const _a = document.getElementById('txSheetAmount'); if (_a) _a.style.opacity = ''; } // V103.21
   document.getElementById('txSheetOverlay').classList.remove('show');
   document.getElementById('txSheet').classList.remove('show');
   document.body.style.overflow = '';
@@ -11405,13 +11431,13 @@ function closeTxSheet() {
 function _txSheetGoStep1() {
   document.getElementById('txStep1').style.display = '';
   document.getElementById('txStep2').style.display = 'none';
-  document.getElementById('txSheetTitle').textContent = _sheetType === 'expense' ? 'Ne harcadın?' : 'Gelir türü?';
+  document.getElementById('txSheetTitle').textContent = _sheetEditId ? 'Kategori seç' : _sheetType === 'expense' ? 'Ne harcadın?' : 'Gelir türü?';
 }
 
 function _txSheetGoStep2() {
   document.getElementById('txStep1').style.display = 'none';
   document.getElementById('txStep2').style.display = '';
-  document.getElementById('txSheetTitle').textContent = _sheetType === 'expense' ? 'Ne kadar?' : 'Ne kadar geldi?';
+  document.getElementById('txSheetTitle').textContent = _sheetEditId ? 'İşlemi Düzenle' : _sheetType === 'expense' ? 'Ne kadar?' : 'Ne kadar geldi?';
   _updateCatChip();
 }
 
@@ -11429,7 +11455,7 @@ function txSheetSelectCat(catId) {
   // Safari + mobil: touch event chain içinde focus çalışmaz,
   // DOM geçişi + paint tamamlandıktan sonra tetikle
   const amtEl = document.getElementById('txSheetAmount');
-  if (amtEl) {
+  if (amtEl && !_sheetEditId) { // V103.21: düzenlemede kategori değişince klavye açılmaz
     amtEl.removeAttribute('readonly');
     requestAnimationFrame(() => {
       setTimeout(() => { amtEl.focus(); }, 50);
@@ -11479,6 +11505,7 @@ function autoDetectCategoryFromSheet(desc) {
 
 
 function txSheetSave() {
+  if (_sheetEditId) { _txSheetSaveEdit(); return; } // V103.21
   const amtEl  = document.getElementById('txSheetAmount');
   const descEl = document.getElementById('txSheetDesc');
   if (!amtEl) return;
@@ -12297,7 +12324,7 @@ function _renderTxPayChips() {
   if (!wrap) return;
   const cards = data.cards || [];
   const freeW = (data.budgets || []).filter(b => b.source === 'free');
-  const show = _sheetType === 'expense' && (cards.length > 0 || freeW.length > 0);
+  const show = _sheetType === 'expense' && (cards.length > 0 || freeW.length > 0) && !(_sheetEditId && !_editPayOn); // V103.21: sabit gider, taksit, birikim düzenlenirken çıkmaz
   wrap.style.display = show ? 'block' : 'none';
   if (!show) return;
   const chips = document.getElementById('txPayChips');
@@ -12314,7 +12341,7 @@ function _renderTxPayChips() {
   ).join('');
   chips.innerHTML = html;
   const instWrap = document.getElementById('txInstChips');
-  if (cards.length && _sheetPayMethod === 'card') {
+  if (cards.length && _sheetPayMethod === 'card' && !_sheetEditId) {
     instWrap.style.display = 'flex';
     instWrap.innerHTML = [1, 2, 3, 6, 9, 12].map(n =>
       '<button class="tx-inst-chip' + (_sheetInst === n ? ' active' : '') + '" onclick="_setSheetInst(' + n + ')">' + (n === 1 ? 'Tek' : n) + '</button>'
