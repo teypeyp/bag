@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V104.2: Birikim eklemek cüzdan kurmak gibi: tanıtım, tek tek sorular, kapanış ekranı (dört tema). Sınırsız birikim: hedef tutarı ve süresi olmayan birikim. 'Kaç ayda?' zorunluluğu kalktı; aylık tutarı seçince kaç ayda biteceğini uygulama söyler. Toplam başlığı bölümün en üstünde. -->
 <!-- V104.1: Birikim kutularının görünüşü yeniden (Ekn: "excel gibi, her temada neredeyse aynı"). Üstte toplam + dağılım şeridi; kutular satır değil karo, her türün kendi rengi ve işareti (Au, $, €, ₿, %); karoya dokununca ayrıntı sayfası (değer, miktar, fiyat, kâr/zarar, Para koy / Para al). Satırlardaki düğmeler kalktı. Her tema ayrı: Klasik cam karo, Poster renk bloğu ve çıkartma, Siluet siyah yuvarlak karo ve pay halkası, Gece numaralı defter satırı. -->
 <!-- V104: Birikim kutuları. Birikim Ekle'de tür seçilir: Para (bugünkü hedef), Altın, Döviz (dolar, euro, sterlin), Kripto, Vadeli. Altın/döviz/kripto miktarla tutulur, değeri güncel fiyatla hesaplanır (fiyatlar internetten, 10 dakikada bir; son fiyat cihazda saklanır). Her kutuda Para koy / Para al; hedeflerden de para alınabilir. Para koymak Kalan'dan düşer, gider sayılmaz; para almak cüzdana ve Kalan'a geri döner (yeni işlem türü: goalout, transfer). Cüzdan kartında Toplam Varlık'ın altında "+ birikimde X". -->
 <!-- V103.21: İşlemi düzenlemek artık Gider/Gelir ekleme sayfasının aynısında açılır (kategori hapı, büyük tutar, açıklama, Dün/Bugün, Nakit/kart/cüzdan düğmeleri). Eski "İşlemi Düzenle" sayfası (ayrı, eski görünümlü form) ekranda çıkmaz; kurallar aynı (saveTxEdit). Sabit gider, taksit ve birikim kaydında tutar kilitli. -->
@@ -2277,6 +2278,39 @@ html[data-skin="poster"] .cc-say{margin:12px 4px 2px;font-weight:700}@media (max
 .kt-sub{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kt-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:11px;overflow:hidden}.kt-bar i{display:block;height:100%;width:var(--sh);min-width:4px;border-radius:4px;background:var(--kc)}
 @media (max-width:359px){.kt{padding:12px 11px}.kt-tag{font-size:9px;padding:3px 6px}.kt-val{font-size:18px}}
+/* V104.2: birikim sihirbazı (cüzdan sihirbazının .wz-* kalıbı üstüne) */
+.bw-gl{font-weight:900;letter-spacing:-.5px;line-height:1;font-family:'Montserrat',sans-serif}
+.bw-opt{align-items:center;padding:13px 14px}.bw-opt .wz-opt-ic{border-radius:50%}
+.bw-sug{justify-content:flex-start;margin:12px 0 4px}.bw-sug .wz-pre{padding:8px 13px}
+.bw-lbl{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.bw-icons{margin-bottom:4px}.bw-icons .emoji-opt{width:40px;height:40px}
+.bw-coins{grid-template-columns:repeat(4,1fr)}.bw-coins .wz-catp{padding:15px 4px}.bw-coins .wz-catp-n{font-size:13px;font-weight:800}
+#bwFeas.goal-feas{margin:14px 0 0;text-align:left}
+#bgtBody .wz-amtin{max-width:240px}
+.bw-dt{display:flex;justify-content:center;padding:6px 0 4px}
+.bw-tile{width:178px;border-radius:22px;padding:16px 16px 15px;text-align:left;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--kc) 30%,transparent),transparent 70%),var(--surface2);border:1px solid color-mix(in srgb,var(--kc) 34%,var(--border));box-shadow:0 18px 40px -18px color-mix(in srgb,var(--kc) 55%,transparent);animation:bwPop .7s .1s cubic-bezier(.34,1.45,.64,1) both}
+.bw-tile .kt-ic{width:40px;height:40px;margin-bottom:12px}.bw-tile .kt-ic svg{stroke:#0B0B0D}
+.bw-tn{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw-tv{font-size:24px;font-weight:900;letter-spacing:-1px;line-height:1.15;margin-top:2px;white-space:nowrap}
+.bw-ts{font-size:11px;font-weight:700;color:var(--kc);margin-top:5px}
+@keyframes bwPop{0%{opacity:0;transform:translateY(26px) scale(.82) rotate(-5deg)}100%{opacity:1;transform:none}}
+.bw-done.bgt-stage{padding-bottom:26px}
+.bw-inf{font-size:1.25em}
+html[data-skin="poster"] .bw-tile{border-radius:8px;border:2.5px solid #0A0A0D;background:var(--kc);box-shadow:6px 6px 0 #0A0A0D;transform:rotate(-2.5deg);animation:none;color:#0A0A0D}
+html[data-skin="poster"] .bw-tile .kt-ic{background:#0A0A0D;color:var(--kc)}html[data-skin="poster"] .bw-tile .kt-ic svg{stroke:var(--kc)}
+html[data-skin="poster"] .bw-tn{color:rgba(10,10,13,.7)}html[data-skin="poster"] .bw-tv{color:#0A0A0D}html[data-skin="poster"] .bw-ts{color:#0A0A0D;opacity:.75}
+html[data-skin="poster"] .bw-dt{padding:18px 0 30px}
+html[data-skin="poster"] #bgtSheet .wz-opt.bw-opt.bw-opt .wz-opt-ic{background:var(--kc)!important}html[data-skin="poster"] #bgtSheet .bw-opt .bw-gl{color:#0A0A0D!important}html[data-skin="poster"] #bgtSheet .bw-opt .wz-opt-ic svg{stroke:#0A0A0D}
+.kh-mini{margin-top:2px}
+html[data-skin="siluet"] .bw-tile{background:#111;border:1px solid #2A2A2A;border-radius:28px;box-shadow:none}
+html[data-skin="siluet"] .bw-tile .kt-ic{--sh:100%}html[data-skin="siluet"] .bw-tile .kt-ic :is(svg,b){position:relative;stroke:#F3F3F1}
+html[data-skin="siluet"] .bw-ts{color:color-mix(in srgb,var(--kc) 70%,#fff)}html[data-skin="siluet"] .bw-dt{padding:10px 0 18px}
+html[data-skin="siluet"] .slg-ring.open{opacity:.9}
+html[data-skin="gece"] .bw-tile{background:none;border:none;border-top:1px solid var(--text);border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;width:100%;padding:14px 0;animation:none;display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center}
+html[data-skin="gece"] .bw-tile .kt-ic{grid-row:1/3;margin:0;background:none;border:1px solid var(--kc);border-radius:2px;color:var(--text)}html[data-skin="gece"] .bw-tile .kt-ic svg{stroke:var(--text)}
+html[data-skin="gece"] .bw-tv{grid-column:3;grid-row:1/3;font-weight:400;font-size:26px}html[data-skin="gece"] .bw-ts{grid-column:2;margin:0;color:var(--muted)}
+html[data-skin="gece"] .bw-dt{padding:14px 0}
+@media (max-width:340px){.bw-coins{grid-template-columns:repeat(3,1fr)}.bw-opt{padding:11px 12px}}
 .kd-hero{text-align:center;padding:6px 0 16px}.kd-hero .kt-ic{width:52px;height:52px;margin:0 auto 10px}.kd-hero .kt-ic b{font-size:19px}
 .kd-v{font-size:36px;font-weight:900;letter-spacing:-1.5px;line-height:1.05;color:var(--text);font-variant-numeric:tabular-nums}.kd-s{font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
 .kd-del{display:block;width:100%;margin-top:6px;padding:12px;background:none;border:none;color:var(--muted);font:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -7620,7 +7654,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.1 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.2 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -8129,7 +8163,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
     <div style="display:flex;gap:8px">
       <div class="form-group" style="flex:1">
         <label class="form-label">Hedef tutar</label>
-        <input type="text" id="editGoalTarget" class="form-input" oninput="fmtInput(this)" inputmode="numeric">
+        <input type="text" id="editGoalTarget" class="form-input" placeholder="Sınırsız" oninput="fmtInput(this)" inputmode="numeric">
       </div>
       <div class="form-group" style="flex:1">
         <label class="form-label">Aylık birikim</label>
@@ -13584,7 +13618,7 @@ async function pxRefresh(force, need) { // need: henüz kutu yokken de (ekleme f
   } catch (e) { p = null; } }
   _pxBusy = false;
   if (p) { Object.keys(p).forEach(k => { if (!(p[k] > 0) || !isFinite(p[k])) delete p[k]; }); _PX = { ts: Date.now(), p: Object.assign({}, _pxLoad().p, p) }; try { localStorage.setItem('vault_px', JSON.stringify(_PX)); } catch (e) {}
-    try { renderGoalsList(); _savHeroLine(); if (document.getElementById('kuSay')) _kutuFormSay(); { const _d = document.querySelector('#kutuSheet.show .kd-hero'); if (_d && !_kuS) { const _id = (document.getElementById('kuDIn').getAttribute('onclick').match(/'([^']+)'/) || [])[1], _k = _kutuAll().find(x => x.id === _id); if (_k) document.getElementById('kutuBody').innerHTML = _kutuDetailHTML(_k); } } if (document.getElementById('kutuSheet') && document.getElementById('kutuSheet').classList.contains('show')) _kutuSheetPx(); if (force) showToast(TOAST_OK + ' Fiyatlar güncellendi'); } catch (e) {} }
+    try { renderGoalsList(); _savHeroLine(); if (_bw) _bwNote(); { const _d = document.querySelector('#kutuSheet.show .kd-hero'); if (_d && !_kuS) { const _id = (document.getElementById('kuDIn').getAttribute('onclick').match(/'([^']+)'/) || [])[1], _k = _kutuAll().find(x => x.id === _id); if (_k) document.getElementById('kutuBody').innerHTML = _kutuDetailHTML(_k); } } if (document.getElementById('kutuSheet') && document.getElementById('kutuSheet').classList.contains('show')) _kutuSheetPx(); if (force) showToast(TOAST_OK + ' Fiyatlar güncellendi'); } catch (e) {} }
   else if (force) showToast(TOAST_WARN + ' Fiyatlar alınamadı — internet bağlantını kontrol et');
 }
 function _kuNum(s) { s = String(s == null ? '' : s).trim().replace(/\s/g, ''); if (!s) return 0; if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); const v = parseFloat(s); return isFinite(v) && v > 0 ? v : 0; }
@@ -13621,12 +13655,13 @@ function _kutuRowsHTML() {
   const bar = total > 0.5 && segs.length > 1 ? `<div class="kh-bar">${segs.map(x => `<i style="flex:${Math.max(x.v / total, .02)};background:${x.c}"></i>`).join('')}</div>` : '';
   const ref = L.some(k => k.kind !== 'vadeli') ? `<button class="kh-ref${gc ? ' gcm' : ''}" onclick="event.stopPropagation();pxRefresh(true)">${_pxTime() ? 'fiyatlar ' + _pxTime() + ' · ' : ''}yenile</button>` : '';
   const tv = fmtTL(Math.round(total));
-  const head = `<div class="ku-head kh kh-${skin}">` + (po ? `<div class="kh-t">Birikimin <span class="pz-hl">${tv}</span></div>` : gc ? `<span class="gcm kh-l">birikimin toplamı</span><div class="kh-v">${tv}</div>` : `<span class="kh-l">Birikimin toplamı</span><div class="kh-v">${tv}</div>`) + bar + ref + '</div>';
-  if (!L.length) return head;
-  if (gc) return head + '<div class="kg-list">' + L.map((k, i) => { const m = _kuMeta(k), tg = _kuTag(k);
-    return `<div class="kg" id="kutu_${k.id}" onclick="kutuOpen('${k.id}','detail')"><span class="gcm kg-n">${String(i + 1).padStart(2, '0')}</span><div class="kg-t"><b class="gcm">${esc(k.name)}</b><span>${_kuLine(k)}${tg ? ' · ' + (tg.cls ? `<em class="gc-tag">${tg.t}</em>` : tg.t) : ''}</span></div><div class="kg-v">${fmtTL(Math.round(_kutuValue(k)))}<i style="background:${m.c}"></i></div></div>`; }).join('') + '</div>';
-  return head + `<div class="kt-grid kt-${skin}">` + L.map((k, i) => { const m = _kuMeta(k), tg = _kuTag(k), v = _kutuValue(k), sh = total > 0 ? Math.round(v / total * 100) : 0;
-    return `<div class="kt" id="kutu_${k.id}" style="--kc:${m.c};--sh:${sh}%;--r:${i % 2 ? '1.1deg' : '-1.3deg'}" onclick="kutuOpen('${k.id}','detail')"><div class="kt-top"><span class="kt-ic"><b>${m.g}</b></span>${tg ? `<span class="kt-tag${tg.cls}">${tg.t}</span>` : ''}</div><div class="kt-name">${esc(k.name)}</div><div class="kt-val">${fmtTL(Math.round(v))}</div><div class="kt-sub">${_kuLine(k)}</div><div class="kt-bar"><i></i></div></div>`; }).join('') + '</div>';
+  const mini = skin !== 'kl' && G.length > 0; // V104.2: temada toplamı bölümün kendi açılış cümlesi söyler; burada yalnız dağılım şeridi
+  const head = mini ? (bar || ref ? `<div class="ku-head kh kh-${skin} kh-mini">` + bar + ref + '</div>' : '') : `<div class="ku-head kh kh-${skin}">` + (po ? `<div class="kh-t">Birikimin <span class="pz-hl">${tv}</span></div>` : gc ? `<span class="gcm kh-l">birikimin toplamı</span><div class="kh-v">${tv}</div>` : `<span class="kh-l">Birikimin toplamı</span><div class="kh-v">${tv}</div>`) + bar + ref + '</div>';
+  if (!L.length) return [head, ''];
+  if (gc) return [head, '<div class="kg-list">' + L.map((k, i) => { const m = _kuMeta(k), tg = _kuTag(k);
+    return `<div class="kg" id="kutu_${k.id}" onclick="kutuOpen('${k.id}','detail')"><span class="gcm kg-n">${String(i + 1).padStart(2, '0')}</span><div class="kg-t"><b class="gcm">${esc(k.name)}</b><span>${_kuLine(k)}${tg ? ' · ' + (tg.cls ? `<em class="gc-tag">${tg.t}</em>` : tg.t) : ''}</span></div><div class="kg-v">${fmtTL(Math.round(_kutuValue(k)))}<i style="background:${m.c}"></i></div></div>`; }).join('') + '</div>'];
+  return [head, `<div class="kt-grid kt-${skin}">` + L.map((k, i) => { const m = _kuMeta(k), tg = _kuTag(k), v = _kutuValue(k), sh = total > 0 ? Math.round(v / total * 100) : 0;
+    return `<div class="kt" id="kutu_${k.id}" style="--kc:${m.c};--sh:${sh}%;--r:${i % 2 ? '1.1deg' : '-1.3deg'}" onclick="kutuOpen('${k.id}','detail')"><div class="kt-top"><span class="kt-ic"><b>${m.g}</b></span>${tg ? `<span class="kt-tag${tg.cls}">${tg.t}</span>` : ''}</div><div class="kt-name">${esc(k.name)}</div><div class="kt-val">${fmtTL(Math.round(v))}</div><div class="kt-sub">${_kuLine(k)}</div><div class="kt-bar"><i></i></div></div>`; }).join('') + '</div>'];
 }
 function _kutuDetailHTML(k) { // karoya dokununca: büyük değer, dört satır bilgi, iki düğme
   const m = _kuMeta(k), v = _kutuValue(k), asset = k.kind !== 'vadeli', px = asset ? _pxOf(k.code) : 0, row = (l, val, col) => `<div class="cc-eff-row"><span>${l}</span><b${col ? ` style="color:var(--${col})"` : ''}>${val}</b></div>`;
@@ -13643,55 +13678,6 @@ function _savHeroLine() { // Cüzdan kartında Toplam Varlık'ın altına: birik
   document.querySelectorAll('.sav-line').forEach(e => e.remove()); const t = _savTotal(); if (!(t > 0.5)) return;
   const bal = document.querySelector('#tab-aylik .hero-balance'); if (!bal) return;
   bal.insertAdjacentHTML('afterend', `<div class="sav-line">+ birikimde <b>${fmtTL(Math.round(t))}</b></div>`);
-}
-// --- kutu ekle (Birikim Ekle sayfasında tür seçimi) ---
-var _kutuKind = 'para', _kutuCode = 'USD', _kutuNow = false;
-function _kutuKindSet(kind) {
-  _kutuKind = kind; _kutuNow = false; _kutuCode = kind === 'altin' ? 'XAU' : kind === 'kripto' ? 'BTC' : 'USD';
-  document.querySelectorAll('#kutuKindRow button').forEach(b => b.classList.toggle('active', b.dataset.k === kind));
-  const pw = document.getElementById('goalParaWrap'), kw = document.getElementById('kutuWrap'); if (!pw || !kw) return;
-  pw.style.display = kind === 'para' ? '' : 'none'; kw.style.display = kind === 'para' ? 'none' : '';
-  if (kind !== 'para') { _kutuFormRender(); if (kind !== 'vadeli') pxRefresh(false, true); }
-}
-function _kutuFormRender() {
-  const kw = document.getElementById('kutuWrap'), k = _kutuKind; if (!kw) return;
-  const seg = (arr, cur, fn) => `<div class="cc-seg-row ku-seg">${arr.map(([v, l]) => `<button type="button" class="cc-seg-btn${v === cur ? ' active' : ''}" onclick="${fn}('${v}')">${l}</button>`).join('')}</div>`;
-  let h = '';
-  if (k === 'doviz') h += `<div class="form-group"><label class="form-label">Hangi para?</label>${seg(Object.keys(KUTU_FXN).map(c => [c, KUTU_FXN[c]]), _kutuCode, '_kutuCodeSet')}</div>`;
-  if (k === 'kripto') h += `<div class="form-group"><label class="form-label">Hangisi?</label><div class="tx-pay-chips" style="padding:0">${KUTU_COINS.map(c => `<button type="button" class="tx-pay-chip${c === _kutuCode ? ' active' : ''}" onclick="_kutuCodeSet('${c}')">${c}</button>`).join('')}</div></div>`;
-  if (k === 'vadeli') h += `<div class="form-group"><label class="form-label">Hesabın adı</label><input type="text" id="kuName" class="form-input" placeholder="Vadeli hesap"></div>
-    <div class="form-group"><label class="form-label">Ne kadar yatırdın?</label><input type="text" id="kuTl" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_kutuFormSay()"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="form-group"><label class="form-label">Yıllık faiz (%)</label><input type="text" id="kuRate" class="form-input" placeholder="42" inputmode="decimal" oninput="_kutuFormSay()"></div>
-    <div class="form-group"><label class="form-label">Vade sonu</label><input type="date" id="kuEnd" class="form-input" oninput="_kutuFormSay()"></div></div>`;
-  else h += `<div class="form-group"><label class="form-label">${k === 'altin' ? 'Kaç gram?' : 'Ne kadar?'}</label><input type="text" id="kuQty" class="form-input" placeholder="${k === 'kripto' ? '0,05' : k === 'altin' ? '10' : '500'}" inputmode="decimal" oninput="_kutuFormSay()"></div>
-    <div class="form-group"><label class="form-label">Toplam kaç ₺ ödedin? <span style="color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0">(bilmiyorsan boş bırak)</span></label><input type="text" id="kuTl" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_kutuFormSay()"></div>`;
-  h += `<div class="form-group"><label class="form-label">Bu parayı ne zaman ayırdın?</label>${seg([['0', 'Önceden vardı'], ['1', 'Şimdi, cüzdanımdan']], _kutuNow ? '1' : '0', '_kutuNowSet')}</div><div class="cc-effect" id="kuSay" style="margin:0 0 14px"></div>`;
-  kw.innerHTML = h; _kutuFormSay();
-}
-function _kutuKeep(fn) { const keep = {}; ['kuName', 'kuQty', 'kuTl', 'kuRate', 'kuEnd'].forEach(i => { const e = document.getElementById(i); if (e) keep[i] = e.value; }); fn(); _kutuFormRender(); Object.keys(keep).forEach(i => { const e = document.getElementById(i); if (e) e.value = keep[i]; }); _kutuFormSay(); }
-function _kutuCodeSet(c) { _kutuKeep(() => { _kutuCode = c; }); }
-function _kutuNowSet(v) { _kutuKeep(() => { _kutuNow = v === '1'; }); }
-function _kutuFormSay() {
-  const el = document.getElementById('kuSay'); if (!el) return; const k = _kutuKind, tl = parseNum((document.getElementById('kuTl') || {}).value) || 0; let s = [];
-  const B = t => '<b style="color:var(--text);white-space:nowrap">' + t + '</b>';
-  if (k === 'vadeli') { const r = _kuNum((document.getElementById('kuRate') || {}).value), en = (document.getElementById('kuEnd') || {}).value; if (tl > 0 && r > 0 && en && en > today()) s.push('Vade sonunda yaklaşık ' + B(fmtTL(Math.round(tl * (1 + r / 100 * _dayDiff(today(), en) / 365)))) + ' olacak (brüt, vergi kesintisi hariç).'); }
-  else { const q = _kuNum((document.getElementById('kuQty') || {}).value), px = _pxOf(_kutuCode); if (px) s.push('Bugünkü fiyat ' + B(_pxFmt(px)) + (q > 0 ? '; elindekinin değeri ' + B(fmtTL(Math.round(q * px))) + '.' : '.')); else s.push('Fiyat birazdan gelecek; internet yoksa ödediğin tutar gösterilir.'); if (k === 'altin') s.push('Altın dünya fiyatından hesaplanır; kuyumcudaki fiyat biraz farklı olabilir.'); }
-  s.push(_kutuNow ? 'Bu para şimdi cüzdanından çıkacak ve Kalan’dan düşecek; gider sayılmaz.' : 'Cüzdanına ve Kalan’a dokunulmaz; yalnız birikimine eklenir.');
-  el.innerHTML = '<div style="font-size:12px;font-weight:600;color:var(--muted);line-height:1.65">' + s.join(' ') + '</div>';
-}
-function goalAddSave() { if (_kutuKind === 'para') { addGoalNew(); return; } kutuAddSave(); }
-function kutuAddSave() {
-  const k = _kutuKind, tl = parseNum((document.getElementById('kuTl') || {}).value) || 0; let o;
-  if (k === 'vadeli') { const r = _kuNum(document.getElementById('kuRate').value), en = document.getElementById('kuEnd').value, nm = document.getElementById('kuName').value.trim() || 'Vadeli hesap';
-    if (!tl) { showToast(TOAST_WARN + ' Yatırdığın tutarı yaz'); return; } if (!(r > 0) || r > 200) { showToast(TOAST_WARN + ' Yıllık faiz oranını yaz'); return; }
-    o = { id: uid(), kind: k, name: nm, cost: tl, accrued: 0, rate: r, end: en && en > today() ? en : '', start: today(), createdAt: today() };
-  } else { const q = _kuNum(document.getElementById('kuQty').value); if (!q) { showToast(TOAST_WARN + (k === 'altin' ? ' Kaç gram olduğunu yaz' : ' Miktarı yaz')); return; }
-    const px = _pxOf(_kutuCode); if (_kutuNow && !tl) { showToast(TOAST_WARN + ' Cüzdanından kaç ₺ çıktığını yaz'); return; }
-    o = { id: uid(), kind: k, code: _kutuCode, name: k === 'altin' ? 'Altın' : k === 'doviz' ? KUTU_FXN[_kutuCode] : _kutuCode, qty: q, cost: tl || (px ? Math.round(q * px) : 0), createdAt: today() }; }
-  { const _n = Date.now(); if (window._kuSaveAt && _n - window._kuSaveAt < 700) return; window._kuSaveAt = _n; }
-  _kutuAll().push(o);
-  if (_kutuNow) data.transactions.push({ id: uid(), type: 'expense', desc: o.name, amount: tl, date: today(), category: 'diger', isGoalDeposit: true, kutuId: o.id, kutuQty: o.qty || 0, ts: Date.now() });
-  save(); closeGoalAddSheet(); renderAll(); showToast(TOAST_OK + ' ' + esc(o.name) + ' birikimine eklendi'); if (k !== 'vadeli') pxRefresh(false);
 }
 function kutuDelete(id) { const k = _kutuAll().find(x => x.id === id); if (!k) return;
   showConfirm('“' + esc(k.name) + '” birikimden kaldırılacak. Geçmişteki para koyma ve alma kayıtların silinmez; cüzdanına para eklenmez.', () => { data.kutular = _kutuAll().filter(x => x.id !== id); save(); renderAll(); showToast(TOAST_OK + ' Kaldırıldı'); }, 'Kaldır', 'Birikimden kaldır'); }
@@ -13753,21 +13739,23 @@ function _kutuTxUndo(tx) { // deleteTx: kutuya ya da hedefe bağlı kayıt silin
 setTimeout(() => { try { pxRefresh(false); } catch (e) {} }, 2500);
 
 (function () { const f = renderWalletHero; renderWalletHero = function () { const r = f.apply(this, arguments); try { _savHeroLine(); } catch (e) {} return r; }; })();
+function _goalOpen(g) { return !(g.target > 0); } // V104.2: hedefsiz, süresiz birikim
+function _goalFrac(total, g) { return _goalOpen(g) ? fmtTL(total) + ' · sınırsız' : fmtTL(total) + ' / ' + fmtTL(g.target); }
 function _goalActs(g) { return `
         <button class="icon-action-btn edit-sm" onclick="event.stopPropagation();kutuOpen('${g.id}','out',true)"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6l6 -6"/></svg>Para al</button>
         <button class="icon-action-btn stats" onclick="event.stopPropagation();openStatsPage('goal','${g.id}')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20v-8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8"/><path d="M10 20v-12a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12"/><path d="M17 20v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M3 20h18"/></svg>İstatistik</button>
         <button class="icon-action-btn edit-sm" onclick="event.stopPropagation();startEditGoal('${g.id}')"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Düzenle</button>
         <button class="icon-action-btn danger-sm" onclick="event.stopPropagation();deleteGoal('${g.id}')"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Sil</button>
       `; }
-function renderGoalsList() { _renderGoalsCore(); const el = document.getElementById('goalsList'); if (el) el.insertAdjacentHTML('beforeend', _kutuRowsHTML()); } // V104: hedeflerin altına kutular
+function renderGoalsList() { _renderGoalsCore(); const el = document.getElementById('goalsList'); if (!el) return; const h = _kutuRowsHTML(); if (!h) return; const f = el.firstElementChild; if (f && !/^goalitem_/.test(f.id || '') && !f.classList.contains('goal-card')) f.insertAdjacentHTML('afterend', h[0]); else el.insertAdjacentHTML('afterbegin', h[0]); el.insertAdjacentHTML('beforeend', h[1]); } // V104.2: toplam en üstte, hedefler, sonra kutular
 function _renderGoalsCore() {
   const mk = currentMonth;
   const el = document.getElementById('goalsList');
   if (!el) return;
   if (!data.savingsGoals.length && _kutuAny()) { el.innerHTML = ''; return; }
-  if (_isPo() && !data.savingsGoals.length) { el.innerHTML = _poEmpty('Henüz birikim yok', 'Tatil, araba, acil fon — hayalini ekle.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
-  if (_isGc() && !data.savingsGoals.length) { el.innerHTML = _gcxEmpty('Henüz birikim yok.', 'Tatil, araba, acil fon — hayalini ekle.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
-  if (_isSl() && !data.savingsGoals.length) { el.innerHTML = _slpEmpty('Henüz birikim yok', 'Tatil, araba, acil fon — hayalini ekle.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
+  if (_isPo() && !data.savingsGoals.length) { el.innerHTML = _poEmpty('Henüz birikim yok', 'Tatil, altın, dolar ya da öylesine kenara. İlk birikimini başlat.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
+  if (_isGc() && !data.savingsGoals.length) { el.innerHTML = _gcxEmpty('Henüz birikim yok.', 'Tatil, altın, dolar ya da öylesine kenara. İlk birikimini başlat.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
+  if (_isSl() && !data.savingsGoals.length) { el.innerHTML = _slpEmpty('Henüz birikim yok', 'Tatil, altın, dolar ya da öylesine kenara. İlk birikimini başlat.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
   if (!data.savingsGoals.length) {
     el.innerHTML = `<div class="empty-state" style="padding:24px 0"><span class="empty-state-icon" style="font-size:0"><svg width="44" height="44" style="flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 8v-1a4 4 0 0 0 -4 -4h-2a4 4 0 0 0 -4 4v1"/><path d="M7 8h12a1 1 0 0 1 1 1v3a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-3a1 1 0 0 1 1 -1z"/><path d="M20 12h1a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-1"/><path d="M9 17v2"/><path d="M15 17v2"/><path d="M11 12h2"/></svg></span><div class="empty-state-text">Henüz birikim yok</div><div class="empty-state-sub">Tatil, araba, acil fon — hayalini ekle.</div></div>`;
     return;
@@ -13787,38 +13775,38 @@ function _renderGoalsCore() {
     return bAmt - aAmt;
   });
   if (_isPo()) { // V103.11: Poster · birikim = sarı dolan çubuk + büyük yüzde; aylık birikim kare işaretli satırda
-    const gm = data.savingsGoals.filter(g => g.monthly), saved = data.savingsGoals.reduce((s, g) => s + g.deposits.reduce((a, d) => a + d.amount, 0), 0), gp = gm.filter(g => (g.paidMonths || []).includes(mk)).length;
+    const gm = data.savingsGoals.filter(g => g.monthly), saved = Math.round(_savTotal()), gp = gm.filter(g => (g.paidMonths || []).includes(mk)).length;
     el.innerHTML = _poOpen(`Kenarda <em>${fmtTL(saved)}</em> birikti.`, gm.length ? (gp === gm.length ? 'bu ay tamam' : `${gm.length - gp} birikim bekliyor`) : '', gm.length && gp === gm.length ? 'g' : 'y') +
       '<div class="po-list">' + sortedGoals.map(g => {
         const total = g.deposits.reduce((s, d) => s + d.amount, 0), pct = Math.min(100, g.target > 0 ? Math.round((total / g.target) * 100) : 0), mp = (g.paidMonths || []).includes(mk);
         const ic = ((GOAL_ICONS || []).find(x => x.id === g.emoji) || GOAL_ICONS[0]).svg.replace('<svg ', '<svg width="20" height="20" ');
         const extra = (g.monthly ? `<div class="po-mt" onclick="event.stopPropagation();toggleGoalMonthly('${g.id}')">${_poCk({ done: mp })}<div class="po-t"><b>${mp ? 'Bu ay biriktirildi' : 'Bu ay biriktir'}</b><span>${_mkLabel(mk)}</span></div><div class="po-a">${fmtTL(g.monthly)}</div></div>` : '') +
           `<button class="po-pill o" onclick="event.stopPropagation();openDepositModal('${g.id}')">+ Manuel Ekle</button>`;
-        return _poRow({ id: 'goalitem_' + g.id, lead: `<div class="po-ck ic">${ic}</div>`, name: esc(g.name), sub: `${fmtTL(total)} / ${fmtTL(g.target)}`, amt: `<span class="po-pct">%${pct}</span>`, w: 100, fill: pct, extra, actions: _goalActs(g) });
+        return _poRow({ id: 'goalitem_' + g.id, lead: `<div class="po-ck ic">${ic}</div>`, name: esc(g.name), sub: _goalFrac(total, g), amt: _goalOpen(g) ? '<span class="po-pct bw-inf">∞</span>' : `<span class="po-pct">%${pct}</span>`, w: 100, fill: _goalOpen(g) ? (total > 0 ? 100 : 0) : pct, extra, actions: _goalActs(g) });
       }).join('') + '</div>';
     return;
   }
   if (_isGc()) { // V103.13: Gece · birikim satırları: yüzde, ince çizgi, aylık birikim işaret satırı
-    const gm = data.savingsGoals.filter(g => g.monthly), saved = data.savingsGoals.reduce((s, g) => s + g.deposits.reduce((a, d) => a + d.amount, 0), 0), gp = gm.filter(g => (g.paidMonths || []).includes(mk)).length;
+    const gm = data.savingsGoals.filter(g => g.monthly), saved = Math.round(_savTotal()), gp = gm.filter(g => (g.paidMonths || []).includes(mk)).length;
     el.innerHTML = _gcxSum(gm.length ? `${gp} / ${gm.length} bu ay biriktirildi` : `${data.savingsGoals.length} birikim`, `Kenarda ${fmtTL(saved)} birikti.`) +
       '<div class="gcx-list">' + sortedGoals.map(g => {
         const total = g.deposits.reduce((s, d) => s + d.amount, 0), pct = Math.min(100, g.target > 0 ? Math.round((total / g.target) * 100) : 0), mp = (g.paidMonths || []).includes(mk);
         const ic = ((GOAL_ICONS || []).find(x => x.id === g.emoji) || GOAL_ICONS[0]).svg.replace('<svg ', '<svg width="16" height="16" ');
-        const extra = _gcxBar(pct) + (g.monthly ? `<div class="gcx-mt" onclick="event.stopPropagation();toggleGoalMonthly('${g.id}')"><span class="gcx-ck${mp ? ' on' : ''}">${mp ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></svg>' : ''}</span><span class="gcm">${mp ? 'Bu ay biriktirildi' : 'Bu ay biriktir'}</span><b>${fmtTL(g.monthly)}</b></div>` : '') +
+        const extra = (_goalOpen(g) ? '' : _gcxBar(pct)) + (g.monthly ? `<div class="gcx-mt" onclick="event.stopPropagation();toggleGoalMonthly('${g.id}')"><span class="gcx-ck${mp ? ' on' : ''}">${mp ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></svg>' : ''}</span><span class="gcm">${mp ? 'Bu ay biriktirildi' : 'Bu ay biriktir'}</span><b>${fmtTL(g.monthly)}</b></div>` : '') +
           `<button class="gcx-link gcm" onclick="event.stopPropagation();openDepositModal('${g.id}')">Manuel ekle +</button>`;
-        return _gcxRow({ id: 'goalitem_' + g.id, done: pct >= 100, icon: ic, name: esc(g.name), sub: `${fmtTL(total)} / ${fmtTL(g.target)} birikti`, status: `<span class="gcx-pct">%${pct}</span>`, amtSub: g.monthly ? fmtTL(g.monthly) + '/ay' : '', extra, actions: _goalActs(g) });
+        return _gcxRow({ id: 'goalitem_' + g.id, done: pct >= 100, icon: ic, name: esc(g.name), sub: _goalOpen(g) ? fmtTL(total) + ' birikti' : `${fmtTL(total)} / ${fmtTL(g.target)} birikti`, status: _goalOpen(g) ? '<span class="gcx-pct">sınırsız</span>' : `<span class="gcx-pct">%${pct}</span>`, amtSub: g.monthly ? fmtTL(g.monthly) + '/ay' : '', extra, actions: _goalActs(g) });
       }).join('') + '</div>';
     return;
   }
   if (_isSl()) { // V103.7: Siluet · birikim = ilerleme halkası (simge ortada) + yüzde; aylık birikim kendi işaret satırında
-    const gm = data.savingsGoals.filter(g => g.monthly), saved = data.savingsGoals.reduce((s, g) => s + g.deposits.reduce((a, d) => a + d.amount, 0), 0);
+    const gm = data.savingsGoals.filter(g => g.monthly), saved = Math.round(_savTotal());
     el.innerHTML = _slpHead(gm.length ? { big: `${gm.filter(g => (g.paidMonths || []).includes(mk)).length}/${gm.length}`, word: 'bu ay biriktirildi', right: fmtTL(saved), rightSub: 'toplam birikti', ticks: gm.map(g => (g.paidMonths || []).includes(mk) ? 'on' : '').sort().reverse() } : { big: String(data.savingsGoals.length), word: 'birikim', right: fmtTL(saved), rightSub: 'toplam birikti' }) +
       '<div class="slp-list">' + sortedGoals.map(g => {
       const total = g.deposits.reduce((s, d) => s + d.amount, 0), pct = Math.min(100, g.target > 0 ? Math.round((total / g.target) * 100) : 0), mp = (g.paidMonths || []).includes(mk);
       const ic = ((GOAL_ICONS || []).find(x => x.id === g.emoji) || GOAL_ICONS[0]).svg.replace('<svg ', '<svg width="20" height="20" ');
       const extra = (g.monthly ? `<div class="slg-m" onclick="event.stopPropagation();toggleGoalMonthly('${g.id}')">${_slpCk({ done: mp })}<div class="slp-t"><b>${mp ? 'Bu ay biriktirildi' : 'Bu ay biriktir'}</b><span>${_mkLabel(mk)}</span></div><div class="slp-a${mp ? ' pos' : ''}">${fmtTL(g.monthly)}</div></div>` : '') +
         `<button class="slg-add" onclick="event.stopPropagation();openDepositModal('${g.id}')">+ Manuel Ekle</button>`;
-      return _slpRow({ id: 'goalitem_' + g.id, cls: 'slg', lead: `<div class="slg-ring${pct >= 100 ? ' full' : ''}" style="--p:${pct}"><span>${ic}</span></div>`, name: esc(g.name), sub: `${fmtTL(total)} / ${fmtTL(g.target)}`, amt: '%' + pct, amtSub: pct >= 100 ? 'tamamlandı' : g.monthly ? fmtTL(g.monthly) + '/ay' : '', amtCls: pct >= 100 ? 'pos' : '', extra, actions: _goalActs(g) });
+      return _slpRow({ id: 'goalitem_' + g.id, cls: 'slg', lead: `<div class="slg-ring${pct >= 100 ? ' full' : ''}${_goalOpen(g) ? ' open' : ''}" style="--p:${_goalOpen(g) ? (total > 0 ? 100 : 0) : pct}"><span>${ic}</span></div>`, name: esc(g.name), sub: _goalFrac(total, g), amt: _goalOpen(g) ? '∞' : '%' + pct, amtSub: pct >= 100 ? 'tamamlandı' : g.monthly ? fmtTL(g.monthly) + '/ay' : '', amtCls: pct >= 100 ? 'pos' : '', extra, actions: _goalActs(g) });
     }).join('') + '</div>';
     return;
   }
@@ -13832,15 +13820,15 @@ function _renderGoalsCore() {
         <div class="goal-emoji-wrap">${(()=>{const ic=(GOAL_ICONS||[]).find(x=>x.id===g.emoji)||GOAL_ICONS[0];return ic.svg.replace('<svg ','<svg width="24" height="24" style="flex-shrink:0" ').replace('stroke-width="1.5"','stroke-width="1.5" stroke="var(--accent)"');})()}</div>
         <div style="flex:1">
           <div class="goal-title">${esc(g.name)}</div>
-          <div class="goal-subtitle">${fmtTL(total)} / ${fmtTL(g.target)} · ${pct}%</div>
+          <div class="goal-subtitle">${_goalOpen(g) ? fmtTL(total) + ' birikti' : fmtTL(total) + ' / ' + fmtTL(g.target) + ' · %' + pct}</div>
         </div>
       </div>
       <div class="goal-progress" style="pointer-events:none;user-select:none">
         <div class="goal-stats">
-          <span>%${pct} tamamlandı</span>
+          <span>${_goalOpen(g) ? 'Sınırsız · koydukça büyür' : '%' + pct + ' tamamlandı'}</span>
           ${g.monthly?`<span>${fmtTL(g.monthly)}/ay</span>`:''}
         </div>
-        <div class="goal-bar"><div class="goal-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+        ${_goalOpen(g) ? '' : `<div class="goal-bar"><div class="goal-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>`}
       </div>
       ${g.monthly?`<div class="monthly-tick-row ${isMonthlyPaid?'paid':''}" onclick="event.stopPropagation();toggleGoalMonthly('${g.id}')">
         <div class="monthly-tick-check">${isMonthlyPaid ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10"/></svg>' : ''}</div>
@@ -13886,9 +13874,9 @@ function openDepositModal(goalId) {
   const nameEl = document.getElementById('depositModalGoalName');
   if (nameEl) nameEl.textContent = g.name;
   { const _o = document.getElementById('depositProg'); if (_o) _o.remove(); // V103.12: Poster/Siluet · hedefin durumu
-    if (nameEl && _isGc()) { const _t = (g.deposits || []).reduce((a, d) => a + d.amount, 0), _p = g.target > 0 ? Math.min(100, Math.round(_t / g.target * 100)) : 0; // V103.13: Gece
+    if (nameEl && _isGc() && !_goalOpen(g)) { const _t = (g.deposits || []).reduce((a, d) => a + d.amount, 0), _p = g.target > 0 ? Math.min(100, Math.round(_t / g.target * 100)) : 0; // V103.13: Gece
       nameEl.insertAdjacentHTML('afterend', `<div id="depositProg" class="gcf-dp"><div class="gcf-dpt"><span class="gcm">birikti</span><b>${fmtTL(_t)}</b><span class="gcm">/ ${fmtTL(g.target)}</span><em class="gc-tag">%${_p}</em></div><i class="gcf-dpb"><s style="width:${_p}%"></s></i></div>`); }
-    else if (nameEl && (_isPo() || _isSl())) { const _t = (g.deposits || []).reduce((a, d) => a + d.amount, 0), _p = g.target > 0 ? Math.min(100, Math.round(_t / g.target * 100)) : 0, _po = _isPo();
+    else if (nameEl && (_isPo() || _isSl()) && !_goalOpen(g)) { const _t = (g.deposits || []).reduce((a, d) => a + d.amount, 0), _p = g.target > 0 ? Math.min(100, Math.round(_t / g.target * 100)) : 0, _po = _isPo();
       nameEl.insertAdjacentHTML('afterend', `<div id="depositProg" class="${_po ? 'pof-dp' : 'slf-dp'}"><div class="${_po ? 'pof-dpt' : 'slf-dpt'}"><b>${fmtTL(_t)}</b><span>/ ${fmtTL(g.target)} birikti</span><em>%${_p}</em></div>${_po ? `<i class="pof-dpb"><s style="width:${_p}%"></s></i>` : `<div class="slf-dpc">${Array.from({ length: 10 }, (_, k) => `<i class="${k < Math.round(_p / 10) ? 'on' : ''}"></i>`).join('')}</div>`}</div>`); } }
   const amtEl = document.getElementById('depositAmount');
   if (amtEl) amtEl.value = '';
@@ -13910,7 +13898,7 @@ function saveDepositModal() {
 
   const total = g.deposits.reduce((s,d) => s + d.amount, 0);
   const pct = Math.min(100, g.target > 0 ? Math.round((total / g.target) * 100) : 0);
-  const celebData = total >= g.target ? {
+  const celebData = (!_goalOpen(g) && total >= g.target) ? {
     emoji: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="#FFD60A" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4z"/></svg>',
     title: 'Hedefe Ulaştın!',
     sub: `${esc(g.name)} için ${fmtTL(g.target)} biriktirdin.\nTebrikler, harika iş çıkardın! <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h2"/><path d="M5 4v2"/><path d="M11.5 4l-.5 2"/><path d="M18 5h2"/><path d="M19 4v2"/><path d="M15 9l-1 1"/><path d="M18 13l2 -.5"/><path d="M18 19h2"/><path d="M19 18v2"/><path d="M14 16.518l-6.518 -6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579 -4.39z"/></svg>`,
@@ -13918,7 +13906,7 @@ function saveDepositModal() {
   } : {
     emoji: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="#2DB866" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 0 0 4h-2a2 2 0 0 0 -1.8 -1"/><path d="M12 7v10"/></svg>',
     title: `${fmtTL(amount)} Eklendi!`,
-    sub: `${esc(g.name)} — %${pct} tamamlandı.\n${fmtTL(g.target - total)} kaldı.`,
+    sub: _goalOpen(g) ? `${esc(g.name)} — toplam ${fmtTL(total)} birikti.` : `${esc(g.name)} — %${pct} tamamlandı.\n${fmtTL(g.target - total)} kaldı.`,
     tag: 'Birikim'
   };
 
@@ -13966,7 +13954,7 @@ function startEditGoal(id) {
   if (!g) return;
   _editGoalId = id;
   document.getElementById('editGoalName').value = g.name;
-  document.getElementById('editGoalTarget').value = fmtTL(g.target).replace('₺','');
+  document.getElementById('editGoalTarget').value = g.target > 0 ? _numIn(g.target) : '';
   document.getElementById('editGoalMonthly').value = g.monthly ? fmtTL(g.monthly).replace('₺','') : '';
   document.getElementById('goalEditModal').classList.add('show');document.getElementById('goalEditSheet').classList.add('show');document.body.style.overflow='hidden';
 }
@@ -13975,9 +13963,9 @@ function saveGoalEdit() {
   const g = data.savingsGoals.find(g => g.id === _editGoalId);
   if (!g) return;
   const name = document.getElementById('editGoalName').value.trim();
-  const target = parseNum(document.getElementById('editGoalTarget').value);
+  const target = parseNum(document.getElementById('editGoalTarget').value) || 0; // V104.2: boş = sınırsız
   const monthly = parseNum(document.getElementById('editGoalMonthly').value) || 0;
-  if (!name || !target) { showToast(TOAST_WARN + ' Ad ve hedef tutar gerekli'); return; }
+  if (!name) { showToast(TOAST_WARN + ' Birikime bir ad ver'); return; }
   g.name = name; g.target = target; g.monthly = monthly;
   save(); closeGoalEdit(); renderAll();
   showToast(TOAST_OK + ' Birikim güncellendi');
@@ -14816,7 +14804,7 @@ function _planCalcCore(fb, sc) {
   // Hedef süreleri — V79: optimize tempo = kendi aylık katkısı + serbest marj;
   // borç erimesi ve tek seferlik gider dahil (36 ay ufuklu projeksiyon).
   const _proj36 = _planProject(fb, sc, 36);
-  const goals = data.savingsGoals.map(g => {
+  const goals = data.savingsGoals.filter(g => g.target > 0).map(g => { // V104.2: sınırsız birikimin bitiş süresi olmaz
     const dep  = (g.deposits||[]).reduce((s,d) => s+d.amount, 0);
     const left = Math.max(0, g.target - dep);
     const pct  = Math.min(100, dep > 0 ? Math.round(dep/g.target*100) : 0);
@@ -17289,12 +17277,8 @@ function _leakCardHtml() {
 }
 
 // ═══ V85 — HEDEF SİHİRBAZI: canlı fizibilite ═════════════════════════════════
-function _goalFeasUpdate() {
-  const box = document.getElementById('goalFeasBox'); if (!box) return;
-  const target = parseNum(document.getElementById('goalTargetNew')?.value || '0');
-  let monthly = parseNum(document.getElementById('goalMonthlyNew')?.value || '0');
-  const months = parseInt(document.getElementById('goalMonthsNew')?.value) || 0;
-  if (!monthly && target && months) monthly = Math.ceil(target / months);
+function _goalFeasUpdate(target, monthly, box) { // V104.2: değerler sihirbazdan gelir
+  if (!box) return;
   if (!target || !monthly) { box.style.display = 'none'; box.innerHTML = ''; return; }
   const fbb = calcFreeBudget(currentMonth);
   const core = _planCalcCore(fbb, { extraIncome:0, recDelta:0, lifeDelta:0, plannedExp:0 });
@@ -17328,7 +17312,7 @@ function _goalFeasUpdate() {
     const eksik = monthly - marj;
     const uygunAy = Math.ceil(target / marj);
     cls = 'bad'; title = 'Bu hızda yetişmez';
-    msg = `Bu hedef için ayda <b>${fmtTL(monthly)}</b> gerekiyor; oysa normal harcamalarından sonra ay sonunda elinde yaklaşık <b>${fmtTL(marj)}</b> kalıyor. İki yol var: "Kaç Ayda" kutusuna <b>${uygunAy}</b> yaz (mevcut kalanla yetişir) ya da ayda ${fmtTL(eksik)} ekstrayı simülasyonda dene:`;
+    msg = `Bu hedef için ayda <b>${fmtTL(monthly)}</b> gerekiyor; oysa normal harcamalarından sonra ay sonunda elinde yaklaşık <b>${fmtTL(marj)}</b> kalıyor. İki yol var: ayda <b>${fmtTL(Math.ceil(target / uygunAy))}</b> ayır (${uygunAy} ayda yetişir) ya da ayda ${fmtTL(eksik)} ekstrayı simülasyonda dene:`;
     btn = `<button class="gf-sim-btn" onclick="_goalTrySim(${eksik})">Simülasyonda dene →</button>`;
   }
   box.style.display = '';
@@ -17337,7 +17321,7 @@ function _goalFeasUpdate() {
 }
 
 function _goalTrySim(eksik) {
-  closeGoalAddSheet();
+  closeBudgetSheet();
   switchTab('plan');
   setTimeout(() => {
     try { nxOpen('sim'); } catch (e) {} // V100.7: simülasyon artık alt sayfada
@@ -19711,7 +19695,7 @@ function renderYillik() {
       const totalSavDep2 = activeItems.reduce((s,m) => s + m.savDeposit, 0);
       const completedGoals = data.savingsGoals.filter(g => {
         const total = (g.deposits||[]).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((s,d)=>s+d.amount,0);
-        return total > 0 && g.deposits.reduce((s,d)=>s+d.amount,0) >= g.target;
+        return total > 0 && g.target > 0 && g.deposits.reduce((s,d)=>s+d.amount,0) >= g.target;
       }).length;
 
       if (totalDebtPaid > 0 || totalSavDep2 > 0) {
@@ -19827,7 +19811,7 @@ function renderYillik() {
       + T('Sabit giderler', fmtTL(Math.round(sum('recurPaid') / _avgN)), 'Aylık ort. · kira, fatura, abonelik');
     if (hlEl && hlEl.style.display !== 'none') { const dp = activeItems.reduce((a, m) => a + m.debtPaid, 0), sd = activeItems.reduce((a, m) => a + m.savDeposit, 0);
       const cd = data.debts.filter(d => { if (d.active) return false; const _lp = (d.closedEarly && d.closedEarly.mk) || (d.paidMonths || []).slice().sort().pop(); return !!(_lp && _lp.startsWith(String(viewYear))); }).length;
-      const cg = data.savingsGoals.filter(g => { const t = (g.deposits || []).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((a, d) => a + d.amount, 0); return t > 0 && g.deposits.reduce((a, d) => a + d.amount, 0) >= g.target; }).length;
+      const cg = data.savingsGoals.filter(g => { const t = (g.deposits || []).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((a, d) => a + d.amount, 0); return t > 0 && g.target > 0 && g.deposits.reduce((a, d) => a + d.amount, 0) >= g.target; }).length;
       hlEl.innerHTML = T('Ödenen borç', fmtTL(dp), cd > 0 ? cd + ' borç kapandı' : 'Bu yıl ödendi', '#FF4B5C') + T('Birikime yatırılan', fmtTL(sd), cg > 0 ? cg + ' hedef tamamlandı' : 'Hedeflere eklendi', '#FFE97A'); }
     if (catsEl && catsEl.style.display !== 'none') { const byCat = {}; data.transactions.filter(t => t.date && t.date.startsWith(String(viewYear)) && t.type === 'expense' && !t.isGoalDeposit && !t.isDebt && !t.isDebtExtra).forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + t.amount; });
       const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5), mxc = top.length ? top[0][1] : 1;
@@ -19853,7 +19837,7 @@ function renderYillik() {
       + T('Sabit giderler', 'home', fmtTL(Math.round(sum('recurPaid') / _avgN)), 'Aylık ort. · kira, fatura, abonelik');
     if (hlEl && hlEl.style.display !== 'none') { const dp = activeItems.reduce((a, m) => a + m.debtPaid, 0), sd = activeItems.reduce((a, m) => a + m.savDeposit, 0);
       const cd = data.debts.filter(d => { if (d.active) return false; const _lp = (d.closedEarly && d.closedEarly.mk) || (d.paidMonths || []).slice().sort().pop(); return !!(_lp && _lp.startsWith(String(viewYear))); }).length;
-      const cg = data.savingsGoals.filter(g => { const t = (g.deposits || []).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((a, d) => a + d.amount, 0); return t > 0 && g.deposits.reduce((a, d) => a + d.amount, 0) >= g.target; }).length;
+      const cg = data.savingsGoals.filter(g => { const t = (g.deposits || []).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((a, d) => a + d.amount, 0); return t > 0 && g.target > 0 && g.deposits.reduce((a, d) => a + d.amount, 0) >= g.target; }).length;
       hlEl.innerHTML = T('Ödenen borç', 'receipt', fmtTL(dp), cd > 0 ? cd + ' borç kapandı' : 'Bu yıl ödendi') + T('Birikime yatırılan', 'target', fmtTL(sd), cg > 0 ? cg + ' hedef tamamlandı' : 'Hedeflere eklendi'); }
     if (catsEl && catsEl.style.display !== 'none') { const byCat = {}; data.transactions.filter(t => t.date && t.date.startsWith(String(viewYear)) && t.type === 'expense' && !t.isGoalDeposit && !t.isDebt && !t.isDebtExtra).forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + t.amount; });
       const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5), mxc = top.length ? top[0][1] : 1;
@@ -19877,7 +19861,7 @@ function renderYillik() {
       + M('sabit giderler', fmtTL(Math.round(sum('recurPaid') / _avgN)), 'Aylık ort. · kira, fatura, abonelik');
     if (hlEl && hlEl.style.display !== 'none') { const dp = activeItems.reduce((a, m) => a + m.debtPaid, 0), sd = activeItems.reduce((a, m) => a + m.savDeposit, 0);
       const cd = data.debts.filter(d => { if (d.active) return false; const _lp = (d.closedEarly && d.closedEarly.mk) || (d.paidMonths || []).slice().sort().pop(); return !!(_lp && _lp.startsWith(String(viewYear))); }).length;
-      const cg = data.savingsGoals.filter(g => { const t = (g.deposits || []).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((a, d) => a + d.amount, 0); return t > 0 && g.deposits.reduce((a, d) => a + d.amount, 0) >= g.target; }).length;
+      const cg = data.savingsGoals.filter(g => { const t = (g.deposits || []).filter(d => d.date && d.date.startsWith(String(viewYear))).reduce((a, d) => a + d.amount, 0); return t > 0 && g.target > 0 && g.deposits.reduce((a, d) => a + d.amount, 0) >= g.target; }).length;
       hlEl.innerHTML = M('ödenen borç', fmtTL(dp), cd > 0 ? cd + ' borç kapandı' : 'Bu yıl ödendi') + M('birikime yatırılan', fmtTL(sd), cg > 0 ? cg + ' hedef tamamlandı' : 'Hedeflere eklendi'); }
     if (catsEl && catsEl.style.display !== 'none') { const byCat = {}; data.transactions.filter(t => t.date && t.date.startsWith(String(viewYear)) && t.type === 'expense' && !t.isGoalDeposit && !t.isDebt && !t.isDebtExtra).forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + t.amount; });
       const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5), mxc = top.length ? top[0][1] : 1;
@@ -20927,66 +20911,161 @@ function addDebtNew() {
   showToast(TOAST_OK + ' Ödeme eklendi'); renderAll();
 }
 
+// =================== V104.2: BİRİKİM SİHİRBAZI ===================
+// Cüzdan kurma akışının aynısı (#bgtSheet, .wz-*): tanıtım → tek tek sorular → kapanış. Eski tek sayfalık form kalktı.
+var _bw = null;
+const BW_KINDS = [
+  { k: 'para', c: '#2DB866', g: '₺', t: 'Para', s: 'Tatil, araba, acil fon ya da öylesine kenara. Hedefli de olur, sınırsız da.' },
+  { k: 'altin', c: '#F5C542', g: 'Au', t: 'Altın', s: 'Gram gram biriktir; değeri kendiliğinden güncellenir.' },
+  { k: 'doviz', c: '#4ADE80', g: '$', t: 'Döviz', s: 'Dolar, euro ya da sterlin.' },
+  { k: 'kripto', c: '#F7931A', g: '₿', t: 'Kripto', s: 'Bitcoin ve diğerleri.' },
+  { k: 'vadeli', c: '#60A5FA', g: '%', t: 'Vadeli hesap', s: 'Faizi gün gün işler, vade sonunu gösterir.' }];
+function _bwKind(k) { return BW_KINDS.find(x => x.k === (k || (_bw && _bw.kind))) || BW_KINDS[0]; }
+function _bwSkin() { return _isPo() ? 'po' : _isGc() ? 'gc' : _isSl() ? 'sl' : 'kl'; }
+function _bwEm(s) { const sk = _bwSkin(); return s.replace(/\[\[(.+?)\]\]/g, sk === 'po' ? '<em>$1</em>' : sk === 'gc' ? '<i>$1</i>' : '$1'); } // vurgu yalnız Poster ve Gece'de
+function _bwGl(c, g, sz) { return `<b class="bw-gl" style="color:${c};font-size:${sz || 15}px">${g}</b>`; }
 function openGoalAddSheet() {
-  _kutuKindSet('para'); // V104
-  document.getElementById('goalNameNew').value = '';
-  document.getElementById('goalTargetNew').value = '';
-  document.getElementById('goalMonthsNew').value = '';
-  document.getElementById('goalMonthlyNew').value = '';
-  const gn = document.getElementById('goalNoteNew'); if(gn) gn.value = '';
-  const gh = document.getElementById('goalMonthlyHintNew'); if(gh) gh.textContent = '';
-  document.getElementById('goalEmojiNew').value = 'target';
-  const _gfb = document.getElementById('goalFeasBox');
-  if (_gfb) { _gfb.style.display = 'none'; _gfb.innerHTML = ''; }
-  const eg = document.getElementById('emojiGridSheet');
-  if (eg) {
-    eg.innerHTML = GOAL_ICONS.map(ic => {
-      const sel = ic.id === 'target';
-      const stroke = sel ? 'var(--accent)' : 'var(--muted)';
-      const svg = ic.svg.replace('<svg ','<svg width="22" height="22" style="flex-shrink:0" ').replace('stroke-width="1.5"',`stroke-width="1.5" stroke="${stroke}"`);
-      return `<div class="emoji-opt${sel?' selected':''}" onclick="selectEmojiNew('${ic.id}')" data-icon="${ic.id}">${svg}</div>`;
-    }).join('');
-  }
-  document.getElementById('goalAddSheetOverlay').classList.add('show');
-  document.getElementById('goalAddSheet').classList.add('show');
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => document.getElementById('goalNameNew')?.focus(), 350);
+  _bw = { step: 0, kind: '', name: '', emoji: 'target', mode: '', target: 0, monthly: 0, code: '', qty: '', tl: 0, rate: '', end: '', vname: '', now: null };
+  _bwIntro(); _openBgtSheet();
 }
-function closeGoalAddSheet() {
-  document.getElementById('goalAddSheetOverlay').classList.remove('show');
-  document.getElementById('goalAddSheet').classList.remove('show');
-  document.body.style.overflow = '';
+function _bwIntro() {
+  const sh = document.getElementById('bgtSheet'), body = document.getElementById('bgtBody'), sk = _bwSkin(); sh.classList.add('bgt-sheet-intro');
+  const X = '<button class="bgt-close-float" onclick="closeBudgetSheet()" aria-label="Kapat">&times;</button>';
+  const P = [['Tatil', '15.000 / 60.000₺', '25%', '#0A84FF', '₺'], ['Kenara', '18.500₺ · sınırsız', '100%', '#2DB866', '₺'], ['Altın', '10 gram · 62.200₺', '64%', '#F5C542', 'Au']];
+  const H = 'Bugün ayırdığın,', H2 = 'yarın seni rahatlatır.', SUB = 'Hedef koy ya da sınırsız biriktir. Lira, altın, döviz, kripto, vadeli: hepsi tek yerde.';
+  const F = ['Hedefli ya da sınırsız', 'Fiyatlar kendiliğinden', 'İstediğinde geri al'], N = 'Birikime koyduğun para Kalan’dan düşer ama harcama sayılmaz. Geri alınca cüzdanına döner.';
+  if (sk === 'po') { const W = (p, col, r) => `<div class="poe-wc" style="--c:${col};--r:${r}"><div class="poe-wct"><i>${_bwGl('#0A0A0D', p[4], 11)}</i><b>${p[0]}</b><span>${p[1]}</span></div><div class="poe-wcb"><s style="width:${p[2]}"></s></div></div>`;
+    body.innerHTML = X + `<div class="poe-wi bw-i"><span class="po-stk y poe-wbd">birikim · senin köşen</span><div class="poe-wh">${H} <em>${H2}</em></div>
+      <div class="poe-wst">${W(P[0], 'var(--po-b)', '-3deg')}${W(P[1], 'var(--po-g)', '2.5deg')}${W(P[2], 'var(--po-y)', '-1.5deg')}</div><div class="poe-wp">${SUB}</div>
+      <div class="poe-wf"><div><i style="background:var(--po-g)">${_poeIco('pen', '#0A0A0D', 18)}</i><b>${F[0]}</b></div><div><i style="background:var(--po-y)">${_poeIco('cal', '#0A0A0D', 18)}</i><b>${F[1]}</b></div><div><i style="background:var(--po-p)">${_poeIco('down', '#0A0A0D', 18)}</i><b>${F[2]}</b></div></div>
+      <div class="poe-wn"><span class="po-tag">unutma</span> ${N}</div><button class="bgt-cta poe-wcta" onclick="bwStart()">Birikime başla <i>${_poeIco('arrow', '#0A0A0D', 18)}</i></button><button class="bgt-cta-ghost" onclick="closeBudgetSheet()">Şimdi değil</button></div>`; return; }
+  if (sk === 'sl') { const W = (p, col) => `<div class="sle-wr"><div class="slc-ri">${_bwGl(col, p[4], 13)}</div><div class="slc-rt"><div class="sle-wrt"><b>${p[0]}</b><em>${p[1]}</em></div><i><s style="width:${p[2]};background:${col}"></s></i></div></div>`;
+    body.innerHTML = X + `<div class="sle-wi bw-i"><div class="sle-wic">${_bwGl('#F3F3F1', '₺', 34)}</div><div class="sle-wh">${H} <em>${H2}</em></div><div class="sle-wp">${SUB}</div>
+      <div class="sle-wl">${W(P[0], '#7FB2E8')}${W(P[1], '#8FC79B')}${W(P[2], '#E6CF8A')}</div>
+      <div class="sle-wf"><div><span class="slc-ri">${_poeIco('pen', '#F3F3F1', 18)}</span><b>${F[0]}</b></div><div><span class="slc-ri">${_poeIco('cal', '#F3F3F1', 18)}</span><b>${F[1]}</b></div><div><span class="slc-ri">${_poeIco('down', '#F3F3F1', 18)}</span><b>${F[2]}</b></div></div>
+      <div class="sle-wn"><span class="slc-ri">${_poeIco('info', '#8E8E8E', 16)}</span><span>${N}</span></div><button class="bgt-cta" onclick="bwStart()">Birikime başla</button><button class="bgt-cta-ghost" onclick="closeBudgetSheet()">Şimdi değil</button></div>`; return; }
+  if (sk === 'gc') { const W = (p, col) => `<div class="gcf-wr"><div class="gcf-wrt"><i style="background:${col}"></i><b>${p[0]}</b><span class="gcm">${p[1]}</span></div><div class="gcf-wrb"><s style="width:${p[2]}"></s></div></div>`;
+    body.innerHTML = X + `<div class="gcf-wi bw-i"><span class="gc-tag gcm">birikim · senin köşen</span><div class="gcf-wh">${H}<br><i>${H2}</i></div><div class="gcf-wp">${SUB}</div>
+      <div class="gcf-wl">${W(P[0], '#8FA9C2')}${W(P[1], '#A9C29B')}${W(P[2], '#D8C38A')}</div>
+      <div class="gcf-wf"><div><span class="gcm">01</span><b>${F[0]}</b></div><div><span class="gcm">02</span><b>${F[1]}</b></div><div><span class="gcm">03</span><b>${F[2]}</b></div></div>
+      <div class="gcf-wn"><span class="gcm">unutma</span>${N}</div><button class="bgt-cta" onclick="bwStart()">Birikime başla</button><button class="bgt-cta-ghost" onclick="closeBudgetSheet()">Şimdi değil</button></div>`; return; }
+  const W = (p, cls) => `<div class="bgt-pv ${cls}"><div class="bgt-pv-row"><div class="bgt-pv-ic" style="background:${p[3]}2e">${_bwGl(p[3], p[4], 12)}</div><span class="bgt-pv-nm">${p[0]}</span><span class="bgt-pv-amt" style="color:${p[3]}">${p[1]}</span></div><div class="bgt-pv-bar"><div class="bgt-pv-fill" style="--w:${p[2]};background:${p[3]}"></div></div></div>`;
+  const FI = (col, path, t) => `<div class="bgt-feat"><div class="bgt-feat-ic" style="background:${col}1f"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${path}</svg></div><div class="bgt-feat-t">${t}</div></div>`;
+  body.innerHTML = X + `<div class="bgt-stage bw-stage"><div class="bgt-badge"><span class="d"></span>Birikim · senin köşen</div><div class="bgt-stack">${W(P[0], 'c1')}${W(P[2], 'c3')}${W(P[1], 'c2')}</div></div>
+    <div class="bgt-intro-body"><div class="bgt-intro-h">${H}<br><em>${H2}</em></div><div class="bgt-intro-sub">${SUB}</div>
+      <div class="bgt-feats">${FI('#2DB866', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', 'Hedefli ya da<br>sınırsız')}${FI('#F5C542', '<path d="M4 17l5 -5l4 4l7 -8"/><path d="M15 8h5v5"/>', 'Fiyatlar<br>kendiliğinden')}${FI('#0A84FF', '<path d="M9 14l-4 -4l4 -4"/><path d="M5 10h9a5 5 0 0 1 0 10h-2"/>', 'İstediğinde<br>geri al')}</div>
+      <div class="bgt-intro-info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E6D78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg><span>${N}</span></div>
+      <button class="bgt-cta" onclick="bwStart()">Birikime başla <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6l-6 6"/></svg></button>
+      <button class="bgt-cta-ghost" onclick="closeBudgetSheet()">Şimdi değil</button></div>`;
 }
-function selectEmojiNew(id) {
-  document.getElementById('goalEmojiNew').value = id;
-  document.querySelectorAll('#emojiGridSheet .emoji-opt').forEach(el => {
-    const sel = el.dataset.icon === id;
-    el.classList.toggle('selected', sel);
-    const svg = el.querySelector('svg');
-    if (svg) svg.setAttribute('stroke', sel ? 'var(--accent)' : 'var(--muted)');
-  });
+function bwStart() { document.getElementById('bgtSheet').classList.remove('bgt-sheet-intro'); _bw.step = 0; _bwRender(); }
+function _bwSteps() { const k = _bw.kind; if (!k) return ['kind'];
+  if (k === 'para') return ['kind', 'name', 'mode'].concat(_bw.mode === 'hedef' ? ['target'] : [], ['monthly']);
+  if (k === 'vadeli') return ['kind', 'vamt', 'vrate', 'when'];
+  return ['kind'].concat(k === 'altin' ? [] : ['code'], ['qty', 'when', 'cost']); }
+function _bwCode() { return _bw.kind === 'altin' ? 'XAU' : _bw.code; }
+function _bwUnit() { return _bw.kind === 'altin' ? 'gram' : _bw.kind === 'doviz' ? (KUTU_FX[_bw.code] || '') : _bw.code; }
+function _bwOpt(val, sel, color, lead, title, sub) { return `<div class="wz-opt bw-opt${sel ? ' sel' : ''}" data-v="${val}" onclick="bwPick('${val}')"><div class="wz-opt-ic" style="background:${color}1f;--kc:${color}">${lead}</div><div style="flex:1;min-width:0"><div class="wz-opt-t">${title}</div><div class="wz-opt-s">${sub}</div></div><div class="wz-opt-chk">${sel ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10-10"/></svg>' : ''}</div></div>`; }
+function _bwAmtIn(id, val, unit, dec) { return `<div class="wz-amt"><input class="wz-amtin" id="${id}" inputmode="${dec ? 'decimal' : 'numeric'}" placeholder="0" autocomplete="off" value="${val}" oninput="bwIn(this)"><span class="wz-amtcur">${unit}</span></div>`; }
+function _bwPre(list) { return `<div class="wz-prerow" id="bwPre">${list.map(([v, l]) => `<button type="button" class="wz-pre" data-v="${v}" onclick="bwPre('${v}')">${l}</button>`).join('')}</div>`; }
+function _bwRender() {
+  const list = _bwSteps(), key = list[_bw.step], body = document.getElementById('bgtBody'), K = _bwKind(), n = _bw.kind ? list.length : 4;
+  const prog = Array.from({ length: n }, (_, i) => `<div class="wz-seg"><div class="wz-fill" style="width:${i < _bw.step ? 100 : i === _bw.step ? 60 : 0}%"></div></div>`).join('');
+  const back = `<button class="wz-back${_bw.step === 0 ? ' hidden' : ''}" onclick="bwBack()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></svg></button>`;
+  const ttl = _bw.kind === 'para' ? (esc(_bw.name) || 'Birikim Kur') : _bw.kind ? K.t : 'Birikim Kur';
+  const head = `<div class="wz-hd">${back}<span class="wz-title">${ttl}</span><button class="wz-x" onclick="closeBudgetSheet()">&times;</button></div><div class="wz-prog">${prog}</div>`;
+  const Q = (q, h) => `<div class="wz-q">${_bwEm(q)}</div><div class="wz-hint">${h}</div>`; let inner = '', cta = 'İleri', last = _bw.kind && _bw.step === list.length - 1;
+  if (key === 'kind') inner = Q('Ne [[biriktiriyorsun?]]', 'Birini seç; ötekileri sonra da eklersin.') + BW_KINDS.map(x => _bwOpt(x.k, _bw.kind === x.k, x.c, _bwGl(x.c, x.g, x.g.length > 1 ? 14 : 19), x.t, x.s)).join('');
+  else if (key === 'name') inner = Q('Neye [[biriktiriyorsun?]]', 'Bir isim ver; sonra değiştirebilirsin.') + `<input class="wz-bigin" id="bwName" type="text" placeholder="" value="${esc(_bw.name)}" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" name="birikim-adi" data-1p-ignore data-lpignore="true" oninput="_bw.name=this.value.trim();_bwCta()" onkeydown="if(event.key==='Enter'){event.preventDefault();bwNext()}">` +
+    `<div class="wz-prerow bw-sug">${['Tatil', 'Acil fon', 'Araba', 'Ev', 'Kenara'].map(s => `<button type="button" class="wz-pre" onclick="bwSug('${s}')">${s}</button>`).join('')}</div><div class="bw-lbl">Simgesi</div><div class="emoji-grid bw-icons" id="bwIcons">${GOAL_ICONS.map(ic => { const sel = ic.id === _bw.emoji; return `<div class="emoji-opt${sel ? ' selected' : ''}" data-icon="${ic.id}" onclick="bwIcon('${ic.id}')">${ic.svg.replace('<svg ', '<svg width="22" height="22" style="flex-shrink:0" ').replace('stroke-width="1.5"', `stroke-width="1.5" stroke="${sel ? 'var(--accent)' : 'var(--muted)'}"`)}</div>`; }).join('')}</div>`;
+  else if (key === 'mode') inner = Q('Bir [[hedefin var mı?]]', 'İkisi de olur. Sonradan değiştirebilirsin.') +
+    _bwOpt('hedef', _bw.mode === 'hedef', '#0A84FF', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>', 'Hedefim var', 'Belli bir tutara ulaşmak istiyorum: tatil, araba, peşinat.') +
+    _bwOpt('serbest', _bw.mode === 'serbest', '#2DB866', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DB866" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 9.2c-1.5 -1.6 -4 -1.6 -5.5 0s-1.5 4 0 5.6s4 1.6 5.5 0l4.4 -5.6c1.5 -1.6 4 -1.6 5.5 0s1.5 4 0 5.6s-4 1.6 -5.5 0"/></svg>', 'Sınırsız biriksin', 'Tutar da süre de yok. Koydukça büyür, istediğinde alırsın.');
+  else if (key === 'target') inner = Q('Hedefin [[ne kadar?]]', 'Ulaşmak istediğin toplam tutar.') + _bwAmtIn('bwTarget', _bw.target ? _numIn(_bw.target) : '', '₺') + _bwPre([[25000, '25.000₺'], [50000, '50.000₺'], [100000, '100.000₺'], [250000, '250.000₺']]) + '<div class="wz-amtnote" id="bwNote"></div>';
+  else if (key === 'monthly') { inner = Q('Her ay ne kadar [[ayıracaksın?]]', 'Şart değil. Boş bırakırsan canın isteyince koyarsın.') + _bwAmtIn('bwMonthly', _bw.monthly ? _numIn(_bw.monthly) : '', '₺/ay') +
+      _bwPre(_bw.mode === 'hedef' ? [['m6', '6 ayda'], ['m12', '12 ayda'], ['m24', '24 ayda']] : [[500, '500₺'], [1000, '1.000₺'], [2500, '2.500₺'], [5000, '5.000₺']]) + '<div class="wz-amtnote" id="bwNote"></div><div id="bwFeas" style="display:none"></div>'; cta = 'Birikimi Kur'; }
+  else if (key === 'code') inner = _bw.kind === 'doviz' ? Q('Hangi [[para?]]', 'Her biri ayrı kutu olur.') + Object.keys(KUTU_FXN).map(c => _bwOpt(c, _bw.code === c, '#4ADE80', _bwGl('#4ADE80', ({ USD: '$', EUR: '€', GBP: '£' })[c], 19), KUTU_FXN[c], c)).join('')
+    : Q('Hangi [[kripto?]]', 'Fiyatı kendiliğinden güncellenir.') + `<div class="wz-catgrid bw-coins">${KUTU_COINS.map(c => `<div class="wz-catp${_bw.code === c ? ' sel' : ''}" data-v="${c}" onclick="bwPick('${c}')"><div class="wz-catp-n">${c}</div></div>`).join('')}</div>`;
+  else if (key === 'qty') inner = Q(_bw.kind === 'altin' ? 'Kaç gram [[altının var?]]' : 'Ne kadar [[' + _bwUnit() + '?]]', 'Küsuratlı da yazabilirsin.') + _bwAmtIn('bwQty', _bw.qty, _bw.kind === 'altin' ? 'gr' : _bw.code, true) +
+    (_bw.kind === 'altin' ? _bwPre([['1', '1 gr'], ['5', '5 gr'], ['10', '10 gr'], ['25', '25 gr']]) : _bw.kind === 'doviz' ? _bwPre([['100', '100'], ['500', '500'], ['1000', '1.000']]) : '') + '<div class="wz-amtnote" id="bwNote"></div>';
+  else if (key === 'vamt') inner = Q('Ne kadar [[yatırdın?]]', 'Vadeli hesaba koyduğun anapara.') + _bwAmtIn('bwTl', _bw.tl ? _numIn(_bw.tl) : '', '₺') + _bwPre([[10000, '10.000₺'], [50000, '50.000₺'], [100000, '100.000₺']]) + '<div class="wz-amtnote" id="bwNote"></div>';
+  else if (key === 'vrate') inner = Q('Faizi ve [[vadesi?]]', 'Bankanın verdiği yıllık oran. Vade sonu boş kalabilir.') + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="form-group"><label class="form-label">Yıllık faiz (%)</label><input type="text" id="bwRate" class="form-input" placeholder="42" inputmode="decimal" value="${esc(_bw.rate)}" oninput="bwIn(this)"></div><div class="form-group"><label class="form-label">Vade sonu</label><input type="date" id="bwEnd" class="form-input" value="${esc(_bw.end)}" oninput="bwIn(this)"></div></div>
+      <div class="form-group"><label class="form-label">Hesabın adı <span style="color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0">(isteğe bağlı)</span></label><input type="text" id="bwVName" class="form-input" placeholder="Vadeli hesap" value="${esc(_bw.vname)}" oninput="bwIn(this)"></div><div class="wz-amtnote" id="bwNote"></div>`;
+  else if (key === 'when') { inner = Q('Bu parayı ne zaman [[ayırdın?]]', 'Cüzdanındaki rakamı doğru tutmak için.') +
+      _bwOpt('0', _bw.now === false, '#8E8E93', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', 'Önceden vardı', 'Cüzdanına ve Kalan’a dokunulmaz; yalnız birikimine eklenir.') +
+      _bwOpt('1', _bw.now === true, K.c, '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + K.c + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12"/><path d="M20 12v4h-4a2 2 0 0 1 0 -4h4"/></svg>', 'Şimdi, cüzdanımdan', 'Para şimdi cüzdanından çıkar ve Kalan’dan düşer; gider sayılmaz.'); if (last) cta = 'Birikimi Kur'; }
+  else if (key === 'cost') { inner = (_bw.now ? Q('Cüzdanından kaç ₺ [[çıktı?]]', 'Bu tutar Kalan’dan düşecek.') : Q('Toplam kaç ₺ [[ödemiştin?]]', 'Bilmiyorsan boş bırak; bugünkü değeri yazılır.')) + _bwAmtIn('bwTl', _bw.tl ? _numIn(_bw.tl) : '', '₺') + '<div class="wz-amtnote" id="bwNote"></div>'; cta = 'Birikimi Kur'; }
+  body.innerHTML = head + `<div class="wz-body"><div class="wz-step">${inner}</div></div><div class="wz-foot"><button class="bgt-cta" id="bwCta" onclick="bwNext()">${cta}</button></div>`;
+  document.getElementById('bgtSheet').scrollTop = 0; _bwNote(); _bwCta();
 }
-function calcGoalMonthlyNew() {
-  const target = parseNum(document.getElementById('goalTargetNew')?.value||'0');
-  const months = parseInt(document.getElementById('goalMonthsNew')?.value)||0;
-  const hint = document.getElementById('goalMonthlyHintNew');
-  const inp = document.getElementById('goalMonthlyNew');
-  if (target && months) {
-    const m = Math.ceil(target/months);
-    if (hint) hint.textContent = fmtTL(m)+'/ay';
-    if (inp) inp.value = String(m).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  } else if (hint) hint.textContent = '';
+function _bwOk() { const key = _bwSteps()[_bw.step];
+  if (key === 'kind') return !!_bw.kind; if (key === 'name') return !!_bw.name; if (key === 'mode') return !!_bw.mode; if (key === 'target') return _bw.target > 0; if (key === 'monthly') return true;
+  if (key === 'code') return !!_bw.code; if (key === 'qty') return _kuNum(_bw.qty) > 0; if (key === 'vamt') return _bw.tl > 0; if (key === 'vrate') { const r = _kuNum(_bw.rate); return r > 0 && r <= 200; }
+  if (key === 'when') return _bw.now !== null; if (key === 'cost') return !_bw.now || _bw.tl > 0; return true; }
+function _bwCta() { const c = document.getElementById('bwCta'); if (c) c.disabled = !_bwOk(); }
+function bwIn(el) { const id = el.id;
+  if (id === 'bwQty') { el.value = el.value.replace(/[^0-9.,]/g, ''); _bw.qty = el.value; }
+  else if (id === 'bwRate') { el.value = el.value.replace(/[^0-9.,]/g, ''); _bw.rate = el.value; }
+  else if (id === 'bwEnd') _bw.end = el.value; else if (id === 'bwVName') _bw.vname = el.value.trim();
+  else { const v = parseInt(el.value.replace(/\D/g, '')) || 0; el.value = v ? v.toLocaleString('tr-TR') : ''; _bw[id === 'bwTarget' ? 'target' : id === 'bwMonthly' ? 'monthly' : 'tl'] = v; }
+  _bwPreSync(); _bwNote(); _bwCta(); }
+function bwPre(v) { const key = _bwSteps()[_bw.step], set = (id, n) => { const e = document.getElementById(id); if (e) { e.value = n; bwIn(e); } };
+  if (key === 'qty') set('bwQty', v); else if (key === 'target') set('bwTarget', v); else if (key === 'vamt') set('bwTl', v);
+  else if (key === 'monthly') set('bwMonthly', String(v)[0] === 'm' ? String(Math.ceil(_bw.target / +String(v).slice(1))) : v); }
+function _bwPreSync() { const key = _bwSteps()[_bw.step]; document.querySelectorAll('#bwPre .wz-pre').forEach(b => { const v = b.dataset.v; let on;
+  if (key === 'qty') on = _kuNum(_bw.qty) === +v; else if (key === 'target') on = _bw.target === +v; else if (key === 'vamt') on = _bw.tl === +v; else on = v[0] === 'm' ? _bw.monthly > 0 && _bw.monthly === Math.ceil(_bw.target / +v.slice(1)) : _bw.monthly === +v; b.classList.toggle('sel', !!on); }); }
+function bwSug(s) { _bw.name = s; const e = document.getElementById('bwName'); if (e) e.value = s; const t = document.querySelector('#bgtBody .wz-title'); if (t) t.textContent = s; _bwCta(); }
+function bwIcon(id) { _bw.emoji = id; document.querySelectorAll('#bwIcons .emoji-opt').forEach(el => { const sel = el.dataset.icon === id; el.classList.toggle('selected', sel); const svg = el.querySelector('svg'); if (svg) svg.setAttribute('stroke', sel ? 'var(--accent)' : 'var(--muted)'); }); }
+function bwPick(v) { const list = _bwSteps(), key = list[_bw.step];
+  if (key === 'kind') { if (_bw.kind !== v) { _bw.code = v === 'kripto' ? '' : v === 'doviz' ? '' : ''; _bw.qty = ''; _bw.tl = 0; _bw.now = null; } _bw.kind = v; if (v !== 'para' && v !== 'vadeli') { try { pxRefresh(false, true); } catch (e) {} } }
+  else if (key === 'mode') _bw.mode = v; else if (key === 'code') { if (_bw.code !== v) _bw.qty = ''; _bw.code = v; } else if (key === 'when') { _bw.now = v === '1'; }
+  _bwRender(); const nl = _bwSteps(); if (_bw.step < nl.length - 1) setTimeout(() => { if (_bw && _bwSteps()[_bw.step] === key) bwNext(); }, 230); }
+function bwBack() { if (_bw.step > 0) { _bw.step--; _bwRender(); } }
+function bwNext() { if (!_bw || !_bwOk()) return; const list = _bwSteps(); if (_bw.step < list.length - 1) { _bw.step++; _bwRender(); } else _bwFinish(); }
+function _bwNote() { const el = document.getElementById('bwNote'); if (!el || !_bw) return; const key = _bwSteps()[_bw.step]; let s = '';
+  if (key === 'target') s = _bw.target > 0 ? 'Süre koymak zorunda değilsin; hızını bir sonraki adımda sen seçersin.' : '';
+  else if (key === 'monthly') { const m = _bw.monthly;
+    if (_bw.mode === 'hedef') { if (m > 0) { const n = Math.max(1, Math.ceil(_bw.target / m)); s = `Bu hızla <b>${n} ayda</b> tamamlanır · ${_scMonthYear(n)}.`; } else s = 'Aylık tutar yok; ne zaman istersen o kadar koyarsın.'; }
+    else s = m > 0 ? `Her ay <b>${fmtTL(m)}</b> Aylık Plan’da seni bekler. Süre yok, sınır yok.` : 'Süre yok, sınır yok; ne zaman istersen o kadar koyarsın.';
+    const fb = document.getElementById('bwFeas'); if (fb) { if (_bw.mode === 'hedef') _goalFeasUpdate(_bw.target, m, fb); else fb.style.display = 'none'; } }
+  else if (key === 'qty') { const px = _pxOf(_bwCode()), q = _kuNum(_bw.qty); s = px ? 'Bugünkü fiyat <b>' + _pxFmt(px) + '</b>' + (q > 0 ? ' · elindekinin değeri <b>' + fmtTL(Math.round(q * px)) + '</b>' : '') : 'Fiyat birazdan gelecek; internet yoksa ödediğin tutar gösterilir.'; if (_bw.kind === 'altin') s += '<br>Altın dünya fiyatından hesaplanır; kuyumcudaki biraz farklı olabilir.'; }
+  else if (key === 'vrate') { const r = _kuNum(_bw.rate), en = _bw.end; if (_bw.tl > 0 && r > 0 && en && en > today()) s = 'Vade sonunda yaklaşık <b>' + fmtTL(Math.round(_bw.tl * (1 + r / 100 * _dayDiff(today(), en) / 365))) + '</b> olacak (brüt, vergi kesintisi hariç).'; }
+  else if (key === 'cost') { const px = _pxOf(_bwCode()), q = _kuNum(_bw.qty); if (px && q > 0) s = 'Bugünkü değeri <b>' + fmtTL(Math.round(q * px)) + '</b>.'; }
+  el.innerHTML = s; }
+function _kutuCreate(a) { // tek kayıt yolu: sihirbaz buradan kurar
+  const k = a.kind, tl = a.tl || 0; let o;
+  if (k === 'vadeli') o = { id: uid(), kind: k, name: a.name || 'Vadeli hesap', cost: tl, accrued: 0, rate: a.rate, end: a.end && a.end > today() ? a.end : '', start: today(), createdAt: today() };
+  else { const px = _pxOf(a.code); o = { id: uid(), kind: k, code: a.code, name: k === 'altin' ? 'Altın' : k === 'doviz' ? KUTU_FXN[a.code] : a.code, qty: a.qty, cost: tl || (px ? Math.round(a.qty * px) : 0), createdAt: today() }; }
+  _kutuAll().push(o);
+  if (a.now) data.transactions.push({ id: uid(), type: 'expense', desc: o.name, amount: tl, date: today(), category: 'diger', isGoalDeposit: true, kutuId: o.id, kutuQty: o.qty || 0, ts: Date.now() });
+  return o; }
+function _bwFinish() {
+  { const _n = Date.now(); if (window._kuSaveAt && _n - window._kuSaveAt < 700) return; window._kuSaveAt = _n; }
+  const B = _bw, fb0 = calcFreeBudget(currentMonth); let o, isGoal = B.kind === 'para';
+  if (isGoal) { o = { id: uid(), name: B.name, emoji: B.emoji || 'target', target: B.mode === 'hedef' ? B.target : 0, monthly: B.monthly || 0, note: '', deposits: [], paidMonths: [] }; data.savingsGoals.push(o); }
+  else o = _kutuCreate(B.kind === 'vadeli' ? { kind: 'vadeli', name: B.vname, tl: B.tl, rate: _kuNum(B.rate), end: B.end, now: !!B.now } : { kind: B.kind, code: _bwCode(), qty: _kuNum(B.qty), tl: B.tl, now: !!B.now });
+  save(); renderAll(); if (!isGoal && B.kind !== 'vadeli') { try { pxRefresh(false); } catch (e) {} }
+  if (!sectionState.goal) { try { toggleSection('goal'); } catch (e) {} }
+  _bwDone(o, isGoal, fb0, calcFreeBudget(currentMonth));
 }
-function addGoalNew() {
-  const name = document.getElementById('goalNameNew').value.trim();
-  const target = parseNum(document.getElementById('goalTargetNew').value);
-  const monthly = parseNum(document.getElementById('goalMonthlyNew').value);
-  const note = document.getElementById('goalNoteNew')?.value.trim() || '';
-  const emoji = document.getElementById('goalEmojiNew').value || 'target';
-  if (!name || !target) { showToast(TOAST_WARN + ' Ad ve hedef tutar gerekli'); return; }
-  data.savingsGoals.push({ id: uid(), name, emoji, target, monthly, note, deposits: [], paidMonths: [] });
-  save(); closeGoalAddSheet();
-  showToast(TOAST_OK + ' Hedef eklendi'); renderAll();
+function _bwDone(o, isGoal, fb0, fb1) { // kapanış: kurulan şey karo olarak, bir cümle, sıradaki adım
+  const sh = document.getElementById('bgtSheet'), body = document.getElementById('bgtBody'), sk = _bwSkin(), B = _bw, K = _bwKind(); sh.classList.add('bgt-sheet-intro');
+  const val = isGoal ? 0 : _kutuValue(o), open = isGoal && !(o.target > 0);
+  const big = isGoal ? (open ? 'sınırsız' : fmtTL(o.target)) : fmtTL(Math.round(val)), sub = isGoal ? (o.monthly ? fmtTL(o.monthly) + '/ay' : open ? 'koydukça büyür' : 'hedef') : _kuLine(o);
+  const ic = isGoal ? ((GOAL_ICONS || []).find(x => x.id === o.emoji) || GOAL_ICONS[0]).svg.replace('<svg ', '<svg width="22" height="22" ').replace('stroke-width="1.5"', 'stroke-width="1.6" stroke="' + (sk === 'po' ? '#0A0A0D' : K.c) + '"') : `<b>${_kuMeta(o).g}</b>`;
+  const tile = `<div class="bw-tile bw-tile-${sk}" style="--kc:${isGoal ? K.c : _kuMeta(o).c}"><span class="kt-ic">${ic}</span><div class="bw-tn">${esc(o.name)}</div><div class="bw-tv">${big}</div><div class="bw-ts">${sub}</div></div>`;
+  const h1 = isGoal ? `“${esc(o.name)}” için` : `${esc(o.name)} birikimin`, h2 = isGoal ? 'ilk adım atıldı.' : 'hazır.';
+  const d = Math.round(fb1.remaining) - Math.round(fb0.remaining);
+  const say = isGoal ? (o.monthly ? `Her ay ${fmtTL(o.monthly)} Aylık Plan’da seni bekliyor. ` : '') + (open ? 'Sınır yok; koydukça büyür, istediğinde alırsın.' : 'İlk parayı şimdi koyabilirsin ya da sonraya bırakabilirsin.')
+    : (B.now ? `Cüzdanından ${fmtTL(B.tl)} çıktı` + (d ? `; Kalan ${fmtTL(Math.round(fb0.remaining))} → ${fmtTL(Math.round(fb1.remaining))}.` : '.') + ' Gider sayılmadı.' : 'Cüzdanına ve Kalan’a dokunulmadı. Değerini Aylık Plan › Birikim’de görürsün.');
+  const go = isGoal ? `closeBudgetSheet();setTimeout(()=>openDepositModal('${o.id}'),260)` : '';
+  const btns = (isGoal ? `<button class="bgt-cta${sk === 'po' ? ' poe-wcta' : ''}" id="bwFirst" onclick="${go}">İlk parayı koy</button><button class="bgt-cta-ghost" id="bwClose" onclick="closeBudgetSheet()">Sonra</button>` : `<button class="bgt-cta${sk === 'po' ? ' poe-wcta' : ''}" id="bwClose" onclick="closeBudgetSheet()">Güzel</button>`);
+  const X = '<button class="bgt-close-float" onclick="closeBudgetSheet()" aria-label="Kapat">&times;</button>';
+  if (sk === 'po') body.innerHTML = X + `<div class="poe-wi bw-i bw-done"><span class="po-stk g poe-wbd">kuruldu</span><div class="poe-wh">${h1} <em>${h2}</em></div><div class="bw-dt">${tile}</div><div class="poe-wp">${say}</div>${btns}</div>`;
+  else if (sk === 'sl') body.innerHTML = X + `<div class="sle-wi bw-i bw-done"><div class="bw-dt">${tile}</div><div class="sle-wh">${h1} <em>${h2}</em></div><div class="sle-wp">${say}</div>${btns}</div>`;
+  else if (sk === 'gc') body.innerHTML = X + `<div class="gcf-wi bw-i bw-done"><span class="gc-tag gcm">kuruldu</span><div class="gcf-wh">${h1}<br><i>${h2}</i></div><div class="bw-dt">${tile}</div><div class="gcf-wp">${say}</div>${btns}</div>`;
+  else body.innerHTML = X + `<div class="bgt-stage bw-stage bw-done"><div class="bgt-badge"><span class="d"></span>Kuruldu</div><div class="bw-dt">${tile}</div></div><div class="bgt-intro-body"><div class="bgt-intro-h">${h1}<br><em>${h2}</em></div><div class="bgt-intro-sub">${say}</div>${btns}</div>`;
+  sh.scrollTop = 0; _bw = null;
 }
 
 // =================== VARIABLE AMOUNT ===================
@@ -22009,40 +22088,6 @@ setInterval(checkMonthRollover, 60000);
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6"/></svg>
       </div></div>
     <button class="btn btn-primary btn-full" onclick="addDebtNew()">Kaydet</button>
-  </div>
-</div>
-
-<!-- BİRİKİM EKLEME SHEET -->
-<div class="add-sheet-overlay" id="goalAddSheetOverlay" onclick="if(event.target===this)closeGoalAddSheet()"></div>
-<div class="add-sheet" id="goalAddSheet">
-  <div class="add-sheet-handle"></div>
-  <div class="add-sheet-header">
-    <div class="add-sheet-title">Birikim Ekle</div>
-    <button class="add-sheet-close" onclick="closeGoalAddSheet()">&#215;</button>
-  </div>
-  <div class="add-sheet-body">
-    <div class="form-group"><label class="form-label">Ne biriktiriyorsun?</label>
-      <div class="cc-seg-row ku-seg" id="kutuKindRow"><button type="button" class="cc-seg-btn active" data-k="para" onclick="_kutuKindSet('para')">Para</button><button type="button" class="cc-seg-btn" data-k="altin" onclick="_kutuKindSet('altin')">Altın</button><button type="button" class="cc-seg-btn" data-k="doviz" onclick="_kutuKindSet('doviz')">Döviz</button><button type="button" class="cc-seg-btn" data-k="kripto" onclick="_kutuKindSet('kripto')">Kripto</button><button type="button" class="cc-seg-btn" data-k="vadeli" onclick="_kutuKindSet('vadeli')">Vadeli</button></div></div>
-    <div id="goalParaWrap">
-    <div id="emojiGridSheet" class="emoji-grid"></div>
-    <input type="hidden" id="goalEmojiNew" value="target">
-    <div class="form-group"><label class="form-label">Birikim Adı</label>
-      <input type="text" id="goalNameNew" class="form-input" placeholder="Tatil, araba, acil fon..."></div>
-    <div style="display:flex;gap:8px">
-      <div class="form-group" style="flex:1"><label class="form-label">Hedef Tutar</label>
-        <input type="text" id="goalTargetNew" class="form-input" placeholder="100.000" oninput="fmtInput(this);calcGoalMonthlyNew();_goalFeasUpdate()" inputmode="numeric"></div>
-      <div class="form-group" style="flex:1"><label class="form-label">Kaç Ayda?</label>
-        <input type="text" id="goalMonthsNew" class="form-input" placeholder="12" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'');calcGoalMonthlyNew();_goalFeasUpdate()"></div>
-    </div>
-    <div class="form-group">
-      <label class="form-label" style="display:flex;justify-content:space-between"><span>Aylık Birikim</span><span id="goalMonthlyHintNew" style="color:var(--accent);font-weight:800"></span></label>
-      <input type="text" id="goalMonthlyNew" class="form-input" placeholder="Otomatik hesaplanır" oninput="fmtInput(this);_goalFeasUpdate()" inputmode="numeric"></div>
-    <div class="form-group"><label class="form-label">Not <span style="color:var(--muted);font-weight:500">(isteğe bağlı)</span></label>
-      <input type="text" id="goalNoteNew" class="form-input" placeholder="Bu hedef hakkında bir not..."></div>
-    <div id="goalFeasBox" style="display:none"></div>
-    </div>
-    <div id="kutuWrap" style="display:none"></div>
-    <button class="btn btn-primary btn-full" onclick="goalAddSave()">Kaydet</button>
   </div>
 </div>
 
