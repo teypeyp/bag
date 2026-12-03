@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V104.1: Birikim kutularının görünüşü yeniden (Ekn: "excel gibi, her temada neredeyse aynı"). Üstte toplam + dağılım şeridi; kutular satır değil karo, her türün kendi rengi ve işareti (Au, $, €, ₿, %); karoya dokununca ayrıntı sayfası (değer, miktar, fiyat, kâr/zarar, Para koy / Para al). Satırlardaki düğmeler kalktı. Her tema ayrı: Klasik cam karo, Poster renk bloğu ve çıkartma, Siluet siyah yuvarlak karo ve pay halkası, Gece numaralı defter satırı. -->
 <!-- V104: Birikim kutuları. Birikim Ekle'de tür seçilir: Para (bugünkü hedef), Altın, Döviz (dolar, euro, sterlin), Kripto, Vadeli. Altın/döviz/kripto miktarla tutulur, değeri güncel fiyatla hesaplanır (fiyatlar internetten, 10 dakikada bir; son fiyat cihazda saklanır). Her kutuda Para koy / Para al; hedeflerden de para alınabilir. Para koymak Kalan'dan düşer, gider sayılmaz; para almak cüzdana ve Kalan'a geri döner (yeni işlem türü: goalout, transfer). Cüzdan kartında Toplam Varlık'ın altında "+ birikimde X". -->
 <!-- V103.21: İşlemi düzenlemek artık Gider/Gelir ekleme sayfasının aynısında açılır (kategori hapı, büyük tutar, açıklama, Dün/Bugün, Nakit/kart/cüzdan düğmeleri). Eski "İşlemi Düzenle" sayfası (ayrı, eski görünümlü form) ekranda çıkmaz; kurallar aynı (saveTxEdit). Sabit gider, taksit ve birikim kaydında tutar kilitli. -->
 <!-- V103.20: Kategori renk paleti renkler bitince büyür: 22 renk dolunca açık tonlar, onlar da dolunca koyu tonlar eklenir (66 renge kadar). Hepsi dolarsa aynı renk yeniden seçilebilir; kategori eklemek hiçbir zaman engellenmez. -->
@@ -2261,6 +2262,46 @@ input[type=range].sc-range:active::-webkit-slider-thumb {
 .cc-xr.cc-xr.nt b{color:var(--text)}.cc-xr.cc-xgo{cursor:pointer}.cc-xr.cc-xr.cc-xgo b{color:var(--accent)}.cc-xr.cc-xgo span{color:var(--text)}
 html[data-skin="poster"] .cc-say{margin:12px 4px 2px;font-weight:700}@media (max-width:360px){html[data-skin="poster"] .po-cc{aspect-ratio:auto}html[data-skin="poster"] .po-cc .po-cc-l{margin-top:14px}html[data-skin="poster"] .po-cc .po-stamp{position:static;align-self:flex-start;margin-top:12px;transform:rotate(-3deg)}}html[data-skin="siluet"] .cc-say{margin:12px 2px 4px}html[data-skin="gece"] .cc-say{margin:12px 0 2px;font-size:15px;font-weight:400}html[data-skin="gece"] .gcx-ks + .gcx-kr.cc-xr{margin-top:14px}
 .ku-btns{display:flex;gap:8px;margin:8px 0 6px}.ku-btns>button{flex:1}
+/* V104.1: birikim özeti + karolar + ayrıntı */
+.ku-head.kh{display:block;margin:18px 2px 12px;min-width:0}.ku-head.kh .kh-ref{font-size:11px;font-weight:700}.kh-l{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.kh-v{font-size:30px;font-weight:900;letter-spacing:-1.2px;line-height:1.1;color:var(--text);margin-top:2px;font-variant-numeric:tabular-nums}
+.kh-bar{display:flex;gap:3px;height:8px;margin-top:10px;width:100%}.kh-bar i{display:block;border-radius:4px;min-width:6px}
+.kh .kh-ref{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.kt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.kt{position:relative;border-radius:20px;padding:14px 14px 13px;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--kc) 22%,transparent),transparent 70%),var(--surface2);border:1px solid color-mix(in srgb,var(--kc) 22%,var(--border));cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent;transition:transform .15s}.kt:active{transform:scale(.97)}
+.kt-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px}
+.kt-ic{width:34px;height:34px;border-radius:50%;background:var(--kc);color:#0B0B0D;display:grid;place-items:center;flex:none}.kt-ic b{font-size:13px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.kt-tag{font-size:10px;font-weight:800;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}.kt-tag.up{color:var(--accent);background:rgba(45,184,102,.12)}.kt-tag.dn{color:var(--danger);background:rgba(255,69,58,.12)}
+.kt-name{font-size:12px;font-weight:700;color:var(--muted);margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt-val{font-size:20px;font-weight:900;letter-spacing:-.7px;color:var(--text);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kt-sub{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:11px;overflow:hidden}.kt-bar i{display:block;height:100%;width:var(--sh);min-width:4px;border-radius:4px;background:var(--kc)}
+@media (max-width:359px){.kt{padding:12px 11px}.kt-tag{font-size:9px;padding:3px 6px}.kt-val{font-size:18px}}
+.kd-hero{text-align:center;padding:6px 0 16px}.kd-hero .kt-ic{width:52px;height:52px;margin:0 auto 10px}.kd-hero .kt-ic b{font-size:19px}
+.kd-v{font-size:36px;font-weight:900;letter-spacing:-1.5px;line-height:1.05;color:var(--text);font-variant-numeric:tabular-nums}.kd-s{font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+.kd-del{display:block;width:100%;margin-top:6px;padding:12px;background:none;border:none;color:var(--muted);font:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html[data-theme="light"] .kt-bar{background:rgba(0,0,0,.07)}html[data-theme="light"] .kt-tag{background:rgba(0,0,0,.05)}
+/* Poster: renk bloğu, eğik karo, çıkartma */
+html[data-skin="poster"] .kh-t{font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1.15;color:var(--text)}html[data-skin="poster"] .kh-bar{height:12px;gap:4px}html[data-skin="poster"] .kh-bar i{border-radius:3px;transform:skewX(-8deg)}
+html[data-skin="poster"] .kt{background:var(--kc);border:none;border-radius:22px;transform:rotate(var(--r));box-shadow:0 16px 30px -18px var(--kc)}html[data-skin="poster"] .kt:active{transform:rotate(var(--r)) scale(.97)}
+html[data-skin="poster"] .kt-ic{background:#0A0A0D;color:var(--kc);border-radius:11px;transform:rotate(-6deg)}
+html[data-skin="poster"] .kt-name{color:rgba(10,10,13,.7);font-weight:800}html[data-skin="poster"] .kt-val{color:#0A0A0D;font-size:22px;letter-spacing:-1px}html[data-skin="poster"] .kt-sub{color:rgba(10,10,13,.65);font-weight:700}
+html[data-skin="poster"] .kt-tag,html[data-skin="poster"] .kt-tag.up,html[data-skin="poster"] .kt-tag.dn{background:#0A0A0D;color:#F2F1EB;transform:rotate(5deg);font-weight:900}html[data-skin="poster"] .kt-tag.dn{background:#FF4B5C;color:#fff}
+html[data-skin="poster"] .kt-bar{background:rgba(10,10,13,.18);height:6px}html[data-skin="poster"] .kt-bar i{background:#0A0A0D}
+html[data-skin="poster"] .kd-hero .kt-ic{border-radius:14px;transform:rotate(-6deg)}
+/* Siluet: siyah-beyaz yuvarlak karo, renk yalnız pay halkasında */
+html[data-skin="siluet"] .kh-l{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}html[data-skin="siluet"] .kh-v{font-size:34px;font-weight:800}html[data-skin="siluet"] .kh-bar{height:6px}html[data-skin="siluet"] .kh-bar i{border-radius:6px}
+html[data-skin="siluet"] .kt{background:#1E1E1E;border:none;border-radius:28px;padding:16px}
+html[data-skin="siluet"] .kt-ic{width:44px;height:44px;background:conic-gradient(color-mix(in srgb,var(--kc) 80%,#fff) var(--sh),#333 0);position:relative}html[data-skin="siluet"] .kt-ic::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#000}html[data-skin="siluet"] .kt-ic b{position:relative;color:#F3F3F1;font-weight:700;font-size:13px}
+html[data-skin="siluet"] .kt-name{font-size:14px;font-weight:500;margin-top:14px}html[data-skin="siluet"] .kt-val{font-size:22px;font-weight:800}html[data-skin="siluet"] .kt-sub{font-weight:500}
+html[data-skin="siluet"] .kt-bar{display:none}html[data-skin="siluet"] .kt-tag{background:#000;font-weight:600}html[data-skin="siluet"] .kt-tag.up{color:#8FC79B;background:#000}html[data-skin="siluet"] .kt-tag.dn{color:#E0644E;background:#000}
+html[data-skin="siluet"] .kd-hero .kt-ic{width:60px;height:60px}html[data-skin="siluet"] .kd-hero .kt-ic b{font-size:18px}
+/* Gece: numaralı defter satırı */
+html[data-skin="gece"] .ku-head.kh{border-top:1px solid var(--gl,#2A2927);padding-top:16px}html[data-skin="gece"] .kh-l{font-size:10px;letter-spacing:.14em;font-weight:400}html[data-skin="gece"] .kh-v{font-size:40px;font-weight:400;letter-spacing:-.5px}html[data-skin="gece"] .kh-bar{height:2px;gap:2px}html[data-skin="gece"] .kh-bar i{border-radius:0}
+.kg-list{border-top:1px solid var(--gl,#2A2927)}.kg{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--gl,#2A2927);cursor:pointer}
+.kg-n{font-size:10px;color:var(--muted);width:20px;flex:none}.kg-t{flex:1;min-width:0}.kg-t b{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--muted)}.kg-t span{display:block;font-size:15px;color:var(--text);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kg-t em{font-style:normal}
+.kg-v{font-size:22px;color:var(--text);white-space:nowrap;text-align:right}.kg-v i{display:block;height:2px;margin-top:4px;margin-left:auto;width:100%}
+html[data-skin="gece"] .kd-hero .kt-ic{background:none;border:1px solid var(--kc);border-radius:2px;color:var(--text)}html[data-skin="gece"] .kd-v{font-weight:400;font-size:44px}
 .ku-val{font-size:15px;font-weight:900;white-space:nowrap;margin-left:8px;font-variant-numeric:tabular-nums}
 .ku-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 10px;font-size:12px;font-weight:700;color:var(--muted)}.ku-head b{color:var(--text);white-space:nowrap}
 .ku-head button{background:none;border:none;padding:0;color:var(--muted);font:inherit;font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
@@ -7579,7 +7620,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.1 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -13543,7 +13584,7 @@ async function pxRefresh(force, need) { // need: henüz kutu yokken de (ekleme f
   } catch (e) { p = null; } }
   _pxBusy = false;
   if (p) { Object.keys(p).forEach(k => { if (!(p[k] > 0) || !isFinite(p[k])) delete p[k]; }); _PX = { ts: Date.now(), p: Object.assign({}, _pxLoad().p, p) }; try { localStorage.setItem('vault_px', JSON.stringify(_PX)); } catch (e) {}
-    try { renderGoalsList(); _savHeroLine(); if (document.getElementById('kuSay')) _kutuFormSay(); if (document.getElementById('kutuSheet') && document.getElementById('kutuSheet').classList.contains('show')) _kutuSheetPx(); if (force) showToast(TOAST_OK + ' Fiyatlar güncellendi'); } catch (e) {} }
+    try { renderGoalsList(); _savHeroLine(); if (document.getElementById('kuSay')) _kutuFormSay(); { const _d = document.querySelector('#kutuSheet.show .kd-hero'); if (_d && !_kuS) { const _id = (document.getElementById('kuDIn').getAttribute('onclick').match(/'([^']+)'/) || [])[1], _k = _kutuAll().find(x => x.id === _id); if (_k) document.getElementById('kutuBody').innerHTML = _kutuDetailHTML(_k); } } if (document.getElementById('kutuSheet') && document.getElementById('kutuSheet').classList.contains('show')) _kutuSheetPx(); if (force) showToast(TOAST_OK + ' Fiyatlar güncellendi'); } catch (e) {} }
   else if (force) showToast(TOAST_WARN + ' Fiyatlar alınamadı — internet bağlantını kontrol et');
 }
 function _kuNum(s) { s = String(s == null ? '' : s).trim().replace(/\s/g, ''); if (!s) return 0; if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); const v = parseFloat(s); return isFinite(v) && v > 0 ? v : 0; }
@@ -13561,20 +13602,42 @@ function _kutuSub(k) {
   const v = (k.qty || 0) * px, p = Math.round(Math.abs(v - k.cost) / k.cost * 100); return q + ' · ' + (p === 0 ? 'başa baş' : '%' + p + (v >= k.cost ? ' kârda' : ' zararda'));
 }
 function _kutuActs(k) { return `<button class="icon-action-btn danger-sm" onclick="event.stopPropagation();kutuDelete('${k.id}')"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Sil</button>`; }
+function _kuMeta(k) { // V104.1: her türün kendi rengi ve işareti
+  if (k.kind === 'altin') return { c: '#F5C542', g: 'Au' };
+  if (k.kind === 'doviz') return { c: '#4ADE80', g: ({ USD: '$', EUR: '€', GBP: '£' })[k.code] || k.code };
+  if (k.kind === 'kripto') return { c: k.code === 'BTC' ? '#F7931A' : k.code === 'ETH' ? '#8B9CF6' : '#A78BFA', g: k.code === 'BTC' ? '₿' : k.code.slice(0, 4) };
+  return { c: '#60A5FA', g: '%' };
+}
+function _kuTag(k) { // kısa durum: kâr/zarar ya da faiz oranı
+  if (k.kind === 'vadeli') return { t: '%' + String(+k.rate || 0).replace('.', ',') + ' faiz', cls: '' };
+  const px = _pxOf(k.code); if (!px || !(k.cost > 0)) return null; const v = (k.qty || 0) * px, p = Math.round(Math.abs(v - k.cost) / k.cost * 100);
+  return p === 0 ? null : { t: '%' + p + (v >= k.cost ? ' kârda' : ' zararda'), cls: v >= k.cost ? ' up' : ' dn' };
+}
+function _kuLine(k) { return k.kind === 'vadeli' ? (k.end ? (today() >= k.end ? 'vadesi doldu' : 'vade ' + fmtDate(k.end)) : 'vadesiz') : _kuQ(k.qty) + ' ' + _kutuUnit(k); }
 function _kutuRowsHTML() {
-  const L = _kutuAll(); if (!L.length && !(data.savingsGoals || []).length) return '';
-  const head = `<div class="ku-head"><span>Birikimin toplam <b>${fmtTL(Math.round(_savTotal()))}</b></span>${L.some(k => k.kind !== 'vadeli') ? `<button onclick="event.stopPropagation();pxRefresh(true)">${_pxTime() ? 'fiyatlar ' + _pxTime() + ' · ' : ''}yenile</button>` : ''}</div>`;
-  const ic = (k, sz) => (k.kind === 'vadeli' ? KU_ICON_V : KU_ICON).replace('<svg ', `<svg width="${sz}" height="${sz}" `);
-  const po = _isPo(), gc = !po && _isGc(), sl = !po && !gc && _isSl();
-  const rows = L.map(k => { const id = 'kutu_' + k.id, name = esc(k.name), sub = _kutuSub(k), val = fmtTL(Math.round(_kutuValue(k)));
-    const tap = m => `onclick="event.stopPropagation();kutuOpen('${k.id}','${m}')"`;
-    if (po) return _poRow({ id, lead: `<div class="po-ck ic">${ic(k, 20)}</div>`, name, sub, amt: val, extra: `<div class="ku-btns"><button class="po-pill o" ${tap('in')}>Para koy</button><button class="po-pill o" ${tap('out')}>Para al</button></div>`, actions: _kutuActs(k) });
-    if (gc) return _gcxRow({ id, icon: ic(k, 16), name, sub, status: `<span class="gcx-pct">${val}</span>`, extra: `<div class="ku-btns"><button class="gcx-link gcm" ${tap('in')}>Para koy +</button><button class="gcx-link gcm" ${tap('out')}>Para al −</button></div>`, actions: _kutuActs(k) });
-    if (sl) return _slpRow({ id, cls: 'slg', lead: `<div class="slc-ri">${ic(k, 20)}</div>`, name, sub, amt: val, extra: `<div class="ku-btns"><button class="slg-add" ${tap('in')}>Para koy</button><button class="slg-add" ${tap('out')}>Para al</button></div>`, actions: _kutuActs(k) });
-    return `<div class="goal-card" id="${id}" onclick="toggleItemExpand('${id}')"><div class="goal-header" style="pointer-events:none;user-select:none"><div class="goal-emoji-wrap" style="color:var(--accent)">${ic(k, 24)}</div><div style="flex:1;min-width:0"><div class="goal-title">${name}</div><div class="goal-subtitle">${sub}</div></div><div class="ku-val">${val}</div></div>
-      <div class="ku-btns"><button class="btn btn-ghost btn-sm" ${tap('in')}>Para koy</button><button class="btn btn-ghost btn-sm" ${tap('out')}>Para al</button></div><div class="item-actions-row"><div class="item-actions-inner">${_kutuActs(k)}</div></div></div>`;
-  }).join('');
-  return head + (L.length ? `<div class="${po ? 'po-list' : gc ? 'gcx-list' : sl ? 'slp-list' : 'ku-list'}">${rows}</div>` : '');
+  const L = _kutuAll(), G = (data.savingsGoals || []); if (!L.length && !G.length) return '';
+  const total = _savTotal(), po = _isPo(), gc = !po && _isGc(), sl = !po && !gc && _isSl(), skin = po ? 'po' : gc ? 'gc' : sl ? 'sl' : 'kl';
+  const segs = G.map(g => ({ v: _goalSaved(g), c: gc ? '#8E8B84' : '#2DB866' })).concat(L.map(k => ({ v: _kutuValue(k), c: _kuMeta(k).c }))).filter(x => x.v > 0.5);
+  const bar = total > 0.5 && segs.length > 1 ? `<div class="kh-bar">${segs.map(x => `<i style="flex:${Math.max(x.v / total, .02)};background:${x.c}"></i>`).join('')}</div>` : '';
+  const ref = L.some(k => k.kind !== 'vadeli') ? `<button class="kh-ref${gc ? ' gcm' : ''}" onclick="event.stopPropagation();pxRefresh(true)">${_pxTime() ? 'fiyatlar ' + _pxTime() + ' · ' : ''}yenile</button>` : '';
+  const tv = fmtTL(Math.round(total));
+  const head = `<div class="ku-head kh kh-${skin}">` + (po ? `<div class="kh-t">Birikimin <span class="pz-hl">${tv}</span></div>` : gc ? `<span class="gcm kh-l">birikimin toplamı</span><div class="kh-v">${tv}</div>` : `<span class="kh-l">Birikimin toplamı</span><div class="kh-v">${tv}</div>`) + bar + ref + '</div>';
+  if (!L.length) return head;
+  if (gc) return head + '<div class="kg-list">' + L.map((k, i) => { const m = _kuMeta(k), tg = _kuTag(k);
+    return `<div class="kg" id="kutu_${k.id}" onclick="kutuOpen('${k.id}','detail')"><span class="gcm kg-n">${String(i + 1).padStart(2, '0')}</span><div class="kg-t"><b class="gcm">${esc(k.name)}</b><span>${_kuLine(k)}${tg ? ' · ' + (tg.cls ? `<em class="gc-tag">${tg.t}</em>` : tg.t) : ''}</span></div><div class="kg-v">${fmtTL(Math.round(_kutuValue(k)))}<i style="background:${m.c}"></i></div></div>`; }).join('') + '</div>';
+  return head + `<div class="kt-grid kt-${skin}">` + L.map((k, i) => { const m = _kuMeta(k), tg = _kuTag(k), v = _kutuValue(k), sh = total > 0 ? Math.round(v / total * 100) : 0;
+    return `<div class="kt" id="kutu_${k.id}" style="--kc:${m.c};--sh:${sh}%;--r:${i % 2 ? '1.1deg' : '-1.3deg'}" onclick="kutuOpen('${k.id}','detail')"><div class="kt-top"><span class="kt-ic"><b>${m.g}</b></span>${tg ? `<span class="kt-tag${tg.cls}">${tg.t}</span>` : ''}</div><div class="kt-name">${esc(k.name)}</div><div class="kt-val">${fmtTL(Math.round(v))}</div><div class="kt-sub">${_kuLine(k)}</div><div class="kt-bar"><i></i></div></div>`; }).join('') + '</div>';
+}
+function _kutuDetailHTML(k) { // karoya dokununca: büyük değer, dört satır bilgi, iki düğme
+  const m = _kuMeta(k), v = _kutuValue(k), asset = k.kind !== 'vadeli', px = asset ? _pxOf(k.code) : 0, row = (l, val, col) => `<div class="cc-eff-row"><span>${l}</span><b${col ? ` style="color:var(--${col})"` : ''}>${val}</b></div>`;
+  let rows = '';
+  if (asset) { rows += row('Elindeki', _kuQ(k.qty) + ' ' + _kutuUnit(k)) + row('Bugünkü fiyat', px ? _pxFmt(px) + (_pxTime() ? ' · ' + _pxTime() : '') : 'bekleniyor');
+    if (k.cost > 0) { const d = Math.round(v - k.cost); rows += row('İçine koyduğun', fmtTL(Math.round(k.cost))) + (px ? row(d >= 0 ? 'Kâr' : 'Zarar', (d >= 0 ? '+' : '−') + fmtTL(Math.abs(d)), d >= 0 ? 'accent' : 'danger') : ''); } }
+  else { rows += row('İçine koyduğun', fmtTL(Math.round(k.cost || 0))) + row('Yıllık faiz', '%' + String(+k.rate || 0).replace('.', ','));
+    if (k.end) rows += row('Vade sonu', fmtDate(k.end)) + row('Vade sonunda', fmtTL(Math.round(_vadeliValue(k, k.end))), 'accent'); rows += row('Bugüne kadar faiz', '+' + fmtTL(Math.round(v - (k.cost || 0))), 'accent'); }
+  return `<div class="kd-hero" style="--kc:${m.c}"><span class="kt-ic"><b>${m.g}</b></span><div class="kd-v">${fmtTL(Math.round(v))}</div><div class="kd-s">${_kuLine(k)}</div></div><div class="cc-effect" style="margin:0 0 14px">${rows}</div>
+    <div class="ku-btns"><button class="btn btn-primary" id="kuDIn" onclick="kutuOpen('${k.id}','in')">Para koy</button><button class="btn btn-ghost" id="kuDOut" onclick="kutuOpen('${k.id}','out')">Para al</button></div>
+    <button class="kd-del" onclick="kutuClose();kutuDelete('${k.id}')">Birikimden kaldır</button><div style="height:8px"></div>`;
 }
 function _savHeroLine() { // Cüzdan kartında Toplam Varlık'ın altına: birikimdeki para (nakit ayrı, birikim ayrı)
   document.querySelectorAll('.sav-line').forEach(e => e.remove()); const t = _savTotal(); if (!(t > 0.5)) return;
@@ -13641,7 +13704,9 @@ function kutuOpen(id, mode, isGoal) {
   const k = isGoal ? data.savingsGoals.find(g => g.id === id) : _kutuAll().find(x => x.id === id); if (!k) return;
   const asset = !isGoal && k.kind !== 'vadeli', have = isGoal ? _goalSaved(k) : _kutuValue(k);
   if (mode === 'out' && !(have > 0.5) && !(asset && k.qty > 0)) { showToast(TOAST_WARN + ' Burada alınacak para yok'); return; }
-  _kutuSheetEnsure(); _kuS = { id, mode, isGoal: !!isGoal, asset, tlTouched: false };
+  _kutuSheetEnsure();
+  if (mode === 'detail') { _kuS = null; document.getElementById('kutuTitle').textContent = k.name; document.getElementById('kutuBody').innerHTML = _kutuDetailHTML(k); document.getElementById('kutuOverlay').classList.add('show'); document.getElementById('kutuSheet').classList.add('show'); document.body.style.overflow = 'hidden'; if (asset) pxRefresh(false, true); return; }
+  _kuS = { id, mode, isGoal: !!isGoal, asset, tlTouched: false };
   document.getElementById('kutuTitle').textContent = k.name + ' · ' + (mode === 'in' ? 'Para koy' : 'Para al');
   const u = asset ? _kutuUnit(k) : ''; let h = `<div class="cc-effect" style="margin-top:0;margin-bottom:12px"><div class="cc-eff-row"><span>Şu an</span><b>${fmtTL(Math.round(have))}${asset ? ' · ' + _kuQ(k.qty) + ' ' + u : ''}</b></div>${asset ? '<div class="cc-eff-row"><span>Bugünkü fiyat</span><b id="kuPxNow"></b></div>' : ''}</div>`;
   if (asset) h += `<div class="form-group"><label class="form-label" style="display:flex;justify-content:space-between"><span>${mode === 'in' ? 'Kaç ' + u + ' aldın?' : 'Kaç ' + u + ' sattın?'}</span>${mode === 'out' ? '<span style="color:var(--accent);cursor:pointer;text-transform:none;letter-spacing:0" onclick="_kutuAllOut()">Hepsi</span>' : ''}</label><input type="text" id="kuSQty" class="form-input" placeholder="0" inputmode="decimal" oninput="_kutuSheetQty()"></div>`;
