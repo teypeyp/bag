@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V103.18: Kredi kartı kartı daha anlaşılır (dört tema). Büyük rakam artık Güncel Borç (eskiden Güncel Dönem Harcaması); altında ne yapılacağını söyleyen tek cümle; ekstre kutusunda "Öde ›"; kutuda Bu dönem harcama, Önceki ekstreden devreden, Kesimde tahmini faiz, Bu ay ödeme planı satırları ve "Kaç ayda biter? Hesapla ›". Ayrı kırmızı "Devreden borç" kutusu ve "Asgari ödeme" satırı kalktı (bilgi cümlede ve ekstre kutusunda). -->
 <!-- V103.17: İşlemi Düzenle sayfasında cüzdan ve ödeme yöntemi (Nakit / Banka, kart) seçilebiliyor; Gider sayfasındaki aynı düğmeler. "Kart faizi" işleminin tutarı artık düzenlenebiliyor (V103.14'te "kesilmiş ekstre" uyarısına takılıyordu). -->
 <!-- V103.16: Karşılaştır'da 'kalem kalem' bölümü dört temada aynı sistemle çalışıyor (Siluet'teki gibi): her kalem ayrı kart, içinde 6 aylık dolgulu çizgi; karşılaştırılan iki ay vurgulu, rakam noktasının yanında, bu ay kesik çizgi, gelmemiş aylar soluk. Klasik'te kategori renginde çizgi + simge, Poster'de kalın çizgi + kare işaret + çıkartma, Gece'de ince çizgi + ters etiket. Hesap aynı (_cmpMonth, _slArea). Siluet değişmedi. -->
 <!-- V103.15: Karta "Aylık Ödeme Planı". Yazılan tutar (ör. 10.000₺) bu ay Kalan’dan ve günlük limitten baştan ayrılır; ödeyince Kalan değişmez (rozet: "Kart ödemesi"). Kartta "Bu ay ödeme planı" satırı, ödeme sayfası plan tutarıyla açılır, Kartı Kapat hesabındaki tutar tek dokunuşla plan yapılır. Bu ayın asgarisi ödenmiş olarak girilen kartta plan gelecek ay başlar. -->
@@ -2236,6 +2237,11 @@ input[type=range].sc-range:active::-webkit-slider-thumb {
 .cc-ext-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0 4px;border-top:1px solid var(--border);margin-top:4px}
 .cc-ext-total span{font-size:12px;font-weight:700;color:var(--muted)}
 .cc-ext-total b{font-size:17px;font-weight:900;letter-spacing:-.5px}
+.cc-say{font-size:12px;font-weight:600;color:var(--muted);line-height:1.5;margin-top:11px}.cc-say b{color:var(--text);font-weight:800;white-space:nowrap}
+.cc-st-amt small{display:block;text-align:right;font-size:10px;font-weight:800;color:var(--muted);margin-top:2px}
+.cc-minrow.nt b{color:var(--text)}.cc-minrow.cc-go{border-top:1px solid var(--border);margin-top:4px;padding-top:9px;cursor:pointer}.cc-minrow.cc-go span{color:var(--text)}.cc-minrow.cc-go b{color:var(--accent)}
+.cc-xr.cc-xr.nt b{color:var(--text)}.cc-xr.cc-xgo{cursor:pointer}.cc-xr.cc-xr.cc-xgo b{color:var(--accent)}.cc-xr.cc-xgo span{color:var(--text)}
+html[data-skin="poster"] .cc-say{margin:12px 4px 2px;font-weight:700}@media (max-width:360px){html[data-skin="poster"] .po-cc{aspect-ratio:auto}html[data-skin="poster"] .po-cc .po-cc-l{margin-top:14px}html[data-skin="poster"] .po-cc .po-stamp{position:static;align-self:flex-start;margin-top:12px;transform:rotate(-3deg)}}html[data-skin="siluet"] .cc-say{margin:12px 2px 4px}html[data-skin="gece"] .cc-say{margin:12px 0 2px;font-size:15px;font-weight:400}html[data-skin="gece"] .gcx-ks + .gcx-kr.cc-xr{margin-top:14px}
 .cc-xbox{margin-top:8px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 13px}
 .cc-minrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:11px;font-weight:700;color:var(--muted)}
 .cc-minrow b{color:var(--warning);font-weight:800;white-space:nowrap}.cc-minrow.ok b{color:var(--accent)}
@@ -7545,7 +7551,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.17 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.18 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -11745,59 +11751,70 @@ function renderCardList() {
     const nextCut = _cardNextCut(c);
     const cutDays = Math.max(0, Math.round((new Date(nextCut + 'T00:00:00') - new Date(todayStr + 'T00:00:00')) / 86400000));
     let pill = 'Kesime ' + cutDays + ' gün', pillCls = '';
-    let stBox = '', _dueTxt = ''; const _mr = _cardMinRow(c, t), _fr = _cardFzRow(c, t), _pr = _cardPlanRow(c); // V103.14 · V103.15
-    const _xr = cls => (_mr ? `<div class="${cls} cc-xr${_mr.paid ? ' ok' : ''}"><span class="gcm">${_mr.l}</span><b>${_mr.v}</b></div>` : '') + (_fr ? `<div class="${cls} cc-xr"><span class="gcm">${_fr.l}</span><b>${_fr.v}</b></div>` : '') + (_pr ? `<div class="${cls} cc-xr${_pr.paid ? ' ok' : ''}"><span class="gcm">${_pr.l}</span><b>${_pr.v}</b></div>` : '');
+    let stBox = '', _dueTxt = '', _say = '', _minTxt = ''; const _mr = _cardMinRow(c, t), _fr = _cardFzRow(c, t), _pr = _cardPlanRow(c); // V103.14 · V103.15
+    const _go = t.debt > 0.5; // V103.18: kutu satırları (dönem harcama, devreden, faiz, plan) + "Kaç ayda biter?"
+    const _xr = cls => _R.map(r => `<div class="${cls} cc-xr${r.paid ? ' ok' : ''}${r.n ? ' nt' : ''}"><span class="gcm">${r.l}</span><b>${r.v}</b></div>`).join('') + (_go ? `<div class="${cls} cc-xr cc-xgo" onclick="event.stopPropagation();_cardOpenClose('${c.id}')"><span class="gcm">Kaç ayda biter?</span><b>Hesapla ›</b></div>` : '');
     if (t.toPay > 0) {
       const dueStr = _dueDateStr(c);
       const dueDays = Math.round((new Date(dueStr + 'T00:00:00') - new Date(todayStr + 'T00:00:00')) / 86400000);
       const dueTxt = dueDays < 0 ? 'Son ödeme geçti!' : dueDays === 0 ? 'Son gün bugün!' : fmtDate(dueStr) + ' · ' + dueDays + ' gün kaldı'; _dueTxt = dueTxt;
       if (dueDays < 0) { pill = 'Ödeme gecikti'; pillCls = ' due-late'; }
       else if (dueDays <= 3) { pill = 'Son ödeme: ' + (dueDays === 0 ? 'bugün' : dueDays + ' gün'); pillCls = ' due-warn'; }
+      _minTxt = _mr && _mr.paid ? 'Asgari ödendi · son ödeme ' + fmtDate(dueStr) : dueTxt;
       stBox = '<div class="cc-statement" onclick="event.stopPropagation();openCardPay(\'' + c.id + '\')">' +
-        '<div class="cc-st-left">Ödenecek ekstre<small>' + dueTxt + '</small></div>' +
-        '<div class="cc-st-amt">' + fmtTL(Math.round(t.toPay)) + '</div></div>';
-      if ((c.carried || 0) > 0) stBox += '<div class="cc-carried"><span>Devreden borç (önceki ekstreden)</span><b>' + fmtTL(Math.round(c.carried)) + '</b></div>';
-      if (_mr || _fr || _pr) stBox += '<div class="cc-xbox">' + [_mr, _fr, _pr].filter(Boolean).map(r => '<div class="cc-minrow' + (r.paid ? ' ok' : '') + '"><span>' + r.l + '</span><b>' + r.v + '</b></div>').join('') + '</div>'; // V103.15: üç satır tek kutuda
+        '<div class="cc-st-left">Ödenecek ekstre<small>' + _minTxt + '</small></div>' +
+        '<div class="cc-st-amt">' + fmtTL(Math.round(t.toPay)) + '<small>Öde ›</small></div></div>';
+      _say = dueDays < 0 ? 'Son ödeme geçti. Bugün ödersen faiz büyümez.'
+        : _mr && !_mr.paid ? 'Son ödeme ' + fmtDate(dueStr) + ': en az <b>' + _mr.v + '</b> öde.' + (_pr && !_pr.paid ? ' Planın <b>' + _pr.v + '</b>.' : '')
+        : _pr && !_pr.paid ? 'Asgari tamam. Planına göre <b>' + _pr.v + '</b> daha ödeyeceksin.'
+        : 'Bu ayın ödemesi tamam.' + (_fr ? ' ' + fmtDate(nextCut) + ' kesiminde yaklaşık <b>' + _fr.v + '</b> faiz eklenecek.' : '');
     } else {
       stBox = '<div class="cc-statement paid"><div class="cc-st-left">Ödenecek ekstre yok<small>Sonraki kesim: ' + fmtDate(nextCut) + '</small></div><div class="cc-st-amt">✓</div></div>';
+      _say = t.debt > 0.5 ? 'Bu dönemin harcaması ' + fmtDate(nextCut) + ' kesiminde ekstreye dönecek.' : '';
     }
+    const _R = [{ l: 'Bu dönem harcama', v: fmtTL(Math.round(t.current)), n: 1 }];
+    if ((c.carried || 0) > 0 && t.toPay > 0) _R.push({ l: 'Önceki ekstreden devreden', v: fmtTL(Math.round(c.carried)), n: 1 });
+    if (_fr) _R.push(_fr); if (_pr) _R.push(_pr);
+    stBox += '<div class="cc-xbox">' + _R.map(r => '<div class="cc-minrow' + (r.paid ? ' ok' : '') + (r.n ? ' nt' : '') + '"><span>' + r.l + '</span><b>' + r.v + '</b></div>').join('') +
+      (_go ? '<div class="cc-minrow cc-go" onclick="event.stopPropagation();_cardOpenClose(\'' + c.id + '\')"><span>Kaç ayda biter?</span><b>Hesapla ›</b></div>' : '') + '</div>';
+    const _sayH = _say ? '<div class="cc-say">' + _say + '</div>' : '';
     if (_isPo()) { // V103.11: Poster · kart gerçek kart biçiminde (Asgari Tuzağı dersindeki gibi), üstünde damga; altında ekstre satırı
       const car = (c.carried || 0) > 0 && t.toPay > 0 ? `<div class="po-car"><span>Devreden borç (önceki ekstreden)</span><b>${fmtTL(Math.round(c.carried))}</b></div>` : '';
       return `<div class="po-ccw" onclick="openCardExt('${c.id}')"><div class="po-cc"><div class="po-cc-top"><b>${esc(c.name)}</b><span class="po-cc-pill${pillCls}">${pill}</span></div>` +
-        `<div class="po-cc-l">Güncel dönem harcaması</div><div class="po-cc-big">${fmtTL(Math.round(t.current))}</div>` +
+        `<div class="po-cc-l">Güncel borç</div><div class="po-cc-big">${fmtTL(Math.round(t.debt))}</div>` +
         `<div class="po-cc-bar${pct > 80 ? ' hi' : pct > 55 ? ' mid' : ''}"><i style="width:${pct}%"></i></div><div class="po-cc-lim"><span>Limit ${fmtTL(c.limit)} · Kullanılabilir ${fmtTL(Math.max(0, Math.round(c.limit - t.used)))}</span><b>%${Math.round(pct)}</b></div>` +
-        `<span class="po-stamp${t.toPay > 0 ? ' r' : ''}">${t.toPay > 0 ? 'ekstre ' + fmtTL(Math.round(t.toPay)) : 'ekstre yok'}</span></div>` +
-        (t.toPay > 0 ? `<div class="po-st" onclick="event.stopPropagation();openCardPay('${c.id}')"><div class="po-t"><b>Ödenecek ekstre</b><span>${_dueTxt}</span></div><span class="po-pill y">Öde</span></div>` + car + _xr('po-car')
-          : `<div class="po-st"><div class="po-t"><b>Ödenecek ekstre yok</b><span>Sonraki kesim: ${fmtDate(nextCut)} · her ayın ${c.cutDay}’i</span></div></div>`) +
+        `<span class="po-stamp${t.toPay > 0 && !(_mr && _mr.paid) ? ' r' : ''}">${t.toPay > 0 ? (Math.abs(t.toPay - t.debt) > 0.5 ? 'ekstre ' + fmtTL(Math.round(t.toPay)) : _mr && _mr.paid ? 'asgari ödendi' : 'ödeme bekliyor') : 'ekstre yok'}</span></div>` + _sayH +
+        (t.toPay > 0 ? `<div class="po-st" onclick="event.stopPropagation();openCardPay('${c.id}')"><div class="po-t"><b>Ödenecek ekstre</b><span>${_minTxt}</span></div><span class="po-pill y">Öde</span></div>`
+          : `<div class="po-st"><div class="po-t"><b>Ödenecek ekstre yok</b><span>Sonraki kesim: ${fmtDate(nextCut)} · her ayın ${c.cutDay}’i</span></div></div>`) + _xr('po-car') +
         `<div class="po-acts"><button onclick="event.stopPropagation();openCardEdit('${c.id}')">Düzenle</button><button class="neg" onclick="event.stopPropagation();deleteCard('${c.id}')">Sil</button></div></div>`;
     }
     if (_isGc()) { // V103.13: Gece · kart çerçeveli kutu: mono ad + kesim, serif büyük dönem harcaması, ince limit çizgisi, ekstre satırı
       const car = (c.carried || 0) > 0 && t.toPay > 0 ? `<div class="gcx-kr"><span class="gcm">Devreden borç</span><b>${fmtTL(Math.round(c.carried))}</b></div>` : '';
       return `<div class="gcx-card" onclick="openCardExt('${c.id}')"><div class="gcx-kh"><span class="gcm">${esc(c.name)} · kesim ${c.cutDay}’i</span><span class="gcx-${pillCls ? 'inv' : 'fr'} gcm">${pill}</span></div>` +
-        `<div class="gcx-kl gcm">Güncel dönem harcaması</div><div class="gcx-kb">${fmtTL(Math.round(t.current))}</div>${_gcxBar(pct)}` +
-        `<div class="gcx-kr"><span class="gcm">Limit ${fmtTL(c.limit)} · kullanılabilir ${fmtTL(Math.max(0, Math.round(c.limit - t.used)))}</span><b class="gcm">%${Math.round(pct)}</b></div>` +
-        (t.toPay > 0 ? `<div class="gcx-ks" onclick="event.stopPropagation();openCardPay('${c.id}')"><div><b>Ödenecek ekstre ${fmtTL(Math.round(t.toPay))}</b><span>${_dueTxt}</span></div><span class="gcx-inv gcm">Öde</span></div>` + car + _xr('gcx-kr')
-          : `<div class="gcx-ks"><div><b>Ödenecek ekstre yok.</b><span>Sonraki kesim ${fmtDate(nextCut)}</span></div><span class="gcx-fr gcm">✓</span></div>`) +
+        `<div class="gcx-kl gcm">Güncel borç</div><div class="gcx-kb">${fmtTL(Math.round(t.debt))}</div>${_gcxBar(pct)}` +
+        `<div class="gcx-kr"><span class="gcm">Limit ${fmtTL(c.limit)} · kullanılabilir ${fmtTL(Math.max(0, Math.round(c.limit - t.used)))}</span><b class="gcm">%${Math.round(pct)}</b></div>` + _sayH +
+        (t.toPay > 0 ? `<div class="gcx-ks" onclick="event.stopPropagation();openCardPay('${c.id}')"><div><b>Ödenecek ekstre ${fmtTL(Math.round(t.toPay))}</b><span>${_minTxt}</span></div><span class="gcx-inv gcm">Öde</span></div>`
+          : `<div class="gcx-ks"><div><b>Ödenecek ekstre yok.</b><span>Sonraki kesim ${fmtDate(nextCut)}</span></div><span class="gcx-fr gcm">✓</span></div>`) + _xr('gcx-kr') +
         `<div class="gcx-ka"><button class="gcm" onclick="event.stopPropagation();openCardEdit('${c.id}')">Düzenle</button><button class="gcm neg" onclick="event.stopPropagation();deleteCard('${c.id}')">Sil</button></div></div>`;
     }
     if (_isSl()) { // V103.7: Siluet · kart = ad + kesim hapı, büyük dönem harcaması, 20 kapsüllük limit şeridi, ekstre işaret satırı
       const on = Math.round(pct / 5), car = (c.carried || 0) > 0 && t.toPay > 0 ? `<div class="slk-car"><span>Devreden borç (önceki ekstreden)</span><b>${fmtTL(Math.round(c.carried))}</b></div>` : '';
-      const st = t.toPay > 0 ? `<div class="slk-st" onclick="event.stopPropagation();openCardPay('${c.id}')">${_slpCk({})}<div class="slp-t"><b>Ödenecek ekstre</b><span>${_dueTxt}</span></div><div class="slp-a">${fmtTL(Math.round(t.toPay))}</div></div>` + car + _xr('slk-car')
-        : `<div class="slk-st">${_slpCk({ done: true })}<div class="slp-t"><b>Ödenecek ekstre yok</b><span>Sonraki kesim: ${fmtDate(nextCut)}</span></div></div>`;
+      const st = t.toPay > 0 ? `<div class="slk-st" onclick="event.stopPropagation();openCardPay('${c.id}')">${_slpCk({})}<div class="slp-t"><b>Ödenecek ekstre</b><span>${_minTxt}</span></div><div class="slp-a">${fmtTL(Math.round(t.toPay))}</div></div>` + _xr('slk-car')
+        : `<div class="slk-st">${_slpCk({ done: true })}<div class="slp-t"><b>Ödenecek ekstre yok</b><span>Sonraki kesim: ${fmtDate(nextCut)}</span></div></div>` + _xr('slk-car');
       return `<div class="slk" onclick="openCardExt('${c.id}')"><div class="slk-top"><div class="slc-ri">${CC_ICON}</div><div class="slp-t"><b>${esc(c.name)}</b><span>Kesim: her ayın ${c.cutDay}’i</span></div><span class="slk-pill${pillCls}">${pill}</span></div>` +
-        `<div class="slk-lbl">Güncel dönem harcaması</div><div class="slk-big">${fmtTL(Math.round(t.current))}</div>` +
+        `<div class="slk-lbl">Güncel borç</div><div class="slk-big">${fmtTL(Math.round(t.debt))}</div>` +
         `<div class="slk-caps${pct > 80 ? ' hi' : pct > 55 ? ' mid' : ''}">${Array.from({ length: 20 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div>` +
-        `<div class="slk-lim"><span>Limit ${fmtTL(c.limit)} · Kullanılabilir ${fmtTL(Math.max(0, Math.round(c.limit - t.used)))}</span><b>%${Math.round(pct)}</b></div>${st}` +
+        `<div class="slk-lim"><span>Limit ${fmtTL(c.limit)} · Kullanılabilir ${fmtTL(Math.max(0, Math.round(c.limit - t.used)))}</span><b>%${Math.round(pct)}</b></div>${_sayH}${st}` +
         `<div class="slk-act"><button onclick="event.stopPropagation();openCardEdit('${c.id}')">Düzenle</button><button class="neg" onclick="event.stopPropagation();deleteCard('${c.id}')">Sil</button></div></div>`;
     }
     return '<div class="cc-card" onclick="openCardExt(\'' + c.id + '\')">' +
       '<div class="cc-top"><div class="cc-name"><span class="cc-icon">' + CC_ICON.replace('stroke-width', 'stroke="#2DB866" stroke-width') + '</span><div>' + esc(c.name) + '<small>Kesim: her ayın ' + c.cutDay + '’i</small></div></div>' +
       '<span class="cc-cutpill' + pillCls + '">' + pill + '</span></div>' +
-      '<div class="cc-debt-label">Güncel Dönem Harcaması</div>' +
-      '<div class="cc-debt">' + fmtTL(Math.round(t.current)) + '</div>' +
+      '<div class="cc-debt-label">Güncel Borç</div>' +
+      '<div class="cc-debt">' + fmtTL(Math.round(t.debt)) + '</div>' +
       '<div class="cc-limitbar"><div class="cc-limitfill" style="width:' + pct + '%;background:' + grad + '"></div></div>' +
       '<div class="cc-limitrow"><span>Limit ' + fmtTL(c.limit) + ' · Kullanılabilir ' + fmtTL(Math.max(0, Math.round(c.limit - t.used))) + '</span><span>%' + Math.round(pct) + '</span></div>' +
-      stBox +
+      _sayH + stBox +
       '<div class="cc-actions">' +
       '<button class="cc-mini-btn" onclick="event.stopPropagation();openCardEdit(\'' + c.id + '\')">Düzenle</button>' +
       '<button class="cc-mini-btn danger" onclick="event.stopPropagation();deleteCard(\'' + c.id + '\')">Sil</button>' +
@@ -12136,9 +12153,9 @@ function _gcfWizIntro() { // Gece · cüzdan tanıtımı: ters basılı etiket, 
 // V103.14: Kartı Kapat · ayda X ödersen kaç ayda biter, toplam faiz, yalnız asgariyle kıyas. Borç = ödenecek ekstre + dönem içi (gelecek taksitler hariç).
 function _cardCloseBox(c, t) {
   if (!(t.debt > 0.5)) return '';
-  if (!(c.rate > 0)) return '<div class="ccx-ttl">Kartı Kapat</div><div class="cc-effect" style="margin-top:0"><div class="cc-eff-row"><span>Faiz oranını ekle; kaç ayda biteceğini ve ne kadar faiz ödeyeceğini gör.</span></div></div><button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="closeCardExt();openCardEdit(\'' + c.id + '\')">Faiz oranı ekle</button><div style="height:8px"></div>';
+  if (!(c.rate > 0)) return '<div class="ccx-ttl ccx-top">Kartı Kapat</div><div class="cc-effect" style="margin-top:0"><div class="cc-eff-row"><span>Faiz oranını ekle; kaç ayda biteceğini ve ne kadar faiz ödeyeceğini gör.</span></div></div><button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="closeCardExt();openCardEdit(\'' + c.id + '\')">Faiz oranı ekle</button><div style="height:8px"></div>';
   const def = c.planPay > 0 ? c.planPay : Math.max(Math.ceil(t.debt * _cardMinPct(c) / 100), Math.round(c.minDue || 0));
-  return (_isPo() ? '<div style="margin:20px 0 10px"><span class="po-lbl">Kartı kapat</span></div>' : '<div class="ccx-ttl">Kartı Kapat</div>') +
+  return (_isPo() ? '<div class="ccx-top" style="margin:20px 0 10px"><span class="po-lbl">Kartı kapat</span></div>' : '<div class="ccx-ttl ccx-top">Kartı Kapat</div>') +
     '<div class="form-group"><label class="form-label">Ayda ne kadar ödersin?</label><input type="text" id="ccxPay" class="form-input" inputmode="numeric" value="' + _numIn(def) + '" oninput="fmtInput(this);_ccxRender(\'' + c.id + '\')"></div>' +
     '<div class="cc-effect" id="ccxOut" style="margin-top:0"></div>' +
     '<button class="btn btn-ghost btn-full" id="ccxPlanBtn" style="margin-top:10px" onclick="_cardPlanFromCalc(\'' + c.id + '\')"></button>' +
@@ -12158,6 +12175,7 @@ function _ccxRender(id) {
   out.innerHTML = h;
   const pb = document.getElementById('ccxPlanBtn'); if (pb) { const same = c.planPay > 0 && Math.round(pay) === Math.round(c.planPay); pb.style.display = S && !S.stuck && !same ? '' : 'none'; pb.textContent = 'Her ay ' + fmtTL(Math.round(pay)) + ' ödeme planı yap'; }
 }
+function _cardOpenClose(id) { openCardExt(id); setTimeout(() => { const e = document.querySelector('#cardExtBody .ccx-top'); let b = e && e.parentElement; while (b && !(b.scrollHeight > b.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(b).overflowY))) b = b.parentElement; if (e && b) b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - 70; }, 380); } // V103.18: karttan doğrudan Kartı Kapat hesabına
 function closeCardExt() {
   document.getElementById('cardExtOverlay').classList.remove('show');
   document.getElementById('cardExtSheet').classList.remove('show');
