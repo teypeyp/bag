@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V103.16: Karşılaştır'da 'kalem kalem' bölümü dört temada aynı sistemle çalışıyor (Siluet'teki gibi): her kalem ayrı kart, içinde 6 aylık dolgulu çizgi; karşılaştırılan iki ay vurgulu, rakam noktasının yanında, bu ay kesik çizgi, gelmemiş aylar soluk. Klasik'te kategori renginde çizgi + simge, Poster'de kalın çizgi + kare işaret + çıkartma, Gece'de ince çizgi + ters etiket. Hesap aynı (_cmpMonth, _slArea). Siluet değişmedi. -->
+<!-- V103.15: Karta "Aylık Ödeme Planı". Yazılan tutar (ör. 10.000₺) bu ay Kalan’dan ve günlük limitten baştan ayrılır; ödeyince Kalan değişmez (rozet: "Kart ödemesi"). Kartta "Bu ay ödeme planı" satırı, ödeme sayfası plan tutarıyla açılır, Kartı Kapat hesabındaki tutar tek dokunuşla plan yapılır. Bu ayın asgarisi ödenmiş olarak girilen kartta plan gelecek ay başlar. -->
+<!-- V103.14: Kredi kartında faiz ve asgari ödeme. Karta aylık faiz oranı ve asgari oranı (%20/%40) girilir; kesim gününde ödenmemiş borca tahmini faiz (gün gün, vergileriyle) "Kart faizi" işlemi olarak eklenir, tutarı işlemden düzeltilebilir. Kartta asgari ödeme satırı, ödeme sayfasında "Asgari" seçeneği ve kalana binecek tahmini faiz; ekstre sayfasında "Kartı Kapat" hesabı (ayda X ödersen kaç ayda biter, toplam faiz, yalnız asgariyle kıyas). Form alanları bankadaki adlarla: Dönem İçi Harcama, Son Ekstreden Kalan Borç, Kalan Asgari Ödeme. -->
 <!-- V91: Finansal İpuçları — maskotlu ders motoru (5 Kutu · Acil Fon · Borç Kartopu · Asgari Tuzağı) + onboarding ders dili -->
 <!-- V103.13: Gece bütün uygulamada yapısal (Co–Star taslağı): yazı tipi Newsreader + IBM Plex Mono (₺ harfi Merriweather'dan), Cüzdan kartı, Aylık Plan listeleri, günlük limit ve analiz grafiği, Özet, Yıllık, Karşılaştır, VAULT'a Sor, Finansal Analiz + alt sayfalar, formlar, kart/ekstre, kutlamalar, karne, yolculuk, dersler, açılış, Hesap; 40 sayfa tek tek. Mono etiketler artık gerçekten mono, karakter gri filtre yerine siluet. Hesaplar değişmedi. -->
 <!-- V103.12: Poster ve Siluet'te kalan bütün sayfalar (Ekn: 'hepsini ama hepsini yapman lazım'). Uygulamada açılabilen 40 sayfa iki temada tek tek tarandı; Klasik kalanlar temanın diliyle yeniden kuruldu: gider/gelir formu ve tutar ekranı, işlem düzenleme, Tüm İşlemler, ay/tarih seçici, tutar sayfası (ekstra taksit, gelir, değişken ödeme), birikim yatırma, hedef/kategori düzenleme, onay, bildirim, Claude; kart ekstre ve ödeme, cüzdan ekleme sihirbazı, banka ekstresi, istatistik; rozet ve genel kutlamalar, ay kapanış karnesi, sıradaki seviye, Karakter Yolculuğu, Dersler listesi, Siluet açılış; Cüzdan'daki cüzdan kartı, takvim gün kutusu, Siluet 'Paran nereye gidiyor'. Klasik değişmedi. -->
@@ -2119,15 +2122,14 @@ input[type=range].sc-range:active::-webkit-slider-thumb {
 .cmp-band{position:relative;height:8px;background:var(--surface2);border-radius:99px;margin:12px 0 7px}
 .cmp-band i{position:absolute;top:0;height:100%;background:rgba(var(--ink),.18);border-radius:99px}
 .cmp-band b{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;margin-left:-2px}
-.cmp-cat{padding:11px 0;border-bottom:1px solid rgba(var(--ink),.06)}.cmp-cat:last-child{border:0;padding-bottom:0}
 .cmp-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .cmp-cn{font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:7px;min-width:0}.cmp-cn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmp-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.cmp-cc{padding:13px 16px 11px;margin-bottom:8px}.cmp-cc .cmp-ch{margin-bottom:4px}.cmp-cc .cmp-cn{font-size:14px;gap:9px}
+.cmp-ci{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font-style:normal}.cmp-ci svg,.cmp-ci svg :not([stroke="none"]){stroke:currentColor}
+.cmp-ct{min-height:100px}.cmp-ct text{font-family:inherit}
+.cmp-cnv{font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}.cmp-cnv b{color:var(--text);font-weight:800}
 .cmp-chip{font-size:11px;font-weight:900;padding:3px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0}
 .cmp-chip.r{background:rgba(255,69,58,.14);color:#FF6B60}.cmp-chip.g{background:rgba(45,184,102,.14);color:var(--accent)}.cmp-chip.n{background:var(--surface2);color:var(--muted)}
-.cmp-bar{display:flex;align-items:center;gap:8px;margin-top:4px}.cmp-bl{font-size:10px;font-weight:700;color:var(--muted);width:38px;flex-shrink:0}
-.cmp-tr{flex:1;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}.cmp-tr i{display:block;height:100%;border-radius:99px}
-.cmp-bv{font-size:11px;font-weight:800;width:64px;text-align:right;flex-shrink:0;color:var(--text)}
 .cmp-entry{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .cmp-entry span{color:var(--accent)}
 #statsPageOverlay{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:290;display:none;pointer-events:none;transition:background .3s,backdrop-filter .3s;-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px)}
@@ -2233,6 +2235,12 @@ input[type=range].sc-range:active::-webkit-slider-thumb {
 .cc-ext-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0 4px;border-top:1px solid var(--border);margin-top:4px}
 .cc-ext-total span{font-size:12px;font-weight:700;color:var(--muted)}
 .cc-ext-total b{font-size:17px;font-weight:900;letter-spacing:-.5px}
+.cc-xbox{margin-top:8px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 13px}
+.cc-minrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:11px;font-weight:700;color:var(--muted)}
+.cc-minrow b{color:var(--warning);font-weight:800;white-space:nowrap}.cc-minrow.ok b{color:var(--accent)}
+.cc-xr.cc-xr b{color:var(--warning)}.cc-xr.cc-xr.ok b{color:var(--accent)}
+.ccx-ttl{font-size:13px;font-weight:800;margin:18px 0 10px}
+.ccx-note{font-size:11px;color:var(--muted);line-height:1.6;font-weight:500;margin-top:8px}
 .cc-future-note{background:rgba(10,132,255,.05);border:1px solid rgba(10,132,255,.14);border-radius:var(--radius-sm);padding:10px 13px;margin-top:10px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.6}
 .cc-future-note b{color:var(--blue);font-weight:800}
 .cc-effect{margin-top:12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px}
@@ -4427,10 +4435,9 @@ html[data-skin="poster"] #cmpPage{background:#0A0A0D!important}
 .poc-cc{background:var(--po-c);border-radius:16px;padding:12px 14px}
 .poc-cch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.poc-cch b{font-size:15px;font-weight:800;color:var(--text);min-width:0}
 .poc-cch .po-stk{transform:rotate(-3deg);margin:0;font-size:11.5px;padding:5px 10px;max-width:60%}
-.poc-ccb{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:8px;margin-top:6px}
-.poc-ccb span{font-size:11px;font-weight:800;color:var(--muted)}
-.poc-ccb > div{height:12px;border-radius:4px;background:#26262C;overflow:hidden}.poc-ccb i{display:block;height:100%;border-radius:4px}
-.poc-ccb em{font-style:normal;font-size:12.5px;font-weight:900;color:var(--text);white-space:nowrap}
+.poc-cch{justify-content:flex-start}.poc-cch b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.poc-cch .po-stk{white-space:nowrap;max-width:none}
+.poc-cci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;transform:rotate(-5deg)}.poc-cci svg,.poc-cci svg :not([stroke="none"]){stroke:currentColor;stroke-width:2}
+.poc-cct{min-height:112px}.poc-ccn{font-size:13px;font-weight:900;color:var(--text);margin-top:4px}
 html[data-skin="poster"] #cmpPage :is(.cmp-card,.cmp-note){background:var(--po-c)!important;border:none!important;border-radius:18px!important}
 @media (max-width:360px){.poc-h{font-size:21px}.poc-sh h2{font-size:22px}.poc-sh .po-stk{max-width:52%}.poc-csel{font-size:17px}.poc-bars{gap:4px}}
 /* V103.11: Poster · Cüzdan ipucu şeridi: kesik yazı yok (iki satır), simge eğik renkli karede */
@@ -6241,10 +6248,13 @@ html[data-skin="gece"] body:not(#_gcx) .gcb-cmp .gcb-say{font-size:25px;margin:2
 html[data-skin="gece"] body:not(#_gcx) .gcb-cmp .gcb-sh{margin-top:26px}
 html[data-skin="gece"] body:not(#_gcx) .gcb-cmp .gcb-sh h2{font-size:24px}
 html[data-skin="gece"] body:not(#_gcx) .gcb-cc{padding:12px 0;border-bottom:1px solid #262624}
-html[data-skin="gece"] body:not(#_gcx) .gcb-cb{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:8px}
-html[data-skin="gece"] body:not(#_gcx) .gcb-cb > span{font-size:9.5px!important;color:var(--muted)}
-html[data-skin="gece"] body:not(#_gcx) .gcb-cb .gcb-ln{margin-top:0}
-html[data-skin="gece"] body:not(#_gcx) .gcb-cb > em{font-style:normal;font-size:14px;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-skin="gece"] body:not(#_gcx) .gcb-cch{display:flex;align-items:center;gap:10px}
+html[data-skin="gece"] body:not(#_gcx) .gcb-cch > .gcm:not(.gcb-tag){font-size:10.5px!important;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html[data-skin="gece"] body:not(#_gcx) .gcb-cch > s{flex:1;min-width:10px;border-bottom:1px dotted #4A4945;text-decoration:none}
+html[data-skin="gece"] body:not(#_gcx) .gcb-cch > .gcb-tag{flex:none}
+html[data-skin="gece"] body:not(#_gcx) .gcb-cct{min-height:104px;margin-top:6px}
+html[data-skin="gece"] body:not(#_gcx) .gcb-cct text.gcm{letter-spacing:.08em!important}
+html[data-skin="gece"] body:not(#_gcx) .gcb-ccn{font-size:9.5px!important;color:var(--muted);margin-top:4px}
 html[data-skin="gece"] body:not(#_gcx) #cmpPage .cmp-card{background:none!important;border:1px solid #3A3935!important;border-radius:2px!important;margin-top:14px}
 html[data-skin="gece"] body:not(#_gcx) #cmpPage .cmp-band{background:#2E2D2A!important;border-radius:0!important;height:3px!important}
 html[data-skin="gece"] body:not(#_gcx) #cmpPage .cmp-band i{background:#8C8A85!important;border-radius:0!important}
@@ -7534,7 +7544,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.13 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.16 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -7807,17 +7817,41 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Aylık Faiz Oranı (%)</label>
+        <input type="text" id="ccRate" class="form-input" placeholder="3,75" inputmode="decimal" oninput="_ccAddEffect()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Asgari Ödeme Oranı</label>
+        <div class="cc-seg-row">
+          <button type="button" class="cc-seg-btn active" id="ccMin20" onclick="_ccSetMin(20)">%20</button>
+          <button type="button" class="cc-seg-btn" id="ccMin40" onclick="_ccSetMin(40)">%40</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Aylık Ödeme Planı</label>
+      <input type="text" id="ccPlanPay" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_ccAddEffect()">
+      <div class="cc-divider-note" style="margin:6px 0 0">Bu karta her ay ödemeyi düşündüğün tutar. Kalan ve günlük limit bu parayı baştan ayırır. Boş bırakabilirsin.</div>
+    </div>
+    <div class="cc-divider-note" style="margin-top:-4px">Faiz oranı bankanın uygulamasında ekstre ayrıntısında “Alışveriş Faiz Oranı” diye yazar. Boş bırakırsan faiz hesaplanmaz.</div>
+
     <div id="ccStartWrap">
       <div class="cc-divider"><span id="ccStartDivider">Mevcut Durum · Opsiyonel</span></div>
       <div class="cc-divider-note" id="ccStartNote">Kartını bugünkü hâliyle gir. Bu tutarlar geçmişte harcandığı için günlük limite ve istatistiklere <b style="color:var(--text)">girmez</b> — sadece kart borcunu oluşturur.</div>
       <div class="form-group">
-        <label class="form-label" id="ccStartDebtLabel">Güncel Dönem Borcu (kesilmemiş)</label>
+        <label class="form-label" id="ccStartDebtLabel">Dönem İçi Harcama</label>
         <input type="text" id="ccStartDebt" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
         <div id="ccStartDebtHint" style="display:none;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5"></div>
       </div>
       <div class="form-group">
-        <label class="form-label">Ödenmemiş Ekstre</label>
+        <label class="form-label">Son Ekstreden Kalan Borç</label>
         <input type="text" id="ccStartStmt" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kalan Asgari Ödeme</label>
+        <input type="text" id="ccMinLeft" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
       </div>
       <div class="form-group" id="ccCarriedWrap" style="display:none">
         <label class="form-label">Devreden Borç</label>
@@ -7864,6 +7898,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       <label class="form-label">Ne kadar ödeyeceksin?</label>
       <div class="cc-seg-row">
         <button class="cc-seg-btn active" id="cardPayFullBtn" onclick="setCardPayMode('full')">Tamamı</button>
+        <button class="cc-seg-btn" id="cardPayMinBtn" onclick="setCardPayMode('min')" style="display:none">Asgari</button>
         <button class="cc-seg-btn" id="cardPayPartBtn" onclick="setCardPayMode('part')">Kısmi</button>
       </div>
     </div>
@@ -7874,6 +7909,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
     <div class="cc-effect" style="margin-bottom:14px">
       <div class="cc-eff-row"><span>Varlık (bakiye)</span><b style="color:var(--danger)" id="cardPayEffBal">—</b></div>
       <div class="cc-eff-row"><span>Kart borcu</span><b style="color:var(--accent)" id="cardPayEffCard">—</b></div>
+      <div class="cc-eff-row" id="cardPayEffFzRow" style="display:none"><span>Kalana kesimde tahmini faiz</span><b style="color:var(--warning)" id="cardPayEffFz">—</b></div>
       <div class="cc-eff-row"><span>Günlük limit</span><b style="color:var(--muted)">Etkilenmez</b></div>
       <div class="cc-eff-row"><span>Gider istatistikleri</span><b style="color:var(--muted)">Etkilenmez (transfer)</b></div>
     </div>
@@ -9658,7 +9694,7 @@ function calcFreeBudget(mk) {
   let available = (income - recTotal - debtTotal - goalTotal - savTarget) - budgetCharge - debtExtra - goalExtra; // V95.1
   // V94.9: cepteki paradan fazlası harcanabilir gösterilmez. Takip dışı çıkışlar (kart ekstresi ödemesi, geçen aydan devreden açık)
   // hesaptan düşmüş ama bütçeye girmemiş olabilir → kalan para = min(bütçe, bakiye − ödenmemiş sabitler − birikim hedefi − cüzdanlarda kalan)
-  let capGap = 0;
+  let capGap = 0, cardPlan = 0;
   if (isCurrentMonth) {
     const unpaidNow = Math.max(0, (recTotal + debtTotal + goalTotal) - paidFixed);
     let walletLeft = 0; (data.budgets || []).forEach(b => { walletLeft += Math.max(0, (b.amount || 0) - budgetSpent(b)); });
@@ -9667,7 +9703,8 @@ function calcFreeBudget(mk) {
     data.transactions.forEach(t => { if (!t.cardId || t.date > todayStr) return; if (t.type === 'expense' && t.payMethod === 'card') { _cs[t.cardId] = (_cs[t.cardId] || 0) + t.amount; if (monthKey(t.date) === mk) _cm[t.cardId] = (_cm[t.cardId] || 0) + t.amount; } else if (t.type === 'cardpay') _cp[t.cardId] = (_cp[t.cardId] || 0) + t.amount; });
     Object.keys(_cm).forEach(id => { cardUnpaid += Math.min(_cm[id], Math.max(0, (_cs[id] || 0) - (_cp[id] || 0))); }); // ödemeler önce eski harcamaları kapatır
     const capAvail = (calcBalance() - unpaidNow - savTarget - walletLeft) + varSpent - cardUnpaid;
-    if (available > capAvail) { capGap = available - capAvail; available = capAvail; }
+    const _cpl = _cardPlanInfo(mk), _lim = Math.min(available - _cpl.due, capAvail - _cpl.unpaid); cardPlan = _cpl.due; // V103.15: kart aylık ödeme planı baştan ayrılır; ödenince bakiye de plan da aynı kadar azalır, Kalan değişmez
+    if (available > _lim) { capGap = available - _lim; available = _lim; }
   }
   const remaining = available - varSpent;
   const unpaidFixed = Math.max(0, (recTotal + debtTotal + goalTotal) - paidFixed);
@@ -9684,7 +9721,7 @@ function calcFreeBudget(mk) {
   const todayRemaining = daily - todayVarSpent;
   const baseDaily = available > 0 ? available / dim : 0;
 
-  return { debtExtra, goalExtra, capGap, income, expense, savTarget, recTotal, debtTotal, goalTotal, paidFixed, varSpent, available, remaining, unpaidFixed, daysLeft, daily, baseDaily, todayVarSpent, todayRemaining, budgetCharge };
+  return { cardPlan, debtExtra, goalExtra, capGap, income, expense, savTarget, recTotal, debtTotal, goalTotal, paidFixed, varSpent, available, remaining, unpaidFixed, daysLeft, daily, baseDaily, todayVarSpent, todayRemaining, budgetCharge };
 }
 
 // =================== RENDER MONTHLY ===================
@@ -11118,7 +11155,8 @@ function deleteTx(id, pfx) {
   // V69: kart senkronizasyonu
   if (tx.type === 'cardpay' && tx.cardId) {
     const c = cardById(tx.cardId);
-    if (c) c.statement = (c.statement || 0) + tx.amount; // ödeme geri alındı → borç geri gelir
+    if (c) { c.statement = (c.statement || 0) + tx.amount; // ödeme geri alındı → borç geri gelir
+      if (c.minDue != null && tx.date > c.lastCut) c.minDue = Math.min(c.minDue + tx.amount, Math.ceil(((c.carried || 0) + c.statement) * _cardMinPct(c) / 100)); } // V103.14: asgari de geri gelir
   }
   if (tx.payMethod === 'card' && tx.cardId) {
     const c = cardById(tx.cardId);
@@ -11508,6 +11546,7 @@ function _cardStmtAdd(c, delta) { // V101: kesilmiş döneme ait tutar değişim
   if (delta >= 0) { c.statement = (c.statement || 0) + delta; return; }
   let need = -delta; const fromS = Math.min(c.statement || 0, need); c.statement = (c.statement || 0) - fromS; need -= fromS;
   if (need > 0) c.carried = Math.max(0, (c.carried || 0) - need);
+  if (c.minDue > 0) c.minDue = Math.min(c.minDue, Math.ceil(((c.carried || 0) + (c.statement || 0)) * _cardMinPct(c) / 100)); // V103.14: ekstre küçülünce asgari de küçülür
 }
 function _instBoughtInPeriod(c, it, nextCut) { // V101: alışveriş bu dönemde yapıldıysa ilk taksit zaten işlem olarak yazılı
   if (it.from) return it.from > c.lastCut && it.from <= nextCut;
@@ -11523,6 +11562,72 @@ function _cardInstPlan() { // V101.1: kart taksitleri — kaç ay sonra başlıy
       if (!it.isStart && it.left === it.total - 1) { const bd = _instBuyDate(c, it); if (bd && bd > nc) { let k = 0, cut = nc; while (cut < bd && k < 48) { cut = _nextCutDateStr(cut, c.cutDay); k++; } skip = k + 1; } } // V102: ileri tarihli alışveriş
       out.push({ card: c.name, name: it.name || 'Taksit', per: it.per, left: it.left, off: base + skip }); }); });
   return out;
+}
+// V103.14: kart faizi ve asgari ödeme. Faiz = günlük bakiye × aylık oran / 30, üstüne vergiler (KKDF %15 + BSMV %15). Tahmindir; banka birkaç lira farklı kesebilir.
+const CARD_FZ_TAX = 0.30;
+let _ccMinPct = 20;
+function _ccSetMin(p) { _ccMinPct = p === 40 ? 40 : 20; const a = document.getElementById('ccMin20'), b = document.getElementById('ccMin40'); if (a) a.classList.toggle('active', _ccMinPct === 20); if (b) b.classList.toggle('active', _ccMinPct === 40); }
+function _ccRateIn() { const v = parseFloat(String(document.getElementById('ccRate').value || '').replace('%', '').replace(',', '.')); return v > 0 && v < 20 ? Math.round(v * 100) / 100 : 0; }
+function _cardRateTxt(c) { return '%' + String(c.rate).replace('.', ','); }
+function _cardMinPct(c) { return c.minPct === 40 ? 40 : 20; }
+function _cardInterestEst(c, toDate, payNow) { // kesilmiş ekstreden kalan borca, toDate kesimine kadar binecek tahmini faiz (tam lira)
+  const r = +c.rate || 0; if (!(r > 0)) return 0;
+  let bal = (c.carried || 0) + (c.statement || 0);
+  const pays = data.transactions.filter(t => t.type === 'cardpay' && t.cardId === c.id && t.date > c.lastCut && t.date <= toDate).map(t => ({ d: t.date, a: t.amount }));
+  if (payNow > 0) { const a = Math.min(payNow, bal); pays.push({ d: today(), a }); bal -= a; }
+  if (bal <= 0.5) return 0; // tamamı ödendiyse faiz yok
+  const day = s => Math.round((new Date(s + 'T00:00:00') - new Date(c.lastCut + 'T00:00:00')) / 86400000);
+  const N = Math.max(1, day(toDate));
+  let sum = bal * N;
+  pays.forEach(p => { sum += p.a * Math.min(N, Math.max(0, day(p.d))); }); // ödenen kısım ödeme gününe kadar faiz işletir
+  return Math.round(sum / 30 * r / 100 * (1 + CARD_FZ_TAX));
+}
+function _cardPayoffSim(D, ratePct, pay, minPct) { // pay verilmezse yalnız asgari ödenir
+  const r = ratePct / 100 * (1 + CARD_FZ_TAX); let bal = D, m = 0, fz = 0;
+  while (bal > 0.5 && m < 600) {
+    const i = bal * r; let p = pay != null ? pay : Math.max(Math.ceil((bal + i) * minPct / 100), Math.min(bal + i, 500));
+    if (pay != null && p <= i + 0.5) return { stuck: true };
+    m++; fz += i; bal += i; bal -= Math.min(p, bal);
+  }
+  return { months: m, interest: Math.round(fz), stuck: m >= 600 };
+}
+function _cardMonthsLater(n) { const d = new Date(today() + 'T00:00:00'); return new Date(d.getFullYear(), d.getMonth() + n, 1).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }); }
+function _cardMinRow(c, t) { // kart listesindeki asgari satırı için metin; yoksa null
+  if (!(t.toPay > 0) || c.minDue == null) return null;
+  return c.minDue > 0.5 ? { l: 'Asgari ödeme', v: fmtTL(Math.round(Math.min(c.minDue, t.toPay))), paid: false } : { l: 'Asgari ödeme', v: 'ödendi', paid: true };
+}
+function _cardFzRow(c, t) { // kesimde binecek tahmini faiz; yoksa null
+  if (!(t.toPay > 0.5)) return null; const f = _cardInterestEst(c, _cardNextCut(c)); return f > 0 ? { l: 'Kesimde tahmini faiz', v: fmtTL(f) } : null;
+}
+// V103.15: kart aylık ödeme planı. Plan tutarı bu ay Kalan’dan baştan ayrılır (calcFreeBudget); ödenince Kalan değişmez.
+// Bu ay kartla yapılıp ekstreye girmiş harcama (faiz dahil) zaten Kalan’dan düştüğü için plana sayılmaz.
+function _cardPlanOne(c, mk) {
+  const pp = +c.planPay || 0; if (!(pp > 0)) return { due: 0, unpaid: 0, paid: 0, wait: false };
+  if (c.planFrom && c.planFrom > mk) return { due: 0, unpaid: 0, paid: 0, wait: true };
+  const td = today(); let paid = 0, cmCut = 0;
+  data.transactions.forEach(t => { if (t.cardId !== c.id || monthKey(t.date) !== mk || t.date > td) return; if (t.type === 'cardpay') paid += t.amount; else if (t.type === 'expense' && t.payMethod === 'card' && t.date <= c.lastCut) cmCut += t.amount; });
+  const base = Math.max(0, (c.statement || 0) + (c.carried || 0) + paid - cmCut), due = Math.min(pp, base);
+  return { due, unpaid: Math.max(0, due - paid), paid, wait: false };
+}
+function _cardPlanInfo(mk) { let due = 0, unpaid = 0; (data.cards || []).forEach(c => { const p = _cardPlanOne(c, mk); due += p.due; unpaid += p.unpaid; }); return { due, unpaid }; }
+function _cardSetPlan(c, amt) { // plan ilk kez kurulurken bu ekstrenin ödemesi yapılmışsa (kalan asgari 0, bu ay uygulamada ödeme yok) plan gelecek ay başlar
+  amt = Math.max(0, Math.round(amt || 0)); const was = +c.planPay || 0;
+  if (!amt) { delete c.planPay; delete c.planFrom; return; }
+  c.planPay = amt; if (was > 0) return;
+  const mk = monthKey(), paidM = data.transactions.some(t => t.type === 'cardpay' && t.cardId === c.id && monthKey(t.date) === mk);
+  if (((c.statement || 0) + (c.carried || 0)) > 0.5 && !(c.minDue > 0.5) && !paidM) { const d = new Date(today() + 'T00:00:00'); c.planFrom = monthKey(localDateStr(new Date(d.getFullYear(), d.getMonth() + 1, 1))); } else delete c.planFrom;
+}
+function _cardPlanRow(c) { // kart listesindeki plan satırı; yoksa null
+  if (!(c.planPay > 0)) return null; const p = _cardPlanOne(c, monthKey());
+  if (p.wait) return { l: 'Aylık ödeme planı ' + fmtTL(c.planPay), v: 'gelecek ay başlar', paid: true };
+  if (!(p.due > 0.5)) return null;
+  return p.unpaid > 0.5 ? { l: 'Bu ay ödeme planı', v: fmtTL(Math.round(p.unpaid)), paid: false } : { l: 'Bu ay ödeme planı', v: 'ödendi', paid: true };
+}
+function _ccPlanEff() { const v = parseNum((document.getElementById('ccPlanPay') || {}).value) || 0; return v > 0 ? '<div class="cc-eff-row"><span>Aylık ödeme planı</span><b style="color:var(--warning)">Her ay ' + fmtTL(v) + ' Kalan’dan ayrılır</b></div>' : ''; }
+function _cardPlanFromCalc(id) { // Kartı Kapat hesabındaki tutarı aylık plan yap
+  const c = cardById(id), v = parseNum((document.getElementById('ccxPay') || {}).value) || 0; if (!c || !(v > 0)) return;
+  const fb0 = calcFreeBudget(currentMonth); _cardSetPlan(c, v); save(); renderAll(); const fb1 = calcFreeBudget(currentMonth);
+  closeCardExt(); showToast(TOAST_OK + ' Aylık ödeme planı ' + fmtTL(c.planPay) + (c.planFrom ? ' — gelecek ay başlar' : Math.round(fb0.remaining) !== Math.round(fb1.remaining) ? ' — Kalan ' + fmtTL(Math.round(fb0.remaining)) + ' → ' + fmtTL(Math.round(fb1.remaining)) : ''));
 }
 function _cardDebtInfo() { // V101.1: ödenecek ekstre + güncel dönem
   let toPay = 0, current = 0, due = null; (data.cards || []).forEach(c => { const t = calcCardTotals(c); toPay += t.toPay; current += t.current; if (t.toPay > 0.5) { const d = _dueDateStr(c); if (!due || d < due) due = d; } });
@@ -11544,7 +11649,7 @@ function totalCardsDebt() {
 function processCardCycles() {
   if (!Array.isArray(data.cards) || !data.cards.length) return;
   const todayStr = today();
-  let changed = false;
+  let changed = false; const _fzNote = [];
   data.cards.forEach(c => {
     let guard = 0;
     while (guard++ < 48) {
@@ -11564,6 +11669,8 @@ function processCardCycles() {
         }
         it.left--;
       });
+      const _fz = _cardInterestEst(c, nextCut); // V103.14: ödenmemiş ekstreye faiz; aşağıdaki dönem toplamına girer
+      if (_fz > 0) { data.transactions.push({ id: uid(), type: 'expense', desc: 'Kart faizi', amount: _fz, date: nextCut, category: 'diger', payMethod: 'card', cardId: c.id, isCardInterest: true, ts: Date.now() }); _fzNote.push(c.name + ': ' + fmtTL(_fz)); }
       // Dönem harcaması → yeni ekstre; ödenmemiş eski ekstre devredene taşınır
       const periodTx = data.transactions
         .filter(t => t.cardId === c.id && t.payMethod === 'card' && t.date > c.lastCut && t.date <= nextCut)
@@ -11571,12 +11678,14 @@ function processCardCycles() {
       c.carried = (c.carried || 0) + (c.statement || 0);
       c.statement = (c.startDebt || 0) + periodTx + startInstSum;
       c.startDebt = 0;
+      c.minDue = Math.ceil((c.carried + c.statement) * _cardMinPct(c) / 100); // V103.14: yeni ekstrenin asgarisi
       c.lastCut = nextCut; delete c.nextCutFix;
       changed = true;
     }
     c.installments = (c.installments || []).filter(it => it.left > 0);
   });
   if (changed) save();
+  if (_fzNote.length) setTimeout(() => { try { showToast(TOAST_WARN + ' Kesimde tahmini faiz eklendi · ' + _fzNote.join(', ') + ' — banka farklı kestiyse işlemden düzelt'); } catch (e) {} }, 900);
 }
 
 // ── Kart listesi (Sabit tab) ──
@@ -11602,7 +11711,8 @@ function renderCardList() {
     const nextCut = _cardNextCut(c);
     const cutDays = Math.max(0, Math.round((new Date(nextCut + 'T00:00:00') - new Date(todayStr + 'T00:00:00')) / 86400000));
     let pill = 'Kesime ' + cutDays + ' gün', pillCls = '';
-    let stBox = '', _dueTxt = '';
+    let stBox = '', _dueTxt = ''; const _mr = _cardMinRow(c, t), _fr = _cardFzRow(c, t), _pr = _cardPlanRow(c); // V103.14 · V103.15
+    const _xr = cls => (_mr ? `<div class="${cls} cc-xr${_mr.paid ? ' ok' : ''}"><span class="gcm">${_mr.l}</span><b>${_mr.v}</b></div>` : '') + (_fr ? `<div class="${cls} cc-xr"><span class="gcm">${_fr.l}</span><b>${_fr.v}</b></div>` : '') + (_pr ? `<div class="${cls} cc-xr${_pr.paid ? ' ok' : ''}"><span class="gcm">${_pr.l}</span><b>${_pr.v}</b></div>` : '');
     if (t.toPay > 0) {
       const dueStr = _dueDateStr(c);
       const dueDays = Math.round((new Date(dueStr + 'T00:00:00') - new Date(todayStr + 'T00:00:00')) / 86400000);
@@ -11613,6 +11723,7 @@ function renderCardList() {
         '<div class="cc-st-left">Ödenecek ekstre<small>' + dueTxt + '</small></div>' +
         '<div class="cc-st-amt">' + fmtTL(Math.round(t.toPay)) + '</div></div>';
       if ((c.carried || 0) > 0) stBox += '<div class="cc-carried"><span>Devreden borç (önceki ekstreden)</span><b>' + fmtTL(Math.round(c.carried)) + '</b></div>';
+      if (_mr || _fr || _pr) stBox += '<div class="cc-xbox">' + [_mr, _fr, _pr].filter(Boolean).map(r => '<div class="cc-minrow' + (r.paid ? ' ok' : '') + '"><span>' + r.l + '</span><b>' + r.v + '</b></div>').join('') + '</div>'; // V103.15: üç satır tek kutuda
     } else {
       stBox = '<div class="cc-statement paid"><div class="cc-st-left">Ödenecek ekstre yok<small>Sonraki kesim: ' + fmtDate(nextCut) + '</small></div><div class="cc-st-amt">✓</div></div>';
     }
@@ -11622,7 +11733,7 @@ function renderCardList() {
         `<div class="po-cc-l">Güncel dönem harcaması</div><div class="po-cc-big">${fmtTL(Math.round(t.current))}</div>` +
         `<div class="po-cc-bar${pct > 80 ? ' hi' : pct > 55 ? ' mid' : ''}"><i style="width:${pct}%"></i></div><div class="po-cc-lim"><span>Limit ${fmtTL(c.limit)} · Kullanılabilir ${fmtTL(Math.max(0, Math.round(c.limit - t.used)))}</span><b>%${Math.round(pct)}</b></div>` +
         `<span class="po-stamp${t.toPay > 0 ? ' r' : ''}">${t.toPay > 0 ? 'ekstre ' + fmtTL(Math.round(t.toPay)) : 'ekstre yok'}</span></div>` +
-        (t.toPay > 0 ? `<div class="po-st" onclick="event.stopPropagation();openCardPay('${c.id}')"><div class="po-t"><b>Ödenecek ekstre</b><span>${_dueTxt}</span></div><span class="po-pill y">Öde</span></div>` + car
+        (t.toPay > 0 ? `<div class="po-st" onclick="event.stopPropagation();openCardPay('${c.id}')"><div class="po-t"><b>Ödenecek ekstre</b><span>${_dueTxt}</span></div><span class="po-pill y">Öde</span></div>` + car + _xr('po-car')
           : `<div class="po-st"><div class="po-t"><b>Ödenecek ekstre yok</b><span>Sonraki kesim: ${fmtDate(nextCut)} · her ayın ${c.cutDay}’i</span></div></div>`) +
         `<div class="po-acts"><button onclick="event.stopPropagation();openCardEdit('${c.id}')">Düzenle</button><button class="neg" onclick="event.stopPropagation();deleteCard('${c.id}')">Sil</button></div></div>`;
     }
@@ -11631,13 +11742,13 @@ function renderCardList() {
       return `<div class="gcx-card" onclick="openCardExt('${c.id}')"><div class="gcx-kh"><span class="gcm">${esc(c.name)} · kesim ${c.cutDay}’i</span><span class="gcx-${pillCls ? 'inv' : 'fr'} gcm">${pill}</span></div>` +
         `<div class="gcx-kl gcm">Güncel dönem harcaması</div><div class="gcx-kb">${fmtTL(Math.round(t.current))}</div>${_gcxBar(pct)}` +
         `<div class="gcx-kr"><span class="gcm">Limit ${fmtTL(c.limit)} · kullanılabilir ${fmtTL(Math.max(0, Math.round(c.limit - t.used)))}</span><b class="gcm">%${Math.round(pct)}</b></div>` +
-        (t.toPay > 0 ? `<div class="gcx-ks" onclick="event.stopPropagation();openCardPay('${c.id}')"><div><b>Ödenecek ekstre ${fmtTL(Math.round(t.toPay))}</b><span>${_dueTxt}</span></div><span class="gcx-inv gcm">Öde</span></div>` + car
+        (t.toPay > 0 ? `<div class="gcx-ks" onclick="event.stopPropagation();openCardPay('${c.id}')"><div><b>Ödenecek ekstre ${fmtTL(Math.round(t.toPay))}</b><span>${_dueTxt}</span></div><span class="gcx-inv gcm">Öde</span></div>` + car + _xr('gcx-kr')
           : `<div class="gcx-ks"><div><b>Ödenecek ekstre yok.</b><span>Sonraki kesim ${fmtDate(nextCut)}</span></div><span class="gcx-fr gcm">✓</span></div>`) +
         `<div class="gcx-ka"><button class="gcm" onclick="event.stopPropagation();openCardEdit('${c.id}')">Düzenle</button><button class="gcm neg" onclick="event.stopPropagation();deleteCard('${c.id}')">Sil</button></div></div>`;
     }
     if (_isSl()) { // V103.7: Siluet · kart = ad + kesim hapı, büyük dönem harcaması, 20 kapsüllük limit şeridi, ekstre işaret satırı
       const on = Math.round(pct / 5), car = (c.carried || 0) > 0 && t.toPay > 0 ? `<div class="slk-car"><span>Devreden borç (önceki ekstreden)</span><b>${fmtTL(Math.round(c.carried))}</b></div>` : '';
-      const st = t.toPay > 0 ? `<div class="slk-st" onclick="event.stopPropagation();openCardPay('${c.id}')">${_slpCk({})}<div class="slp-t"><b>Ödenecek ekstre</b><span>${_dueTxt}</span></div><div class="slp-a">${fmtTL(Math.round(t.toPay))}</div></div>` + car
+      const st = t.toPay > 0 ? `<div class="slk-st" onclick="event.stopPropagation();openCardPay('${c.id}')">${_slpCk({})}<div class="slp-t"><b>Ödenecek ekstre</b><span>${_dueTxt}</span></div><div class="slp-a">${fmtTL(Math.round(t.toPay))}</div></div>` + car + _xr('slk-car')
         : `<div class="slk-st">${_slpCk({ done: true })}<div class="slp-t"><b>Ödenecek ekstre yok</b><span>Sonraki kesim: ${fmtDate(nextCut)}</span></div></div>`;
       return `<div class="slk" onclick="openCardExt('${c.id}')"><div class="slk-top"><div class="slc-ri">${CC_ICON}</div><div class="slp-t"><b>${esc(c.name)}</b><span>Kesim: her ayın ${c.cutDay}’i</span></div><span class="slk-pill${pillCls}">${pill}</span></div>` +
         `<div class="slk-lbl">Güncel dönem harcaması</div><div class="slk-big">${fmtTL(Math.round(t.current))}</div>` +
@@ -11679,7 +11790,8 @@ function openCardAddSheet() {
   document.getElementById('ccStartDebtHint').style.display = 'none';
   document.getElementById('ccStartDivider').textContent = 'Mevcut Durum · Opsiyonel';
   document.getElementById('ccStartNote').innerHTML = 'Kartını bugünkü hâliyle gir. Bu tutarlar geçmişte harcandığı için günlük limite ve istatistiklere <b style="color:var(--text)">girmez</b> — sadece kart borcunu oluşturur.';
-  document.getElementById('ccStartDebtLabel').textContent = 'Güncel Dönem Borcu (kesilmemiş)';
+  document.getElementById('ccStartDebtLabel').textContent = 'Dönem İçi Harcama';
+  document.getElementById('ccRate').value = ''; document.getElementById('ccPlanPay').value = ''; document.getElementById('ccMinLeft').value = ''; _ccSetMin(20);
   _ccAddEffect();
   document.getElementById('cardAddOverlay').classList.add('show');
   document.getElementById('cardAddSheet').classList.add('show');
@@ -11702,7 +11814,8 @@ function openCardEdit(id) {
   document.getElementById('ccStartWrap').style.display = 'block';
   document.getElementById('ccStartDivider').textContent = 'Mevcut Durum · Düzelt';
   document.getElementById('ccStartNote').innerHTML = 'Bu tutarlar kart borcunu oluşturur; günlük limite ve istatistiklere <b style="color:var(--text)">girmez</b>. Gerçek kart harcamalarından gelen tutar buradan değil, işlemin kendisinden düzenlenir.';
-  document.getElementById('ccStartDebtLabel').textContent = 'Manuel Başlangıç Borcu';
+  document.getElementById('ccStartDebtLabel').textContent = 'Dönem İçi Harcama (elle girilen)';
+  document.getElementById('ccRate').value = c.rate > 0 ? String(c.rate).replace('.', ',') : ''; document.getElementById('ccMinLeft').value = _numIn(c.minDue); document.getElementById('ccPlanPay').value = _numIn(c.planPay); _ccSetMin(c.minPct === 40 ? 40 : 20);
   document.getElementById('ccStartDebt').value = _numIn(c.startDebt);
   document.getElementById('ccStartStmt').value = _numIn(c.statement);
   document.getElementById('ccCarriedWrap').style.display = 'block';
@@ -11763,16 +11876,16 @@ function _ccAddEffect() {
     const debt = start + txSum + stmt + carried;
     let rows = '<div class="cc-eff-row"><span>Toplam kart borcu (yeni)</span><b style="color:var(--warning)">' + fmtTL(Math.round(debt)) + '</b></div>';
     if (instFuture > 0) rows += '<div class="cc-eff-row"><span>Gelecek ekstreler (taksit)</span><b style="color:var(--blue)">' + fmtTL(Math.round(instFuture)) + '</b></div>';
-    rows += '<div class="cc-eff-row"><span>Günlük limit & istatistikler</span><b style="color:var(--muted)">Etkilenmez</b></div>';
+    rows += _ccPlanEff() || '<div class="cc-eff-row"><span>Günlük limit & istatistikler</span><b style="color:var(--muted)">Etkilenmez</b></div>';
     el.innerHTML = rows;
     return;
   }
   const debt = start + stmt;
-  if (debt <= 0 && instFuture <= 0) { el.innerHTML = ''; return; }
+  if (debt <= 0 && instFuture <= 0) { el.innerHTML = _ccPlanEff(); return; }
   let rows = '';
   if (debt > 0) rows += '<div class="cc-eff-row"><span>Kart borcu</span><b style="color:var(--warning)">+' + fmtTL(Math.round(debt)) + '</b></div>';
   if (instFuture > 0) rows += '<div class="cc-eff-row"><span>Gelecek ekstreler (taksit)</span><b style="color:var(--blue)">+' + fmtTL(Math.round(instFuture)) + '</b></div>';
-  rows += '<div class="cc-eff-row"><span>Günlük limit & istatistikler</span><b style="color:var(--muted)">Etkilenmez — geçmiş harcama</b></div>';
+  rows += _ccPlanEff() || '<div class="cc-eff-row"><span>Günlük limit & istatistikler</span><b style="color:var(--muted)">Etkilenmez — geçmiş harcama</b></div>';
   el.innerHTML = rows;
 }
 function saveCard() {
@@ -11788,11 +11901,14 @@ function saveCard() {
     const c = cardById(_editCardId);
     if (!c) return;
     c.name = name; c.limit = limit; c.dueDay = dueDay;
+    c.rate = _ccRateIn(); c.minPct = _ccMinPct; // V103.14
     if (c.cutDay !== cutDay) { if (!c.nextCutFix) c.nextCutFix = _nextCutDateStr(c.lastCut, c.cutDay); c.cutDay = cutDay; } // V102: dönem eski tarihte biter // V101: içinde bulunulan dönem aynı kalır (borç kaymaz); yeni gün sonraki kesimden geçerli
     // V69.1: mevcut durum alanları
     c.startDebt = parseNum(document.getElementById('ccStartDebt').value) || 0;
     c.statement = parseNum(document.getElementById('ccStartStmt').value) || 0;
     c.carried = parseNum(document.getElementById('ccStartCarried').value) || 0;
+    c.minDue = Math.min(c.statement + c.carried, parseNum(document.getElementById('ccMinLeft').value) || 0); // V103.14
+    _cardSetPlan(c, parseNum(document.getElementById('ccPlanPay').value) || 0); // V103.15
     // taksitleri kimliğe göre koru; yeni satırlar isStart:true, silinenler düşer
     const rows = _readCardInstRows();
     const kept = [];
@@ -11817,10 +11933,12 @@ function saveCard() {
   data.cards.push({
     id: uid(), name, limit, cutDay, dueDay,
     startDebt, statement: startStmt, carried: 0,
+    rate: _ccRateIn(), minPct: _ccMinPct, minDue: Math.min(startStmt, parseNum(document.getElementById('ccMinLeft').value) || 0), // V103.14
     installments: insts,
     lastCut: _lastCutDateStr(cutDay),
     createdAt: today()
   });
+  _cardSetPlan(data.cards[data.cards.length - 1], parseNum(document.getElementById('ccPlanPay').value) || 0); // V103.15
   closeCardAddSheet(); save(); renderAll();
   if (!sectionState.cards) toggleSection('cards');
   showToast(TOAST_OK + ' ' + esc(name) + ' eklendi' + (startDebt + startStmt > 0 ? ' — mevcut borç işlendi, limitine dokunulmadı' : ''));
@@ -11883,6 +12001,7 @@ function openCardExt(id) {
     list +
     '<div class="cc-ext-total"><span>Dönem toplamı</span><b>' + fmtTL(Math.round(t.current)) + '</b></div>' +
     futureNote + payBox + '<div style="height:8px"></div>';
+  document.getElementById('cardExtBody').insertAdjacentHTML('beforeend', _cardCloseBox(c, t)); _ccxRender(c.id); // V103.14
   document.getElementById('cardExtOverlay').classList.add('show');
   document.getElementById('cardExtSheet').classList.add('show');
 }
@@ -11980,6 +12099,31 @@ function _gcfWizIntro() { // Gece · cüzdan tanıtımı: ters basılı etiket, 
       <button class="bgt-cta" onclick="startWizard()">Cüzdanımı kur</button>
       <button class="bgt-cta-ghost" onclick="closeBudgetSheet()">Şimdi değil</button></div>`;
 }
+// V103.14: Kartı Kapat · ayda X ödersen kaç ayda biter, toplam faiz, yalnız asgariyle kıyas. Borç = ödenecek ekstre + dönem içi (gelecek taksitler hariç).
+function _cardCloseBox(c, t) {
+  if (!(t.debt > 0.5)) return '';
+  if (!(c.rate > 0)) return '<div class="ccx-ttl">Kartı Kapat</div><div class="cc-effect" style="margin-top:0"><div class="cc-eff-row"><span>Faiz oranını ekle; kaç ayda biteceğini ve ne kadar faiz ödeyeceğini gör.</span></div></div><button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="closeCardExt();openCardEdit(\'' + c.id + '\')">Faiz oranı ekle</button><div style="height:8px"></div>';
+  const def = c.planPay > 0 ? c.planPay : Math.max(Math.ceil(t.debt * _cardMinPct(c) / 100), Math.round(c.minDue || 0));
+  return (_isPo() ? '<div style="margin:20px 0 10px"><span class="po-lbl">Kartı kapat</span></div>' : '<div class="ccx-ttl">Kartı Kapat</div>') +
+    '<div class="form-group"><label class="form-label">Ayda ne kadar ödersin?</label><input type="text" id="ccxPay" class="form-input" inputmode="numeric" value="' + _numIn(def) + '" oninput="fmtInput(this);_ccxRender(\'' + c.id + '\')"></div>' +
+    '<div class="cc-effect" id="ccxOut" style="margin-top:0"></div>' +
+    '<button class="btn btn-ghost btn-full" id="ccxPlanBtn" style="margin-top:10px" onclick="_cardPlanFromCalc(\'' + c.id + '\')"></button>' +
+    '<div class="ccx-note">Yeni harcama yapmazsan. Aylık ' + _cardRateTxt(c) + ' faiz ve vergileriyle; tahmindir.</div><div style="height:8px"></div>';
+}
+function _ccxRender(id) {
+  const c = cardById(id), out = document.getElementById('ccxOut'), inp = document.getElementById('ccxPay'); if (!c || !out || !inp) return;
+  const D = calcCardTotals(c).debt, pay = parseNum(inp.value) || 0, mp = _cardMinPct(c);
+  const row = (l, v, col) => '<div class="cc-eff-row"><span>' + l + '</span><b' + (col ? ' style="color:var(--' + col + ')"' : '') + '>' + v + '</b></div>';
+  let h = row('Güncel borç', fmtTL(Math.round(D)));
+  const S = pay > 0 ? _cardPayoffSim(D, c.rate, pay, mp) : null;
+  if (!S) h += row('Bir tutar yaz', '—', 'muted');
+  else if (S.stuck) h += row('Bu tutar faizi bile karşılamıyor', 'biraz artır', 'danger');
+  else h += row('Biter', _cardMonthsLater(S.months) + ' · ' + S.months + ' ay', 'accent') + row('Ödeyeceğin faiz', fmtTL(S.interest), 'warning') + row('Toplam ödeme', fmtTL(Math.round(D) + S.interest));
+  const M = _cardPayoffSim(D, c.rate, null, mp);
+  if (!M.stuck) h += row('Yalnız asgari (%' + mp + ') ödersen', M.months + ' ay · ' + fmtTL(M.interest) + ' faiz', 'danger');
+  out.innerHTML = h;
+  const pb = document.getElementById('ccxPlanBtn'); if (pb) { const same = c.planPay > 0 && Math.round(pay) === Math.round(c.planPay); pb.style.display = S && !S.stuck && !same ? '' : 'none'; pb.textContent = 'Her ay ' + fmtTL(Math.round(pay)) + ' ödeme planı yap'; }
+}
 function closeCardExt() {
   document.getElementById('cardExtOverlay').classList.remove('show');
   document.getElementById('cardExtSheet').classList.remove('show');
@@ -11998,6 +12142,10 @@ function openCardPay(id) {
   document.getElementById('cardPayDue').textContent = fmtDate(_dueDateStr(c));
   _poeSlePayHero(c, t); // V103.12
   document.getElementById('cardPayAmount').value = '';
+  const _mb = document.getElementById('cardPayMinBtn'), _mn = c.minDue > 0.5 ? Math.min(c.minDue, t.toPay) : 0; // V103.14
+  _mb.style.display = _mn > 0 && _mn < t.toPay - 0.5 ? '' : 'none'; _mb.textContent = 'Asgari';
+  const _pu = _cardPlanOne(c, monthKey()).unpaid; // V103.15: plan varsa sayfa plan tutarıyla açılır
+  if (_pu > 0.5 && _pu < t.toPay - 0.5) { document.getElementById('cardPayAmount').value = _numIn(_pu); setCardPayMode('part'); } else
   setCardPayMode('full');
   document.getElementById('cardPayOverlay').classList.add('show');
   document.getElementById('cardPaySheet').classList.add('show');
@@ -12010,6 +12158,7 @@ function setCardPayMode(m) {
   _cardPayMode = m;
   document.getElementById('cardPayFullBtn').classList.toggle('active', m === 'full');
   document.getElementById('cardPayPartBtn').classList.toggle('active', m === 'part');
+  document.getElementById('cardPayMinBtn').classList.toggle('active', m === 'min');
   document.getElementById('cardPayPartWrap').style.display = m === 'part' ? 'block' : 'none';
   renderCardPayEffect();
 }
@@ -12018,6 +12167,7 @@ function _cardPayAmount() {
   if (!c) return 0;
   const toPay = calcCardTotals(c).toPay;
   if (_cardPayMode === 'full') return toPay;
+  if (_cardPayMode === 'min') return Math.min(toPay, c.minDue || 0);
   return Math.min(toPay, parseNum(document.getElementById('cardPayAmount').value) || 0);
 }
 function renderCardPayEffect() {
@@ -12028,6 +12178,9 @@ function renderCardPayEffect() {
   document.getElementById('cardPayEffBal').textContent = a > 0.004 ? '−' + fmtTL(Math.round(a)) : '0₺';
   const rest = toPay - a;
   document.getElementById('cardPayEffCard').textContent = (a > 0.004 ? '−' + fmtTL(Math.round(a)) : '0₺') + (rest > 0.01 ? ' · ' + fmtTL(Math.round(rest)) + ' devreder' : '');
+  const _f = rest > 0.5 ? _cardInterestEst(c, _cardNextCut(c), a) : 0; // V103.14
+  document.getElementById('cardPayEffFzRow').style.display = _f > 0 ? '' : 'none';
+  document.getElementById('cardPayEffFz').textContent = '+' + fmtTL(_f);
 }
 function submitCardPay() {
   const c = cardById(_payCardId);
@@ -12040,6 +12193,7 @@ function submitCardPay() {
   const fromCarried = Math.min(c.carried || 0, rest);
   c.carried = (c.carried || 0) - fromCarried; rest -= fromCarried;
   c.statement = Math.max(0, (c.statement || 0) - rest);
+  if (c.minDue != null) c.minDue = Math.max(0, c.minDue - a); // V103.14
   closeCardPay(); save(); renderAll();
   const left = calcCardTotals(c).toPay;
   showToast(TOAST_OK + ' ' + fmtTL(Math.round(a)) + ' ödendi — bakiyeden düştü, limit etkilenmedi' + (left > 0.01 ? ' · ' + fmtTL(Math.round(left)) + ' devretti' : ''));
@@ -14500,7 +14654,7 @@ function _adviceCtx() {
   const prevMks = [prevMonthKey(1), prevMonthKey(2), prevMonthKey(3)];
   const catAvgSum = {}, catCnt = {}, prevVar = [];
   prevMks.forEach(pmk => {
-    const txs = data.transactions.filter(t => monthKey(t.date) === pmk && t.type === 'expense' && !t.isRecurring && !t.isDebt && !t.isDebtExtra && !t.isGoalDeposit && !t.isCardInstallment); // V101.1
+    const txs = data.transactions.filter(t => monthKey(t.date) === pmk && t.type === 'expense' && !t.isRecurring && !t.isDebt && !t.isDebtExtra && !t.isGoalDeposit && !t.isCardInstallment && !t.isCardInterest); // V101.1
     if (txs.length) {
       prevVar.push(txs.reduce((s, t) => s + t.amount, 0));
       const by = {};
@@ -15144,6 +15298,7 @@ function _monthEndEst(fb) { // V100.2: Aylık Plan'daki "Bu gidişle ay sonu" il
 }
 function _capGapInfo(mk) { // V100.9: Kalan'ı hesaptaki paraya çeken fark nereden geliyor
   const prior = data.transactions.reduce((s, t) => monthKey(t.date) >= mk ? s : t.type === 'income' ? s + t.amount : (t.type === 'expense' && t.payMethod === 'card') ? s : s - t.amount, 0);
+  if (prior > -1 && mk === monthKey() && _cardPlanInfo(mk).due > 0.5) return { short: 'Kart ödemesi', long: 'Kart ödemesi (aylık plan)' }; // V103.15
   return prior <= -1 ? { short: 'Devreden', long: 'Önceki aylardan devreden açık' } : { short: 'Bütçe dışı', long: 'Bütçe dışı çıkış (kart ödemesi vb.)' };
 }
 function _pctAcc(n) { const p = pct(n); return p + 'n' + p.slice(-1); } // V101.2: %62'sini, %64'ünü
@@ -15163,7 +15318,7 @@ function _lrRound(vals, total) { // V100.8: parçalar yuvarlanınca toplam tutsu
 }
 function _pctS(n) { return n < 0 ? '−%' + Math.abs(n) : '%' + n; }
 function _tvPast() { // V101.3: son 3 ayda kayıt yoksa en son kayıtlı aylara bakılır (2 yıla kadar)
-  const f = mk => { const { txs } = calcMonthData(mk); const exp = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0), fixed = txs.filter(t => t.isRecurring || t.isDebt || t.isDebtExtra || t.isGoalDeposit || t.isCardInstallment).reduce((s, t) => s + t.amount, 0); return Math.max(0, exp - fixed); };
+  const f = mk => { const { txs } = calcMonthData(mk); const exp = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0), fixed = txs.filter(t => t.isRecurring || t.isDebt || t.isDebtExtra || t.isGoalDeposit || t.isCardInstallment || t.isCardInterest).reduce((s, t) => s + t.amount, 0); return Math.max(0, exp - fixed); };
   const out = []; for (let i = 1; i <= 3; i++) { const mk = prevMonthKey(i), v = f(mk); if (v > 0) out.push({ mk, v }); }
   if (!out.length && (data.transactions || []).length) for (let i = 4; i <= 24 && out.length < 3; i++) { const mk = prevMonthKey(i), v = f(mk); if (v > 0) out.push({ mk, v }); }
   return out;
@@ -15171,7 +15326,7 @@ function _tvPast() { // V101.3: son 3 ayda kayıt yoksa en son kayıtlı aylara 
 function _planTypicalMonths(fb) {
   const all = [];
   for (let i = 1; i <= 3; i++) { const mk = prevMonthKey(i), { txs } = calcMonthData(mk);
-    const exp = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0), fixed = txs.filter(t => t.isRecurring || t.isDebt || t.isDebtExtra || t.isGoalDeposit || t.isCardInstallment).reduce((s, t) => s + t.amount, 0);
+    const exp = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0), fixed = txs.filter(t => t.isRecurring || t.isDebt || t.isDebtExtra || t.isGoalDeposit || t.isCardInstallment || t.isCardInterest).reduce((s, t) => s + t.amount, 0);
     all.push({ mk, v: Math.max(0, exp - fixed) }); }
   return { all, used: _tvPast(), tv: _planTypicalVar(fb) };
 }
@@ -18836,33 +18991,49 @@ function _slpTicks(n, on, cur) { // taksit kutucukları: ödenen beyaz, bu ay ö
   return `<div class="slp-tk">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}${i === cur ? ' now' : ''}"></i>`).join('')}</div>`;
 }
 function _slShortTL(v) { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace('.', ',') + ' mn' : a >= 1000 ? Math.round(v / 1000) + ' bin' : String(Math.round(v)); }
+let _slAreaN = 0;
 function _slArea(pts, o) {
+  // V103.16: o.st = başka temalar için stil (zemin, çizgi kalınlığı, dolgu, kare işaret, kutulu etiket). Verilmezse Siluet, aynen.
+  const st = o.st || {}, BG = st.bg || '#1C1C1C', SW = st.sw || 2, FS = st.fs || 11, TC = st.tcls ? ` class="${st.tcls}"` : '', FW = st.fw || [700, 500], sq = st.mk === 'sq', MSW = st.msw || 2;
   // V103.6: 6 aylık eksen. İlk kayıtlı ay en solda; yeni aylar sağa eklenir (gelmemiş aylar soluk). 6 ayı geçince bu ay en sağda, en eski ay düşer.
   const _add = (mk, n) => { const [y, m] = mk.split('-').map(Number), d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
   const cur = monthKey(), firstMk = pts.map(p => p.mk).sort()[0] || cur, span = (+cur.slice(0, 4) - +firstMk.slice(0, 4)) * 12 + (+cur.slice(5) - +firstMk.slice(5));
   const startMk = span >= 5 ? _add(cur, -5) : firstMk, slots = Array.from({ length: 6 }, (_, i) => _add(startMk, i));
   const by = {}; pts.forEach(p => { by[p.mk] = p; });
-  const W = o.w, H = o.h, axis = o.axis, yax = o.yaxis !== false && axis, c = o.c || 'var(--text)', left = yax ? 40 : 8, top = o.labels ? 22 : 10, bot = axis ? (o.labels ? 34 : 22) : 6;
+  const W = o.w, H = o.h, axis = o.axis, yax = o.yaxis !== false && axis, c = o.c || 'var(--text)', left = yax ? 40 : 8, top = (o.labels ? 22 : 10) + (st.top || 0), bot = (axis ? (o.labels ? 34 : 22) : 6) + (st.bot || 0);
   const vals = slots.map(mk => by[mk] ? by[mk].v : null), have = vals.map(v => v != null);
   const mx = Math.max(1, ...vals.filter(v => v != null)) * 1.12, X = i => left + 8 + i * (W - left - 16) / 5, Y = v => top + (1 - v / mx) * (H - top - bot), base = H - bot;
   let g = '';
+  const gid = st.grad ? 'slag' + (++_slAreaN) : '';
+  if (gid) g += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".34"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>`;
   if (yax) [0, .5, 1].forEach(k => { const v = mx / 1.12 * k, y = Y(v); g += `<line x1="${left}" x2="${W}" y1="${y}" y2="${y}" stroke="#262626"/><text x="${left - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${_slShortTL(v)}</text>`; });
   const idx = slots.map((_, i) => i).filter(i => have[i]), liveI = slots.indexOf(cur), live = cur;
   if (idx.length) {
     const solid = idx.filter(i => !(by[slots[i]] || {}).live), P = i => `${X(i)},${Y(vals[i])}`;
     if (solid.length) { const d = solid.map((i, k) => (k ? 'L' : 'M') + P(i)).join(' ');
-      g += solid.length > 1 ? `<path d="${d} L${X(solid[solid.length - 1])},${base} L${X(solid[0])},${base} Z" fill="${c}" opacity=".12"/>` : '';
-      g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; }
-    if (liveI >= 0 && have[liveI] && by[live] && by[live].live && solid.length) g += `<path d="M${P(solid[solid.length - 1])} L${P(liveI)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".7"/>`;
+      g += solid.length > 1 ? `<path d="${d} L${X(solid[solid.length - 1])},${base} L${X(solid[0])},${base} Z" fill="${gid ? 'url(#' + gid + ')' : c}" opacity="${gid ? 1 : (st.fo ?? .12)}"/>` : '';
+      g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"/>`; }
+    if (liveI >= 0 && have[liveI] && by[live] && by[live].live && solid.length) g += `<path d="M${P(solid[solid.length - 1])} L${P(liveI)}" fill="none" stroke="${c}" stroke-width="${SW}" stroke-dasharray="${st.dash || '3 4'}" stroke-linecap="${st.dash ? 'butt' : 'round'}" opacity=".7"/>`;
     idx.forEach(i => { const mk = slots[i], isB = o.marks && mk === o.marks.b, isA = o.marks && mk === o.marks.a;
-      g += isB ? `<circle cx="${X(i)}" cy="${Y(vals[i])}" r="5" fill="${c}" stroke="#1C1C1C" stroke-width="2"/>` : isA ? `<circle cx="${X(i)}" cy="${Y(vals[i])}" r="4.5" fill="#1C1C1C" stroke="${c}" stroke-width="2"/>` : `<circle cx="${X(i)}" cy="${Y(vals[i])}" r="2.5" fill="${c}" opacity=".6"/>`; });
+      const x = X(i), y = Y(vals[i]);
+      if (sq) g += isB ? `<rect x="${x - 6.5}" y="${y - 6.5}" width="13" height="13" rx="3.5" fill="${c}" stroke="${BG}" stroke-width="2" transform="rotate(-8 ${x} ${y})"/>` : isA ? `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="3" fill="${BG}" stroke="${c}" stroke-width="2.5"/>` : `<rect x="${x - 3}" y="${y - 3}" width="6" height="6" rx="1.5" fill="${c}" opacity=".75"/>`;
+      else g += isB ? `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="${BG}" stroke-width="${MSW}"/>` : isA ? `<circle cx="${x}" cy="${y}" r="4.5" fill="${BG}" stroke="${c}" stroke-width="${MSW}"/>` : `<circle cx="${x}" cy="${y}" r="2.5" fill="${c}" opacity=".6"/>`; });
   }
-  slots.forEach((mk, i) => { if (!have[i]) g += `<circle cx="${X(i)}" cy="${base}" r="2" fill="#3A3A3A"/>`; });
+  slots.forEach((mk, i) => { if (!have[i]) g += sq ? `<rect x="${X(i) - 2.5}" y="${base - 2.5}" width="5" height="5" fill="${st.fut || '#3A3A3A'}" transform="rotate(45 ${X(i)} ${base})"/>` : `<circle cx="${X(i)}" cy="${base}" r="2" fill="${st.fut || '#3A3A3A'}"/>`; });
+  let lab = '', guide = '';
   if (o.labels) [['a', 0], ['b', 1]].forEach(([k, on]) => { const mk = (o.marks || {})[k], i = slots.indexOf(mk); if (i < 0 || !have[i] || !o.labels[k]) return;
     const x = X(i), anc = i === 0 ? 'start' : i === 5 ? 'end' : 'middle', dx = i === 0 ? -6 : i === 5 ? 6 : 0;
-    g += `<text x="${x + dx}" y="${on ? Y(vals[i]) - 11 : Y(vals[i]) + 19}" text-anchor="${anc}" font-size="11" font-weight="${on ? 700 : 500}" fill="${on ? 'var(--text)' : 'var(--muted)'}">${o.labels[k]}</text>`; });
-  if (o.marks && o.marks.b) { const ib = slots.indexOf(o.marks.b); if (ib >= 0 && have[ib]) g += `<line x1="${X(ib)}" x2="${X(ib)}" y1="${top}" y2="${base}" stroke="var(--text)" stroke-width="1" stroke-dasharray="2 3" opacity=".35"/>`; }
-  if (axis) slots.forEach((mk, i) => { const on = o.marks && (mk === o.marks.b || mk === o.marks.a); g += `<text x="${X(i)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === 5 ? 'end' : 'middle'}" dx="${i === 0 ? -6 : i === 5 ? 6 : 0}" font-size="11" font-weight="${on ? 700 : 500}" fill="${on ? 'var(--text)' : mk > cur ? '#4A4A4A' : 'var(--muted)'}">${MONTH_NAMES[+mk.split('-')[1] - 1].slice(0, 3)}</text>`; });
+    if (on && st.lb) { const L = st.lb, t = o.labels[k], bw = Math.round(String(t).length * FS * (L.cw || .62) + (L.px || 8) * 2), bh = FS + (L.py || 5) * 2, cx = Math.max(bw / 2 + 1, Math.min(W - bw / 2 - 1, x)), cy = Y(vals[i]) - 13 - bh / 2;
+      lab += `<g transform="rotate(${L.rot || 0} ${cx} ${cy})"><rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="${L.rx}" fill="${L.bg}"/><text${TC} x="${cx}" y="${cy + FS * .36}" text-anchor="middle" font-size="${FS}" font-weight="${L.fw || 700}" fill="${L.ink}">${t}</text></g>`; return; }
+    let up = on; // V103.16 (st.smart): önceki ay tepe noktasıysa etiketi üste al, inen çizgiye binmesin; yandaki kutulu etikete yakınsa altta kalır
+    if (!on && st.smart) { const yA = Y(vals[i]), nb = [i - 1, i + 1].filter(j => j >= 0 && j < 6 && have[j]).map(j => Y(vals[j])), ib = slots.indexOf((o.marks || {}).b);
+      const lb = (o.labels || {}).b || '', wA = String(o.labels[k]).length * FS * .6, wB = st.lb ? lb.length * FS * (st.lb.cw || .62) + (st.lb.px || 8) * 2 : lb.length * FS * .62, tight = (W - left - 16) / 5 < (wA + wB) / 2 + 4;
+      up = nb.length > 0 && nb.every(y => y >= yA - 4) && nb.some(y => y >= yA + 8) && !(Math.abs(ib - i) === 1 && have[ib] && tight && Y(vals[ib]) - yA < 30); }
+    let anc2 = anc, dx2 = dx; if (on && st.smart && i > 0 && i < 5 && have[i - 1] && Y(vals[i - 1]) < Y(vals[i]) - 14) { anc2 = 'start'; dx2 = -3; } // soldan dik inen çizgi: rakam noktanın sağ üstünde
+    lab += `<text${TC} x="${x + dx2}" y="${up ? Y(vals[i]) - 11 : Y(vals[i]) + 19}" text-anchor="${anc2}" font-size="${FS}" font-weight="${on ? FW[0] : FW[1]}" fill="${on ? 'var(--text)' : 'var(--muted)'}">${o.labels[k]}</text>`; });
+  if (o.marks && o.marks.b) { const ib = slots.indexOf(o.marks.b); if (ib >= 0 && have[ib]) guide = `<line x1="${X(ib)}" x2="${X(ib)}" y1="${top}" y2="${base}" stroke="var(--text)" stroke-width="1" stroke-dasharray="2 3" opacity=".35"/>`; }
+  g += st.lb ? guide + lab : lab + guide;
+  if (axis) slots.forEach((mk, i) => { const on = o.marks && (mk === o.marks.b || mk === o.marks.a); g += `<text${TC} x="${X(i)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === 5 ? 'end' : 'middle'}" dx="${i === 0 ? -6 : i === 5 ? 6 : 0}" font-size="${FS}" font-weight="${on ? FW[0] : FW[1]}" fill="${on ? 'var(--text)' : mk > cur ? (st.futT || '#4A4A4A') : 'var(--muted)'}">${MONTH_NAMES[+mk.split('-')[1] - 1].slice(0, 3)}</text>`; });
   return `<svg width="${W}" height="${H}" style="display:block;overflow:visible">${g}</svg>`;
 }
 // V103.6: Siluet · Bu Ay Dağılım — halka yerine sıralı kalemler. Renk yok; ayırt etmeyi ad, simge, sıra ve çubuk boyu yapar. Rakamlar renderDonut ile aynı (ilk 6 + Diğer, %'ler _lrRound).
@@ -20556,7 +20727,6 @@ function renderCompare() {
   const nmB = _cmpMonName(_cmpB), nmA = norm ? 'Normalin' : _cmpMonName(_cmpA);
   const yr = (_cmpA && !norm && _cmpA.slice(0, 4) !== _cmpB.slice(0, 4));
   const lblA = norm ? 'Normalin' : nmA + (yr ? ' ' + _cmpA.slice(0, 4) : ''), lblB = nmB + (yr ? ' ' + _cmpB.slice(0, 4) : '');
-  const shortA = norm ? 'Norm.' : nmA.slice(0, 3), shortB = nmB.slice(0, 3);
   const opt = sel => ms.map(m => `<option value="${m}" ${m === sel ? 'selected' : ''}>${_mkLabel(m)}</option>`).join('');
 
   // ── Başlık cümlesi
@@ -20608,17 +20778,22 @@ function renderCompare() {
   }
 
   // ── Kategoriler
-  const catMax = Math.max(1, ...catDelta.map(x => Math.max(x.a, x.b)));
   catDelta.sort((x, y) => Math.abs(y.d) - Math.abs(x.d) || y.b - x.b);
-  const catHtml = catDelta.filter(x => x.a >= 1 || x.b >= 1).map(x => {
+  const catHtml = () => catDelta.filter(x => x.a >= 1 || x.b >= 1).map((x, i) => {
     const cat = getCat(x.c), colr = cat.color || '#6E6D78', flatC = Math.abs(x.d) < 1;
     const p = x.a >= 1 ? Math.round(Math.abs(x.d) / x.a * 100) : null;
     const chip = flatC ? '<span class="cmp-chip n">aynı</span>' : `<span class="cmp-chip ${x.d > 0 ? 'r' : 'g'}">${sg(x.d)}${p === null ? ' · yeni' : ' · %' + p}</span>`;
-    const bar = (l, v, c) => `<div class="cmp-bar"><div class="cmp-bl">${l}</div><div class="cmp-tr"><i style="width:${Math.max(v >= 1 ? 2 : 0, v / catMax * 100).toFixed(1)}%;background:${c}"></i></div><div class="cmp-bv" style="${c === '#3a3a44' ? 'color:var(--muted)' : ''}">${f(v)}</div></div>`;
-    return `<div class="cmp-cat"><div class="cmp-ch"><div class="cmp-cn"><i class="cmp-dot" style="background:${colr}"></i><span>${esc(cat.name)}</span></div>${chip}</div>
-      ${flatC ? bar(shortB, x.b, colr) : bar(shortA, x.a, '#3a3a44') + bar(shortB, x.b, colr)}</div>`;
+    return `<div class="cmp-card cmp-cc"><div class="cmp-ch"><div class="cmp-cn"><i class="cmp-ci" style="background:${colr}22;color:${colr}">${_cmpIc(x.c, 17)}</i><span>${esc(cat.name)}</span></div>${chip}</div>
+      <div class="cmp-ct" data-cmpc="${i}"></div>${norm ? `<div class="cmp-cnv">normalin <b>${f(x.a)}</b></div>` : ''}</div>`;
   }).join('');
 
+  // V103.16: Kalem kalem · her temada Siluet'teki sistem — her kalem ayrı kart, içinde 6 aylık dolgulu çizgi (_slArea). Veri Siluet dalıyla aynı; yalnız stil temaya göre.
+  const _cmpMD = () => { const live = monthKey(), allM = [...ms, live].filter((m, i, a) => a.indexOf(m) === i).slice(-12); return allM.map(m => ({ mk: m, o: _cmpMonth(m), live: m === live })); };
+  const _cmpCats = catDelta.filter(x => x.a >= 1 || x.b >= 1);
+  const _cmpIc = (cid, n) => (_iconSvgById(cid) || _iconSvgById(getCat(cid).emoji) || CAT_ICONS.diger).replace('<svg ', `<svg width="${n}" height="${n}" `);
+  const _cmpDraw = stOf => { const MD = _cmpMD(); el.querySelectorAll('[data-cmpc]').forEach(h => { const x = _cmpCats[+h.dataset.cmpc]; if (!x) return;
+    const pts = MD.map(m => ({ mk: m.mk, v: m.o.cats[x.c] || 0, live: m.live })), o2 = stOf(getCat(x.c));
+    h.innerHTML = _slArea(pts, { w: Math.max(190, Math.floor(h.clientWidth)), h: o2.h || 96, axis: true, yaxis: false, c: o2.c, st: o2.st, marks: { a: norm ? null : _cmpA, b: _cmpB }, labels: { a: norm ? null : f(x.a), b: f(x.b) } }); }); };
   // V103.11: Poster · karşı karşıya iki ay (dev rakam, ortada VS çıkartması), manşette fark renk bloğunda, son ayların serbest harcaması kalın çubuklarla, neden satırları kare oklarla, kalem kalem kalın çubuklar
   if (_isPo()) {
     const chev = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6l6 -6"/></svg>';
@@ -20630,9 +20805,8 @@ function renderCompare() {
     const fp = allM.map(m => { const o2 = _cmpMonth(m), isB = m === _cmpB, isA = !norm && m === _cmpA; return { l: _cmpMonName(m).slice(0, 3), v: o2.free, on: isA || isB, live: m === live, col: isB ? (worse ? '#FF4B5C' : '#19E68C') : isA ? '#F2F1EB' : '#3A3A42', stk: isB ? f(B.free) : isA ? f(A.free) : '' }; });
     const why = r => { const up = r.d > 0, good = r.good === 0 ? null : (r.good > 0 ? up : !up), c = good === null ? '#5AA8FF' : good ? '#19E68C' : '#FF4B5C';
       return `<div class="poc-cr"><div class="poc-ca" style="background:${c}">${up ? '↑' : '↓'}</div><div class="po-t"><b>${r.n}</b>${r.why ? `<span>${r.why}</span>` : ''}</div><div class="po-a" style="color:${c}">${sg(r.d)}<small>${f(r.a)} → ${f(r.b)}</small></div></div>`; };
-    const catP = catDelta.filter(x => x.a >= 1 || x.b >= 1).map(x => { const cat = getCat(x.c), colr = cat.color || '#6E6D78', flatC = Math.abs(x.d) < 1, p = x.a >= 1 ? Math.round(Math.abs(x.d) / x.a * 100) : null;
-      const bar = (l, v, c) => `<div class="poc-ccb"><span>${l}</span><div><i style="width:${Math.max(v >= 1 ? 3 : 0, v / catMax * 100).toFixed(1)}%;background:${c}"></i></div><em>${f(v)}</em></div>`;
-      return `<div class="poc-cc"><div class="poc-cch"><b>${esc(cat.name)}</b>${flatC ? '<span class="po-tag">aynı</span>' : `<span class="po-stk ${x.d > 0 ? 'r' : 'g'}">${sg(x.d)}${p === null ? ' · yeni' : ' · %' + p}</span>`}</div>${flatC ? bar(shortB, x.b, colr) : bar(shortA, x.a, '#4A4A54') + bar(shortB, x.b, colr)}</div>`; }).join('');
+    const catP = _cmpCats.map((x, i) => { const cat = getCat(x.c), colr = cat.color || '#6E6D78', flatC = Math.abs(x.d) < 1, p = x.a >= 1 ? Math.round(Math.abs(x.d) / x.a * 100) : null;
+      return `<div class="poc-cc"><div class="poc-cch"><span class="poc-cci" style="background:${colr};color:${_pocInk(colr)}">${_cmpIc(x.c, 17)}</span><b>${esc(cat.name)}</b>${flatC ? '<span class="po-tag">aynı</span>' : `<span class="po-stk ${x.d > 0 ? 'r' : 'g'}">${sg(x.d)}${p === null ? ' · yeni' : ' · %' + p}</span>`}</div><div class="poc-cct" data-cmpc="${i}"></div>${norm ? `<div class="poc-ccn"><span class="po-lbl">normalin</span> ${f(x.a)}</div>` : ''}</div>`; }).join('');
     el.innerHTML = `<div class="poc-cmp"><div class="poc-seg"><button class="${norm ? '' : 'on'}" onclick="_cmpSetMode('prev')">İki ay</button><button class="${norm ? 'on' : ''}" onclick="_cmpSetMode('norm')">Normalime göre</button></div>
       <div class="poc-vs">${side('a')}<span class="poc-vsx">VS</span>${side('b')}</div>
       <div class="poc-h">${headP}</div>
@@ -20640,7 +20814,8 @@ function renderCompare() {
       ${bandHtml}
       ${moved.length || flat.length ? `<div class="poc-sh2">Neden?</div><div class="poc-list">${moved.map(why).join('')}${flat.length ? `<div class="poc-cr"><div class="poc-ca" style="background:#3A3A42;color:var(--text)">=</div><div class="po-t"><b>${flat.map(r => r.n).join(' · ')}</b><span>Değişmedi</span></div><div class="po-a" style="color:var(--muted)">aynı</div></div>` : ''}</div>` : ''}
       ${noteHtml}
-      ${catP ? `<div class="poc-sh2">Kalem kalem <span class="po-lbl">sabitler hariç</span></div><div class="poc-list">${catP}</div>` : ''}</div>`;
+      ${catP ? `<div class="poc-sh2">Kalem kalem <span class="po-lbl">aylar boyunca</span></div><div class="poc-list">${catP}</div>` : ''}</div>`;
+    _cmpDraw(cat => ({ h: 112, c: cat.color || '#6E6D78', st: { smart: 1, bot: 4, bg: '#141417', sw: 4, fo: .2, mk: 'sq', fw: [900, 700], fut: '#3A3A42', futT: '#4A4A54', top: 12, lb: { bg: '#F2F1EB', ink: '#0A0A0D', rx: 99, rot: -4, fw: 900, cw: .66, px: 9, py: 5 } } }));
     return;
   }
   // V103.6: Siluet · aynı hesaplar, başka kurgu: iki ay karosu (seçici + kalan), ortada cümle, neden listesi, kategorilerde halter grafik (○ önceki → ● sonraki, kategori renginde)
@@ -20682,9 +20857,8 @@ function renderCompare() {
     const fp = allM.map(m => { const o2 = _cmpMonth(m), isB = m === _cmpB, isA = !norm && m === _cmpA; return { l: _cmpMonName(m).slice(0, 3).toLocaleUpperCase('tr'), v: o2.free, on: isB, ring: isA, dash: m === live }; });
     const why = r => { const up = r.d > 0, good = r.good === 0 ? null : (r.good > 0 ? up : !up), c = good === null ? '' : good ? 'pos' : 'neg';
       return `<div class="gcb-mr"><span class="gcb-sq gcb-ar ${c}">${up ? '↑' : '↓'}</span><div class="gcb-mt"><b>${r.n}</b>${r.why ? `<span>${r.why}</span>` : ''}</div><div class="gcb-ra"><b class="${c}">${sg(r.d)}</b><small class="gcm">${f(r.a)} → ${f(r.b)}</small></div></div>`; };
-    const catG = catDelta.filter(x => x.a >= 1 || x.b >= 1).map(x => { const cat = getCat(x.c), flatC = Math.abs(x.d) < 1, p = x.a >= 1 ? Math.round(Math.abs(x.d) / x.a * 100) : null;
-      const ln = (l, v, cls) => `<div class="gcb-cb"><span class="gcm">${l}</span><div class="gcb-ln${cls ? ' ' + cls : ''}"><i style="width:${Math.max(v >= 1 ? 2 : 0, v / catMax * 100).toFixed(1)}%"></i></div><em>${f(v)}</em></div>`;
-      return `<div class="gcb-cc"><div class="gcb-drn"><i style="background:${cat.color || '#6E6D78'}"></i><span class="gcm">${esc(cat.name)}</span><s></s>${flatC ? _gcbTag('aynı', 'o') : _gcbTag(sg(x.d) + (p === null ? ' · yeni' : ' · %' + p), x.d > 0 ? 'neg' : '')}</div>${flatC ? ln(shortB, x.b) : ln(shortA, x.a, 'a') + ln(shortB, x.b)}</div>`; }).join('');
+    const catG = _cmpCats.map((x, i) => { const cat = getCat(x.c), flatC = Math.abs(x.d) < 1, p = x.a >= 1 ? Math.round(Math.abs(x.d) / x.a * 100) : null;
+      return `<div class="gcb-cc"><div class="gcb-cch"><span class="gcb-sq">${_cmpIc(x.c, 14)}</span><span class="gcm">${esc(cat.name)}</span><s></s>${flatC ? _gcbTag('aynı', 'o') : _gcbTag(sg(x.d) + (p === null ? ' · yeni' : ' · %' + p), x.d > 0 ? 'neg' : '')}</div><div class="gcb-cct" data-cmpc="${i}"></div>${norm ? `<div class="gcb-ccn gcm">normalin <b>${f(x.a)}</b></div>` : ''}</div>`; }).join('');
     el.innerHTML = `<div class="gcb-cmp"><div class="gcb-seg gcm"><button class="${norm ? '' : 'on'}" onclick="_cmpSetMode('prev')">iki ay</button><button class="${norm ? 'on' : ''}" onclick="_cmpSetMode('norm')">normalime göre</button></div>
       <div class="gcb-vs">${side('a')}<span class="gcb-vsx gcm">→</span>${side('b')}</div>
       <div class="gcb-say">${headG}</div>
@@ -20692,7 +20866,8 @@ function renderCompare() {
       ${bandHtml}
       ${moved.length || flat.length ? `${_gcbHead('Neden?', 'büyükten küçüğe')}<div class="gcb-list">${moved.map(why).join('')}${flat.length ? `<div class="gcb-mr"><span class="gcb-sq gcb-ar">=</span><div class="gcb-mt"><b>${flat.map(r => r.n).join(' · ')}</b><span>Değişmedi</span></div><div class="gcb-ra"><small class="gcm">aynı</small></div></div>` : ''}</div>` : ''}
       ${noteHtml}
-      ${catG ? `${_gcbHead('Kalem kalem', 'sabitler hariç')}<div class="gcb-list">${catG}</div>` : ''}</div>`;
+      ${catG ? `${_gcbHead('Kalem kalem', 'aylar boyunca')}<div class="gcb-list">${catG}</div>` : ''}</div>`;
+    _cmpDraw(() => ({ h: 104, c: '#E8E6E1', st: { smart: 1, bot: 5, bg: '#0D0D0C', sw: 1, fo: .06, msw: 1.2, fs: 10, tcls: 'gcm', dash: '2 3', fut: '#5E5C58', futT: '#5E5C58', top: 10, lb: { bg: '#E8E6E1', ink: '#0D0D0C', rx: 2, cw: .76, px: 6, py: 4 } } }));
     return;
   }
   el.innerHTML = `
@@ -20704,8 +20879,8 @@ function renderCompare() {
     ${moved.length || flat.length ? `<div class="cmp-why">Neden? — büyükten küçüğe</div>` : ''}
     ${moved.map(rowHtml).join('')}${flatHtml}
     ${noteHtml}
-    ${catHtml ? `<div class="cmp-card" style="margin-top:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:15px;font-weight:900;color:var(--text)">Serbest harcama</div><div class="cmp-ov">sabitler hariç</div></div>
-      <div style="font-size:11px;color:var(--muted);font-weight:600;margin:4px 0 6px">En çok değişen üstte · gri = ${norm ? 'normalin' : nmA}, renkli = ${nmB}</div>${catHtml}</div>` : ''}`;
+    ${_cmpCats.length ? `<div class="cmp-why">Kalem kalem — aylar boyunca</div>${catHtml()}` : ''}`;
+  _cmpDraw(cat => ({ h: 100, c: cat.color || '#6E6D78', st: { smart: 1, bot: 4, bg: 'var(--surface)', sw: 2.5, grad: true, fw: [800, 600], fut: 'rgba(var(--ink),.2)', futT: 'rgba(var(--ink),.3)' } }));
 }
 
 // =================== İSTATİSTİK ===================
