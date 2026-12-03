@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V103.20: Kategori renk paleti renkler bitince büyür: 22 renk dolunca açık tonlar, onlar da dolunca koyu tonlar eklenir (66 renge kadar). Hepsi dolarsa aynı renk yeniden seçilebilir; kategori eklemek hiçbir zaman engellenmez. -->
 <!-- V103.19: Formlar ve kategori renkleri. Kart ekleme formu üç adım (Kart · Bugünkü borç · Faiz ve ödeme planı), "asgarisini ödedin mi?" sorusu ve düz cümleyle özet. Kategori rengi artık hazır paletten seçilir (22 ayrı renk); aynı türde başka kategorinin kullandığı ya da ona çok yakın renk seçilemez. Kategori seçimi yenilendi: 4 sütun, yuvarlak renkli simge, seçili kategori kendi renginde. Siluet'te kategori renkleri Özet dağılım listesinde (simge + çubuk) ve kategori seçiminde görünür. -->
 <!-- V103.18: Kredi kartı kartı daha anlaşılır (dört tema). Büyük rakam artık Güncel Borç (eskiden Güncel Dönem Harcaması); altında ne yapılacağını söyleyen tek cümle; ekstre kutusunda "Öde ›"; kutuda Bu dönem harcama, Önceki ekstreden devreden, Kesimde tahmini faiz, Bu ay ödeme planı satırları ve "Kaç ayda biter? Hesapla ›". Ayrı kırmızı "Devreden borç" kutusu ve "Asgari ödeme" satırı kalktı (bilgi cümlede ve ekstre kutusunda). -->
 <!-- V103.17: İşlemi Düzenle sayfasında cüzdan ve ödeme yöntemi (Nakit / Banka, kart) seçilebiliyor; Gider sayfasındaki aynı düğmeler. "Kart faizi" işleminin tutarı artık düzenlenebiliyor (V103.14'te "kesilmiş ekstre" uyarısına takılıyordu). -->
@@ -2823,7 +2824,7 @@ html[data-skin]{color-scheme:dark}
 #pzHero,#pzFlow{display:none}
 html[data-skin] #pzHero,html[data-skin] #pzFlow{display:block}
 html[data-skin] #tab-ozet #monthlyRemainingCard,html[data-skin] #tab-ozet .sk-barcard{display:none}
-.pz-hero{position:relative;min-height:392px;margin:4px 0 14px}
+.pz-hero{position:relative;min-height:320px;padding-bottom:78px;margin:4px 0 14px} /* V103.20: 392 → 320; başlık uzarsa alt boşluk (78px) satırı ve karakteri korur */
 .pz-ph{font-size:52px;font-weight:900;line-height:.98;letter-spacing:-2.4px;color:var(--text);position:relative;z-index:2;font-variant-numeric:tabular-nums}
 .pz-hl{display:inline-block;background:#19E68C;color:#05130B;padding:0 .12em;margin:0 -.03em;border-radius:.14em;transform:rotate(-1.5deg)}
 .pz-hl.w{background:var(--text);color:#0A0A0D}
@@ -7569,7 +7570,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.19 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.20 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -19798,13 +19799,21 @@ function _catColorOwner(hex, type, selfId) { // bu rengi (ya da çok yakınını
   const a = _hexRgb(hex); if (!a) return null;
   return allCategories().find(c => { if (c.id === selfId || (c.type || 'expense') !== type) return false; const b = _hexRgb(c.color); return b && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 42; }) || null;
 }
+function _catPalMix(hex, to, k) { const a = _hexRgb(hex), b = _hexRgb(to); return '#' + a.map((v, i) => Math.round(v * (1 - k) + b[i] * k).toString(16).padStart(2, '0')).join(''); }
+function _catPalList(type, selfId) { // V103.20: boş renk kalmadıkça palet büyür: önce açık tonlar, sonra koyu tonlar
+  const base = CAT_PALETTE.map(c => c.toLowerCase()), free = L => L.some(c => !_catColorOwner(c, type, selfId));
+  let L = base.slice(); if (free(L)) return L;
+  L = L.concat(base.map(c => _catPalMix(c, '#ffffff', .45))); if (free(L)) return L;
+  return L.concat(base.map(c => _catPalMix(c, '#000000', .38)));
+}
 function _catPalRender(which) { // which: 'new' | 'edit'
   const N = which === 'new', host = document.getElementById(N ? 'newCatPal' : 'catEditPal'), inp = document.getElementById(N ? 'newCatColor' : 'catEditColor'); if (!host || !inp) return;
   const selfId = N ? null : _catEditId, type = N ? _newCatType : ((allCategories().find(c => c.id === _catEditId) || {}).type || 'expense');
   let cur = String(inp.value || '').toLowerCase();
-  if (N && (!cur || _catColorOwner(cur, type, null))) { cur = (CAT_PALETTE.find(c => !_catColorOwner(c, type, null)) || CAT_PALETTE[0]).toLowerCase(); inp.value = cur; try { updateNewCatIconColor(cur); } catch (e) {} } // yeni kategori boştaki ilk renkle açılır
-  const list = CAT_PALETTE.map(c => c.toLowerCase()); if (cur && !list.includes(cur)) list.unshift(cur);
-  host.innerHTML = list.map(c => { const sel = c === cur, own = sel ? null : _catColorOwner(c, type, selfId); return '<button type="button" class="cc-sw' + (sel ? ' sel' : '') + (own ? ' used' : '') + '" style="--c:' + c + '"' + (own ? ' disabled aria-label="' + esc(own.name) + ' kullanıyor"' : ' onclick="_catPalPick(\'' + which + '\',\'' + c + '\')"') + '></button>'; }).join('');
+  const list = _catPalList(type, selfId), full = !list.some(c => !_catColorOwner(c, type, selfId)); // full: 66 rengin hepsi dolu → aynı renk yeniden seçilebilir
+  if (N && (!cur || _catColorOwner(cur, type, null))) { cur = (list.find(c => !_catColorOwner(c, type, null)) || list[0]).toLowerCase(); inp.value = cur; try { updateNewCatIconColor(cur); } catch (e) {} } // yeni kategori boştaki ilk renkle açılır
+  if (cur && !list.includes(cur)) list.unshift(cur);
+  host.innerHTML = list.map(c => { const sel = c === cur, own = sel || full ? null : _catColorOwner(c, type, selfId); return '<button type="button" class="cc-sw' + (sel ? ' sel' : '') + (own ? ' used' : '') + '" style="--c:' + c + '"' + (own ? ' disabled aria-label="' + esc(own.name) + ' kullanıyor"' : ' onclick="_catPalPick(\'' + which + '\',\'' + c + '\')"') + '></button>'; }).join('');
 }
 function _catPalPick(which, c) { const N = which === 'new'; document.getElementById(N ? 'newCatColor' : 'catEditColor').value = c; _catPalRender(which); try { N ? updateNewCatIconColor(c) : updateCatEditIconColor(c); } catch (e) {} }
 function setNewCatType(type) {
@@ -19819,7 +19828,7 @@ function addCategory() {
   const color = document.getElementById('newCatColor').value;
   const emoji = document.getElementById('newCatEmoji').value || 'tag';
   if (!name) { showToast(TOAST_WARN + ' Kategori adı gerekli'); return; }
-  { const _o = _catColorOwner(color, _newCatType, null); if (_o) { showToast(TOAST_WARN + ' Bu renk “' + esc(_o.name) + '” kategorisinde — başka bir renk seç'); return; } } // V103.19
+  { const _o = _catColorOwner(color, _newCatType, null); if (_o && _catPalList(_newCatType, null).some(c => !_catColorOwner(c, _newCatType, null))) { showToast(TOAST_WARN + ' Bu renk “' + esc(_o.name) + '” kategorisinde — başka bir renk seç'); return; } } // V103.19
   data.categories.push({ id: 'cat_' + uid(), name, color, emoji, keywords: [], type: _newCatType });
   save();
   document.getElementById('newCatName').value = '';
