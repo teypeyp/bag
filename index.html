@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V103.19: Formlar ve kategori renkleri. Kart ekleme formu üç adım (Kart · Bugünkü borç · Faiz ve ödeme planı), "asgarisini ödedin mi?" sorusu ve düz cümleyle özet. Kategori rengi artık hazır paletten seçilir (22 ayrı renk); aynı türde başka kategorinin kullandığı ya da ona çok yakın renk seçilemez. Kategori seçimi yenilendi: 4 sütun, yuvarlak renkli simge, seçili kategori kendi renginde. Siluet'te kategori renkleri Özet dağılım listesinde (simge + çubuk) ve kategori seçiminde görünür. -->
 <!-- V103.18: Kredi kartı kartı daha anlaşılır (dört tema). Büyük rakam artık Güncel Borç (eskiden Güncel Dönem Harcaması); altında ne yapılacağını söyleyen tek cümle; ekstre kutusunda "Öde ›"; kutuda Bu dönem harcama, Önceki ekstreden devreden, Kesimde tahmini faiz, Bu ay ödeme planı satırları ve "Kaç ayda biter? Hesapla ›". Ayrı kırmızı "Devreden borç" kutusu ve "Asgari ödeme" satırı kalktı (bilgi cümlede ve ekstre kutusunda). -->
 <!-- V103.17: İşlemi Düzenle sayfasında cüzdan ve ödeme yöntemi (Nakit / Banka, kart) seçilebiliyor; Gider sayfasındaki aynı düğmeler. "Kart faizi" işleminin tutarı artık düzenlenebiliyor (V103.14'te "kesilmiş ekstre" uyarısına takılıyordu). -->
 <!-- V103.16: Karşılaştır'da 'kalem kalem' bölümü dört temada aynı sistemle çalışıyor (Siluet'teki gibi): her kalem ayrı kart, içinde 6 aylık dolgulu çizgi; karşılaştırılan iki ay vurgulu, rakam noktasının yanında, bu ay kesik çizgi, gelmemiş aylar soluk. Klasik'te kategori renginde çizgi + simge, Poster'de kalın çizgi + kare işaret + çıkartma, Gece'de ince çizgi + ters etiket. Hesap aynı (_cmpMonth, _slArea). Siluet değişmedi. -->
@@ -388,6 +389,20 @@ html,body{height:100%;margin:0;padding:0}body{background:var(--bg);color:var(--t
 .cat-cell-icon{width:38px;height:38px;border-radius:12px;background:var(--surface3);display:flex;align-items:center;justify-content:center}
 .cat-cell-name{font-size:10px;font-weight:700;color:var(--muted);text-align:center;line-height:1.2}
 .cat-cell.selected .cat-cell-name{color:var(--text)}
+/* V103.19: kategori seçimi · 4 sütun, yuvarlak simge kategori renginde, seçili hücre kendi renginde */
+.cat-grid{grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:359px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+.cat-cell{padding:11px 3px 9px;border-radius:16px;gap:7px;border-color:transparent}
+.cat-cell-icon{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--cc,#6B7280) 17%,transparent)}
+.cat-cell.selected{border-color:var(--cc,var(--sheet-accent))!important;background:color-mix(in srgb,var(--cc,#6B7280) 13%,transparent)!important;box-shadow:0 0 0 1px var(--cc,var(--sheet-accent))}
+.cat-cell.selected .cat-cell-icon{background:var(--cc,var(--sheet-accent))}
+.cat-cell.selected .cat-cell-icon svg,.cat-cell.selected .cat-cell-icon svg :not([stroke="none"]){stroke:#0B0B0D!important}
+/* V103.19: kategori renk paleti */
+.cc-pal{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;padding:12px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm)}
+.cc-sw{aspect-ratio:1;border-radius:50%;border:none;padding:0;background:var(--c);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.cc-sw.sel{box-shadow:0 0 0 2.5px var(--surface2),0 0 0 4.5px var(--c)}
+.cc-sw.used{opacity:.16;cursor:not-allowed}
+.cc-pal-note{font-size:11px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:6px}
 
 /* AMOUNT SCREEN */
 .tx-amount-screen{padding:0 20px 12px}
@@ -3878,7 +3893,10 @@ html[data-skin="poster"] #dailyLimitSheet #dlAutoAmount[style*="warning"]{backgr
 html[data-skin="poster"] #dailyLimitSheet > div:nth-child(2) > div:first-child > div:first-child{font-size:24px!important;font-weight:900!important;letter-spacing:-.8px!important}
 html[data-skin="poster"] .cat-cell{background:var(--po-c2)!important;border:none!important;border-radius:16px!important}
 html[data-skin="poster"] .cat-cell-icon{background:var(--po-c)!important;border-radius:11px!important;transform:rotate(-5deg)}
-html[data-skin="poster"] .cat-cell.selected{background:var(--sk,var(--po-g))!important;box-shadow:none!important}
+html[data-skin="poster"] .cat-cell.selected{background:var(--cc,var(--sk,var(--po-g)))!important;box-shadow:none!important}
+html[data-skin="poster"] .cat-cell.selected .cat-cell-icon svg,html[data-skin="poster"] .cat-cell.selected .cat-cell-icon svg :not([stroke="none"]){stroke:var(--cc,#fff)!important}
+html[data-skin="siluet"] body .cat-cell:not(.selected) .cat-cell-icon svg,html[data-skin="siluet"] body .cat-cell:not(.selected) .cat-cell-icon svg :not([stroke="none"]){stroke:color-mix(in srgb,var(--cc,#fff) 78%,#fff)!important}
+html[data-skin="gece"] .cat-cell.selected .cat-cell-icon{background:none}
 html[data-skin="poster"] .cat-cell.selected .cat-cell-name{color:var(--po-ink)!important;font-weight:900!important}
 html[data-skin="poster"] .cat-cell.selected .cat-cell-icon{background:var(--po-ink)!important}
 html[data-skin="poster"] #incomeAddSheet,html[data-skin="poster"] #incomeEditSheet{--sk:var(--po-g)}
@@ -7551,7 +7569,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.18 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.19 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -7605,7 +7623,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
         <div style="display:flex;gap:8px">
           <div class="form-group" style="flex:1">
             <label class="form-label">Renk</label>
-            <input type="color" id="newCatColor" class="form-input" value="#4ADE80" style="height:44px;padding:4px" oninput="updateNewCatIconColor(this.value)">
+            <input type="hidden" id="newCatColor" value="#4ADE80"><div class="cc-pal" id="newCatPal"></div><div class="cc-pal-note">Soluk renkler başka bir kategoride kullanılıyor.</div>
           </div>
         </div>
         <div class="form-group">
@@ -7638,7 +7656,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
     </div>
     <div class="form-group">
       <label class="form-label">Renk</label>
-      <input type="color" id="catEditColor" class="form-input" style="height:44px;padding:4px" oninput="updateCatEditIconColor(this.value)">
+      <input type="hidden" id="catEditColor"><div class="cc-pal" id="catEditPal"></div><div class="cc-pal-note">Soluk renkler başka bir kategoride kullanılıyor.</div>
     </div>
     <button class="btn btn-primary btn-full" onclick="saveCatEdit()">Kaydet</button>
   </div>
@@ -7805,25 +7823,58 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
     <button class="add-sheet-close" onclick="closeCardAddSheet()">&times;</button>
   </div>
   <div class="add-sheet-body">
+    <div class="cc-divider-note" id="ccIntro" style="margin:0 0 6px">Bankanın uygulamasını aç, oradaki rakamları aynen yaz. Bilmediğini boş bırak; sonra “Düzenle”den eklersin.</div>
+    <div class="cc-divider" style="margin-top:10px"><span>1 · Kart</span></div>
     <div class="form-group">
       <label class="form-label">Kart İsmi</label>
       <input type="text" id="ccName" class="form-input" placeholder="Bonus, Maximum, Axess…">
     </div>
     <div class="form-group">
-      <label class="form-label">Limit</label>
-      <input type="text" id="ccLimit" class="form-input" placeholder="40.000" inputmode="numeric" oninput="fmtInput(this)">
+      <label class="form-label">Kart Limiti</label>
+      <input type="text" id="ccLimit" class="form-input" placeholder="50.000" inputmode="numeric" oninput="fmtInput(this);_ccAddEffect()">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div class="form-group">
-        <label class="form-label">Kesim Günü</label>
-        <input type="number" id="ccCutDay" class="form-input" placeholder="8" min="1" max="28" inputmode="numeric">
+        <label class="form-label">Ekstre Kesim Günü</label>
+        <input type="number" id="ccCutDay" class="form-input" placeholder="27" min="1" max="28" inputmode="numeric" oninput="_ccAddEffect()">
       </div>
       <div class="form-group">
         <label class="form-label">Son Ödeme Günü</label>
-        <input type="number" id="ccDueDay" class="form-input" placeholder="18" min="1" max="28" inputmode="numeric">
+        <input type="number" id="ccDueDay" class="form-input" placeholder="7" min="1" max="28" inputmode="numeric">
+      </div>
+    </div>
+    <div class="cc-divider-note" style="margin-top:-4px">Ayın kaçı olduğunu yaz. Tarih 27 Aralık ise 27.</div>
+
+    <div id="ccStartWrap">
+      <div class="cc-divider"><span id="ccStartDivider">2 · Bugünkü borç</span></div>
+      <div class="cc-divider-note" id="ccStartNote">Kartta borcun yoksa bu bölümü boş geç.</div>
+      <div class="form-group">
+        <label class="form-label">Son Ekstreden Kalan Borç</label>
+        <input type="text" id="ccStartStmt" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_ccAddEffect()">
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="ccStartDebtLabel">Dönem İçi Harcama</label>
+        <input type="text" id="ccStartDebt" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_ccAddEffect()">
+        <div id="ccStartDebtHint" style="display:none;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5"></div>
+      </div>
+      <div class="form-group" id="ccMinAskWrap">
+        <label class="form-label">Bu ekstrenin asgarisini ödedin mi?</label>
+        <div class="cc-seg-row">
+          <button type="button" class="cc-seg-btn" id="ccMinPaidN" onclick="_ccSetMinPaid(false)">Henüz ödemedim</button>
+          <button type="button" class="cc-seg-btn" id="ccMinPaidY" onclick="_ccSetMinPaid(true)">Ödedim</button>
+        </div>
+      </div>
+      <div class="form-group" id="ccMinLeftWrap" style="display:none">
+        <label class="form-label">Kalan Asgari Ödeme</label>
+        <input type="text" id="ccMinLeft" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
+      </div>
+      <div class="form-group" id="ccCarriedWrap" style="display:none">
+        <label class="form-label">Devreden Borç</label>
+        <input type="text" id="ccStartCarried" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
       </div>
     </div>
 
+    <div class="cc-divider"><span>3 · Faiz ve ödeme planı · istersen</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div class="form-group">
         <label class="form-label">Aylık Faiz Oranı (%)</label>
@@ -7837,39 +7888,17 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
         </div>
       </div>
     </div>
+    <div class="cc-divider-note" style="margin-top:-4px">Faiz bankada ekstre ayrıntısında “Alışveriş Faiz Oranı” diye yazar. Yazarsan kesimde binecek faizi baştan görürsün.</div>
     <div class="form-group">
-      <label class="form-label">Aylık Ödeme Planı</label>
+      <label class="form-label">Her Ay Ne Kadar Ödeyeceksin?</label>
       <input type="text" id="ccPlanPay" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_ccAddEffect()">
-      <div class="cc-divider-note" style="margin:6px 0 0">Bu karta her ay ödemeyi düşündüğün tutar. Kalan ve günlük limit bu parayı baştan ayırır. Boş bırakabilirsin.</div>
+      <div class="cc-divider-note" style="margin:6px 0 0">Yazarsan bu para her ay Kalan’dan ve günlük limitinden baştan ayrılır.</div>
     </div>
-    <div class="cc-divider-note" style="margin-top:-4px">Faiz oranı bankanın uygulamasında ekstre ayrıntısında “Alışveriş Faiz Oranı” diye yazar. Boş bırakırsan faiz hesaplanmaz.</div>
 
-    <div id="ccStartWrap">
-      <div class="cc-divider"><span id="ccStartDivider">Mevcut Durum · Opsiyonel</span></div>
-      <div class="cc-divider-note" id="ccStartNote">Kartını bugünkü hâliyle gir. Bu tutarlar geçmişte harcandığı için günlük limite ve istatistiklere <b style="color:var(--text)">girmez</b> — sadece kart borcunu oluşturur.</div>
-      <div class="form-group">
-        <label class="form-label" id="ccStartDebtLabel">Dönem İçi Harcama</label>
-        <input type="text" id="ccStartDebt" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
-        <div id="ccStartDebtHint" style="display:none;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5"></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Son Ekstreden Kalan Borç</label>
-        <input type="text" id="ccStartStmt" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Kalan Asgari Ödeme</label>
-        <input type="text" id="ccMinLeft" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
-      </div>
-      <div class="form-group" id="ccCarriedWrap" style="display:none">
-        <label class="form-label">Devreden Borç</label>
-        <input type="text" id="ccStartCarried" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this)">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Devam Eden Taksitler</label>
-        <div class="cc-inst-head"><span>Ne</span><span>Aylık</span><span>Kalan Ay</span><span></span></div>
-        <div id="ccInstList"></div>
-        <button class="cc-add-inst" onclick="addCardInstRow()">+ Taksit Ekle</button>
-      </div>
+    <div class="form-group">
+      <div class="cc-inst-head" id="ccInstHead" style="display:none"><span>Ne</span><span>Aylık</span><span>Kalan Ay</span><span></span></div>
+      <div id="ccInstList"></div>
+      <button class="cc-add-inst" onclick="addCardInstRow()">+ Devam eden taksit ekle</button>
     </div>
 
     <div class="cc-effect" id="ccAddEffect" style="margin-bottom:14px"></div>
@@ -11095,7 +11124,7 @@ function openEditTx(id) {
       const icon = catIconSvg(cat, 20);
       const sel  = cat.id === _editTxCat;
       return `<div class="cat-cell${sel ? ' selected' : ''}" id="editcat_${cat.id}"
-        style="${sel ? `--sheet-accent:${accentColor};--sheet-accent-dim:${accentDim};border-color:${accentBorder};background:${accentDim}` : ''}"
+        style="--cc:${cat.color || '#6B7280'};${sel ? `--sheet-accent:${accentColor};--sheet-accent-dim:${accentDim};border-color:${accentBorder};background:${accentDim}` : ''}"
         onclick="selectEditCat('${cat.id}','${accentColor}','${accentDim}','${accentBorder}')">
         <div class="cat-cell-icon">${icon}</div>
         <div class="cat-cell-name">${esc(cat.name)}</div>
@@ -11304,7 +11333,7 @@ function _buildSheetCatGrid() {
   grid.innerHTML = cats.map(cat => {
     const icon = catIconSvg(cat, 20);
     const sel  = _sheetCatId === cat.id ? ' selected' : '';
-    return `<div class="cat-cell${sel}" id="catcell_${cat.id}"
+    return `<div class="cat-cell${sel}" id="catcell_${cat.id}" style="--cc:${cat.color || '#6B7280'}"
       ontouchend="event.preventDefault();txSheetSelectCat('${cat.id}')"
       onclick="txSheetSelectCat('${cat.id}')">
       <div class="cat-cell-icon">${icon}</div>
@@ -11605,8 +11634,9 @@ function _cardInstPlan() { // V101.1: kart taksitleri — kaç ay sonra başlıy
 }
 // V103.14: kart faizi ve asgari ödeme. Faiz = günlük bakiye × aylık oran / 30, üstüne vergiler (KKDF %15 + BSMV %15). Tahmindir; banka birkaç lira farklı kesebilir.
 const CARD_FZ_TAX = 0.30;
-let _ccMinPct = 20;
-function _ccSetMin(p) { _ccMinPct = p === 40 ? 40 : 20; const a = document.getElementById('ccMin20'), b = document.getElementById('ccMin40'); if (a) a.classList.toggle('active', _ccMinPct === 20); if (b) b.classList.toggle('active', _ccMinPct === 40); }
+let _ccMinPct = 20, _ccMinPaid = false;
+function _ccSetMinPaid(v) { _ccMinPaid = !!v; const n = document.getElementById('ccMinPaidN'), y = document.getElementById('ccMinPaidY'); if (n) n.classList.toggle('active', !_ccMinPaid); if (y) y.classList.toggle('active', _ccMinPaid); _ccAddEffect(); }
+function _ccSetMin(p) { setTimeout(_ccAddEffect, 0); _ccMinPct = p === 40 ? 40 : 20; const a = document.getElementById('ccMin20'), b = document.getElementById('ccMin40'); if (a) a.classList.toggle('active', _ccMinPct === 20); if (b) b.classList.toggle('active', _ccMinPct === 40); }
 function _ccRateIn() { const v = parseFloat(String(document.getElementById('ccRate').value || '').replace('%', '').replace(',', '.')); return v > 0 && v < 20 ? Math.round(v * 100) / 100 : 0; }
 function _cardRateTxt(c) { return '%' + String(c.rate).replace('.', ','); }
 function _cardMinPct(c) { return c.minPct === 40 ? 40 : 20; }
@@ -11839,8 +11869,8 @@ function openCardAddSheet() {
   document.getElementById('ccStartWrap').style.display = 'block';
   document.getElementById('ccCarriedWrap').style.display = 'none';
   document.getElementById('ccStartDebtHint').style.display = 'none';
-  document.getElementById('ccStartDivider').textContent = 'Mevcut Durum · Opsiyonel';
-  document.getElementById('ccStartNote').innerHTML = 'Kartını bugünkü hâliyle gir. Bu tutarlar geçmişte harcandığı için günlük limite ve istatistiklere <b style="color:var(--text)">girmez</b> — sadece kart borcunu oluşturur.';
+  document.getElementById('ccStartDivider').textContent = '2 · Bugünkü borç'; document.getElementById('ccIntro').style.display = ''; document.getElementById('ccMinAskWrap').style.display = ''; document.getElementById('ccMinLeftWrap').style.display = 'none'; _ccSetMinPaid(false);
+  document.getElementById('ccStartNote').innerHTML = 'Kartta borcun yoksa bu bölümü boş geç.';
   document.getElementById('ccStartDebtLabel').textContent = 'Dönem İçi Harcama';
   document.getElementById('ccRate').value = ''; document.getElementById('ccPlanPay').value = ''; document.getElementById('ccMinLeft').value = ''; _ccSetMin(20);
   _ccAddEffect();
@@ -11863,8 +11893,8 @@ function openCardEdit(id) {
   document.getElementById('ccDueDay').value = c.dueDay;
   // V69.1: mevcut durum alanlarını düzenlemede de göster ve doldur
   document.getElementById('ccStartWrap').style.display = 'block';
-  document.getElementById('ccStartDivider').textContent = 'Mevcut Durum · Düzelt';
-  document.getElementById('ccStartNote').innerHTML = 'Bu tutarlar kart borcunu oluşturur; günlük limite ve istatistiklere <b style="color:var(--text)">girmez</b>. Gerçek kart harcamalarından gelen tutar buradan değil, işlemin kendisinden düzenlenir.';
+  document.getElementById('ccStartDivider').textContent = '2 · Borç · düzelt'; document.getElementById('ccIntro').style.display = 'none'; document.getElementById('ccMinAskWrap').style.display = 'none'; document.getElementById('ccMinLeftWrap').style.display = '';
+  document.getElementById('ccStartNote').innerHTML = 'Bankadaki rakamla tutmuyorsa buradan düzelt. Kartla yaptığın harcamalar buradan değil, işlemin kendisinden düzenlenir.';
   document.getElementById('ccStartDebtLabel').textContent = 'Dönem İçi Harcama (elle girilen)';
   document.getElementById('ccRate').value = c.rate > 0 ? String(c.rate).replace('.', ',') : ''; document.getElementById('ccMinLeft').value = _numIn(c.minDue); document.getElementById('ccPlanPay').value = _numIn(c.planPay); _ccSetMin(c.minPct === 40 ? 40 : 20);
   document.getElementById('ccStartDebt').value = _numIn(c.startDebt);
@@ -11931,13 +11961,20 @@ function _ccAddEffect() {
     el.innerHTML = rows;
     return;
   }
-  const debt = start + stmt;
-  if (debt <= 0 && instFuture <= 0) { el.innerHTML = _ccPlanEff(); return; }
-  let rows = '';
-  if (debt > 0) rows += '<div class="cc-eff-row"><span>Kart borcu</span><b style="color:var(--warning)">+' + fmtTL(Math.round(debt)) + '</b></div>';
-  if (instFuture > 0) rows += '<div class="cc-eff-row"><span>Gelecek ekstreler (taksit)</span><b style="color:var(--blue)">+' + fmtTL(Math.round(instFuture)) + '</b></div>';
-  rows += _ccPlanEff() || '<div class="cc-eff-row"><span>Günlük limit & istatistikler</span><b style="color:var(--muted)">Etkilenmez — geçmiş harcama</b></div>';
-  el.innerHTML = rows;
+  const debt = start + stmt; // V103.19: ekleme özetini düz cümleyle söyle
+  const _ih = document.getElementById('ccInstHead'); if (_ih) _ih.style.display = insts.length || document.querySelector('#ccInstList .cc-inst-row') ? '' : 'none';
+  const plan = parseNum((document.getElementById('ccPlanPay') || {}).value) || 0, lim = parseNum(document.getElementById('ccLimit').value) || 0;
+  if (debt <= 0 && instFuture <= 0 && !plan) { el.innerHTML = ''; return; }
+  const B = t => '<b style="color:var(--text);white-space:nowrap">' + t + '</b>'; let say = [];
+  if (debt > 0) say.push('Kart borcun ' + B(fmtTL(Math.round(debt))) + (lim > debt ? ', kullanılabilir limitin ' + B(fmtTL(Math.round(lim - debt - instFuture))) : '') + '.');
+  else say.push('Kartta borç yok.');
+  if (stmt > 0) say.push(_ccMinPaid ? 'Bu ekstrenin asgarisi ödenmiş.' : 'Bu ekstre için en az ' + B(fmtTL(Math.ceil(stmt * _ccMinPct / 100))) + ' ödemen gerekiyor.');
+  const cd = parseInt(document.getElementById('ccCutDay').value), rt = _ccRateIn();
+  if (stmt > 0 && rt > 0 && cd >= 1 && cd <= 28) { const lc = _lastCutDateStr(cd), nc = _nextCutDateStr(lc, cd), fz = _cardInterestEst({ id: '_yeni', rate: rt, statement: stmt, carried: 0, lastCut: lc }, nc); if (fz > 0) say.push('Tamamını ödemezsen ' + fmtDate(nc) + ' kesiminde yaklaşık ' + B(fmtTL(fz)) + ' faiz eklenecek.'); }
+  if (instFuture > 0) say.push('Gelecek ekstrelere ' + B(fmtTL(Math.round(instFuture))) + ' taksit yazılı.');
+  if (plan > 0) say.push('Her ay ' + B(fmtTL(plan)) + ' Kalan’dan ayrılacak' + (stmt > 0 && _ccMinPaid ? ' (gelecek aydan başlayarak).' : '.'));
+  if (debt > 0) say.push('Bu borç geçmiş harcaman; bugünkü Kalan’ı ve günlük limiti değiştirmez.');
+  el.innerHTML = '<div style="font-size:12px;font-weight:600;color:var(--muted);line-height:1.65">' + say.join(' ') + '</div>';
 }
 function saveCard() {
   const name = document.getElementById('ccName').value.trim();
@@ -11984,7 +12021,7 @@ function saveCard() {
   data.cards.push({
     id: uid(), name, limit, cutDay, dueDay,
     startDebt, statement: startStmt, carried: 0,
-    rate: _ccRateIn(), minPct: _ccMinPct, minDue: Math.min(startStmt, parseNum(document.getElementById('ccMinLeft').value) || 0), // V103.14
+    rate: _ccRateIn(), minPct: _ccMinPct, minDue: _ccMinPaid ? 0 : Math.ceil(startStmt * _ccMinPct / 100), // V103.14 · V103.19: "asgarisini ödedin mi?" sorusundan
     installments: insts,
     lastCut: _lastCutDateStr(cutDay),
     createdAt: today()
@@ -12827,7 +12864,7 @@ function _buildIncomeCatGrid(selectedId) {
     const sel = cat.id === _incCatNew;
     const icon = catIconSvg(cat, 20);
     return `<div class="cat-cell${sel?' selected':''}" id="inccatcell_${cat.id}"
-      style="${sel?'--sheet-accent:var(--accent);--sheet-accent-dim:var(--accent-dim);border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
+      style="--cc:${cat.color || '#6B7280'};${sel?'--sheet-accent:var(--accent);--sheet-accent-dim:var(--accent-dim);border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
       onclick="selectIncomeCatNew('${cat.id}')">
       <div class="cat-cell-icon">${icon}</div>
       <div class="cat-cell-name">${esc(cat.name)}</div>
@@ -12891,7 +12928,7 @@ function openIncomeEditSheet(id) {
       const sel = cat.id === _editIncomeCat;
       const icon = catIconSvg(cat, 20);
       return `<div class="cat-cell${sel?' selected':''}" id="editinccell_${cat.id}"
-        style="${sel?'border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
+        style="--cc:${cat.color || '#6B7280'};${sel?'border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
         onclick="selectEditIncomeCat('${cat.id}')">
         <div class="cat-cell-icon">${icon}</div>
         <div class="cat-cell-name">${esc(cat.name)}</div>
@@ -14323,7 +14360,7 @@ function openRecEditModal(id) {
       const sel = cat.id === _editRecCat;
       const icon = catIconSvg(cat, 20);
       return `<div class="cat-cell${sel?' selected':''}" id="editreccell_${cat.id}"
-        style="${sel?'--sheet-accent:var(--accent);border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
+        style="--cc:${cat.color || '#6B7280'};${sel?'--sheet-accent:var(--accent);border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
         onclick="selectEditRecCat('${cat.id}')">
         <div class="cat-cell-icon">${icon}</div>
         <div class="cat-cell-name">${esc(cat.name)}</div>
@@ -19089,6 +19126,7 @@ function _slArea(pts, o) {
   return `<svg width="${W}" height="${H}" style="display:block;overflow:visible">${g}</svg>`;
 }
 // V103.6: Siluet · Bu Ay Dağılım — halka yerine sıralı kalemler. Renk yok; ayırt etmeyi ad, simge, sıra ve çubuk boyu yapar. Rakamlar renderDonut ile aynı (ilk 6 + Diğer, %'ler _lrRound).
+function _slCatC(c) { const a = _hexRgb(c); if (!a) return 'var(--text)'; const m = v => Math.round(v * .8 + 235 * .2); return 'rgb(' + m(a[0]) + ',' + m(a[1]) + ',' + m(a[2]) + ')'; } // V103.19: Siluet'te kategori rengi, biraz yumuşatılmış
 function _slDist(slices, total, mode, mk) {
   const sub = document.getElementById('doughnutTotal'), host = document.getElementById('doughnutLegend'); if (!host) return;
   if (sub) sub.textContent = fmtNum(Math.round(total)) + '₺ toplam';
@@ -19097,7 +19135,7 @@ function _slDist(slices, total, mode, mk) {
   const dat = n => ({ Kira: 'Kira’ya', Market: 'Market’e', Diğer: 'diğer kalemlere' })[n] || (n + '’' + (/[aıou][^aeıioöuü]*$/i.test(n) ? 'a' : 'e'));
   host.innerHTML = `<div class="sl-dist">
     <div class="sl-dh"><span class="sl-dbig">%${pcts[0]}</span><span class="sl-dt">${mode === 'income' ? 'Gelirinin en büyük kaynağı' : 'En çok'} <b>${esc(top.name)}</b>${mode === 'income' ? '.' : ' kalemine gitti.'}</span></div>
-    ${slices.map((x, i) => `<div class="sl-dr"><span class="sl-di">${ic(x.id)}</span><div class="sl-dm"><div class="sl-dn"><span>${esc(x.name)}</span><b>${fmtTL(Math.round(x.v))}</b></div><div class="sl-dbar"><i style="width:${Math.max(2, x.v / max * 100)}%;opacity:${i ? .55 : 1}"></i></div></div><span class="sl-dp">%${pcts[i]}</span></div>`).join('')}
+    ${slices.map((x, i) => `<div class="sl-dr"><span class="sl-di" style="--cc:${_slCatC(x.color)}">${ic(x.id)}</span><div class="sl-dm"><div class="sl-dn"><span>${esc(x.name)}</span><b>${fmtTL(Math.round(x.v))}</b></div><div class="sl-dbar"><i style="width:${Math.max(2, x.v / max * 100)}%;background:${_slCatC(x.color)}"></i></div></div><span class="sl-dp">%${pcts[i]}</span></div>`).join('')}
   </div>`;
 }
 function setupChartObservers() {
@@ -19753,7 +19791,24 @@ function toggleNewCatForm() {
   if (!isOpen) { setNewCatType(_catTab === 'income' ? 'income' : 'expense'); buildNewCatIconPicker(); }
 }
 
+// V103.19: kategori renk paleti. Birbirinden ayrı 22 renk; aynı türde (gider/gelir) başka kategorinin rengi ya da ona çok yakın renk seçilemez.
+const CAT_PALETTE = ['#EF4444', '#F97316', '#F59E0B', '#FACC15', '#A3E635', '#4ADE80', '#10B981', '#14B8A6', '#06B6D4', '#38BDF8', '#3B82F6', '#6366F1', '#8B5CF6', '#C084FC', '#E879F9', '#EC4899', '#FB7185', '#B45309', '#A8A29E', '#64748B', '#FDBA74', '#93E3FD'];
+function _hexRgb(h) { h = String(h || '').trim().replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return isNaN(n) || h.length !== 6 ? null : [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function _catColorOwner(hex, type, selfId) { // bu rengi (ya da çok yakınını) kullanan aynı türdeki başka kategori; yoksa null
+  const a = _hexRgb(hex); if (!a) return null;
+  return allCategories().find(c => { if (c.id === selfId || (c.type || 'expense') !== type) return false; const b = _hexRgb(c.color); return b && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 42; }) || null;
+}
+function _catPalRender(which) { // which: 'new' | 'edit'
+  const N = which === 'new', host = document.getElementById(N ? 'newCatPal' : 'catEditPal'), inp = document.getElementById(N ? 'newCatColor' : 'catEditColor'); if (!host || !inp) return;
+  const selfId = N ? null : _catEditId, type = N ? _newCatType : ((allCategories().find(c => c.id === _catEditId) || {}).type || 'expense');
+  let cur = String(inp.value || '').toLowerCase();
+  if (N && (!cur || _catColorOwner(cur, type, null))) { cur = (CAT_PALETTE.find(c => !_catColorOwner(c, type, null)) || CAT_PALETTE[0]).toLowerCase(); inp.value = cur; try { updateNewCatIconColor(cur); } catch (e) {} } // yeni kategori boştaki ilk renkle açılır
+  const list = CAT_PALETTE.map(c => c.toLowerCase()); if (cur && !list.includes(cur)) list.unshift(cur);
+  host.innerHTML = list.map(c => { const sel = c === cur, own = sel ? null : _catColorOwner(c, type, selfId); return '<button type="button" class="cc-sw' + (sel ? ' sel' : '') + (own ? ' used' : '') + '" style="--c:' + c + '"' + (own ? ' disabled aria-label="' + esc(own.name) + ' kullanıyor"' : ' onclick="_catPalPick(\'' + which + '\',\'' + c + '\')"') + '></button>'; }).join('');
+}
+function _catPalPick(which, c) { const N = which === 'new'; document.getElementById(N ? 'newCatColor' : 'catEditColor').value = c; _catPalRender(which); try { N ? updateNewCatIconColor(c) : updateCatEditIconColor(c); } catch (e) {} }
 function setNewCatType(type) {
+  setTimeout(() => _catPalRender('new'), 0);
   _newCatType = type;
   document.getElementById('newCatTypeIncome').classList.toggle('active', type === 'income');
   document.getElementById('newCatTypeExpense').classList.toggle('active', type === 'expense');
@@ -19764,6 +19819,7 @@ function addCategory() {
   const color = document.getElementById('newCatColor').value;
   const emoji = document.getElementById('newCatEmoji').value || 'tag';
   if (!name) { showToast(TOAST_WARN + ' Kategori adı gerekli'); return; }
+  { const _o = _catColorOwner(color, _newCatType, null); if (_o) { showToast(TOAST_WARN + ' Bu renk “' + esc(_o.name) + '” kategorisinde — başka bir renk seç'); return; } } // V103.19
   data.categories.push({ id: 'cat_' + uid(), name, color, emoji, keywords: [], type: _newCatType });
   save();
   document.getElementById('newCatName').value = '';
@@ -19775,6 +19831,7 @@ function addCategory() {
 }
 
 function buildNewCatIconPicker() {
+  setTimeout(() => { try { _catPalRender('new'); } catch (e) {} }, 0); // V103.19
   const container = document.getElementById('newCatIconPicker');
   if (!container) return;
   // Kategoriler için ikon seti: CAT_ICONS + GOAL_ICONS birleşimi (unique id)
@@ -20134,7 +20191,7 @@ function openKeywordEdit(catId) {
   _catEditId = catId;
 
   document.getElementById('catEditName').value = cat.name;
-  document.getElementById('catEditColor').value = cat.color || '#4ADE80';
+  document.getElementById('catEditColor').value = (cat.color || '#4ADE80').toLowerCase(); _catPalRender('edit'); // V103.19
 
   // İkon picker
   const picker = document.getElementById('catEditIconPicker');
@@ -20487,7 +20544,7 @@ function _buildRecCatGrid(selectedId) {
     const sel = cat.id === _recCatNew;
     const icon = catIconSvg(cat, 20);
     return `<div class="cat-cell${sel?' selected':''}" id="reccatcell_${cat.id}"
-      style="${sel?'--sheet-accent:var(--accent);--sheet-accent-dim:var(--accent-dim);border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
+      style="--cc:${cat.color || '#6B7280'};${sel?'--sheet-accent:var(--accent);--sheet-accent-dim:var(--accent-dim);border-color:rgba(45,184,102,.45);background:var(--accent-dim)':''}"
       onclick="selectRecCatNew('${cat.id}')">
       <div class="cat-cell-icon">${icon}</div>
       <div class="cat-cell-name">${esc(cat.name)}</div>
