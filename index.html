@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V104: Birikim kutuları. Birikim Ekle'de tür seçilir: Para (bugünkü hedef), Altın, Döviz (dolar, euro, sterlin), Kripto, Vadeli. Altın/döviz/kripto miktarla tutulur, değeri güncel fiyatla hesaplanır (fiyatlar internetten, 10 dakikada bir; son fiyat cihazda saklanır). Her kutuda Para koy / Para al; hedeflerden de para alınabilir. Para koymak Kalan'dan düşer, gider sayılmaz; para almak cüzdana ve Kalan'a geri döner (yeni işlem türü: goalout, transfer). Cüzdan kartında Toplam Varlık'ın altında "+ birikimde X". -->
 <!-- V103.21: İşlemi düzenlemek artık Gider/Gelir ekleme sayfasının aynısında açılır (kategori hapı, büyük tutar, açıklama, Dün/Bugün, Nakit/kart/cüzdan düğmeleri). Eski "İşlemi Düzenle" sayfası (ayrı, eski görünümlü form) ekranda çıkmaz; kurallar aynı (saveTxEdit). Sabit gider, taksit ve birikim kaydında tutar kilitli. -->
 <!-- V103.20: Kategori renk paleti renkler bitince büyür: 22 renk dolunca açık tonlar, onlar da dolunca koyu tonlar eklenir (66 renge kadar). Hepsi dolarsa aynı renk yeniden seçilebilir; kategori eklemek hiçbir zaman engellenmez. -->
 <!-- V103.19: Formlar ve kategori renkleri. Kart ekleme formu üç adım (Kart · Bugünkü borç · Faiz ve ödeme planı), "asgarisini ödedin mi?" sorusu ve düz cümleyle özet. Kategori rengi artık hazır paletten seçilir (22 ayrı renk); aynı türde başka kategorinin kullandığı ya da ona çok yakın renk seçilemez. Kategori seçimi yenilendi: 4 sütun, yuvarlak renkli simge, seçili kategori kendi renginde. Siluet'te kategori renkleri Özet dağılım listesinde (simge + çubuk) ve kategori seçiminde görünür. -->
@@ -2259,6 +2260,13 @@ input[type=range].sc-range:active::-webkit-slider-thumb {
 .cc-minrow.nt b{color:var(--text)}.cc-minrow.cc-go{border-top:1px solid var(--border);margin-top:4px;padding-top:9px;cursor:pointer}.cc-minrow.cc-go span{color:var(--text)}.cc-minrow.cc-go b{color:var(--accent)}
 .cc-xr.cc-xr.nt b{color:var(--text)}.cc-xr.cc-xgo{cursor:pointer}.cc-xr.cc-xr.cc-xgo b{color:var(--accent)}.cc-xr.cc-xgo span{color:var(--text)}
 html[data-skin="poster"] .cc-say{margin:12px 4px 2px;font-weight:700}@media (max-width:360px){html[data-skin="poster"] .po-cc{aspect-ratio:auto}html[data-skin="poster"] .po-cc .po-cc-l{margin-top:14px}html[data-skin="poster"] .po-cc .po-stamp{position:static;align-self:flex-start;margin-top:12px;transform:rotate(-3deg)}}html[data-skin="siluet"] .cc-say{margin:12px 2px 4px}html[data-skin="gece"] .cc-say{margin:12px 0 2px;font-size:15px;font-weight:400}html[data-skin="gece"] .gcx-ks + .gcx-kr.cc-xr{margin-top:14px}
+.ku-btns{display:flex;gap:8px;margin:8px 0 6px}.ku-btns>button{flex:1}
+.ku-val{font-size:15px;font-weight:900;white-space:nowrap;margin-left:8px;font-variant-numeric:tabular-nums}
+.ku-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 10px;font-size:12px;font-weight:700;color:var(--muted)}.ku-head b{color:var(--text);white-space:nowrap}
+.ku-head button{background:none;border:none;padding:0;color:var(--muted);font:inherit;font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.ku-list>.goal-card{margin-bottom:10px}
+.ku-seg .cc-seg-btn{font-size:11px;padding:9px 2px;white-space:nowrap}
+.sav-line{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}.sav-line b{color:var(--text);font-weight:800}
 .cc-xbox{margin-top:8px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 13px}
 .cc-minrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:11px;font-weight:700;color:var(--muted)}
 .cc-minrow b{color:var(--warning);font-weight:800;white-space:nowrap}.cc-minrow.ok b{color:var(--accent)}
@@ -7571,7 +7579,7 @@ html[data-skin="gece"] body:not(#_gcx) .pz-row .a small,html[data-skin="gece"] b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v103.21 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -9650,6 +9658,7 @@ function calcBalance() {
     if (t.type === 'income') return t.date > _td ? s : s + t.amount; // V102.1: tarihi gelmemiş gelir henüz cepte değil
     // V69: kart harcaması bakiyeyi düşürmez — para ekstre ödemesinde (cardpay) çıkar
     if (t.type === 'expense' && t.payMethod === 'card') return s;
+    if (t.type === 'goalout') return s + t.amount; // V104: birikimden alınan para cüzdana döner
     return s - t.amount; // expense (nakit) + cardpay (transfer)
   }, 0);
 }
@@ -9666,7 +9675,7 @@ function calcMonthData(mk) {
 
 // V95.5: biten ayın "ay sonu kalan"ı — tek tanım: o ay giren para − o ay gerçekten çıkan para.
 // Sadece o ayın işlemlerine bakar; sonradan eklenen/silinen sabit gider, borç ya da hedef geçmiş ayı değiştirmez.
-function monthEndLeft(mk) { const md = calcMonthData(mk); return md.income - md.expense; }
+function monthEndLeft(mk) { const md = calcMonthData(mk); return md.income - md.expense + md.txs.filter(t => t.type === 'goalout').reduce((s, t) => s + t.amount, 0); } // V104: birikimden alınan para o ay cebe girdi (gelir sayılmaz ama kalan parayı artırır)
 // V95.6: tasarruf oranı — birikime yatırılan para harcama değil tasarruf sayılır: (kalan + birikime giden) / gelir
 function monthSavRate(mk) {
   const md = calcMonthData(mk); if (!(md.income > 0)) return null;
@@ -9699,6 +9708,7 @@ function calcFreeBudget(mk) {
     .reduce((s, t) => s + t.amount, 0);
   const goalExtra = txs.filter(t => t.isGoalDeposit && !t.goalMonthlyId).reduce((s, t) => s + t.amount, 0); // V100.10: elle birikime yatırılan — plan dışı ama cepten çıktı
   const debtExtra = txs.filter(t => t.isDebtExtra).reduce((s, t) => s + t.amount, 0); // V95.1: ekstra taksit
+  const goalOut = txs.filter(t => t.type === 'goalout').reduce((s, t) => s + t.amount, 0); // V104: birikimden alınan — Kalan'a geri döner
 
   const isCurrentMonth = mk === monthKey();
   const todayStr = today();
@@ -9733,7 +9743,7 @@ function calcFreeBudget(mk) {
       : 0;
   }
 
-  let available = (income - recTotal - debtTotal - goalTotal - savTarget) - budgetCharge - debtExtra - goalExtra; // V95.1
+  let available = (income - recTotal - debtTotal - goalTotal - savTarget) - budgetCharge - debtExtra - goalExtra + goalOut; // V95.1 · V104
   // V94.9: cepteki paradan fazlası harcanabilir gösterilmez. Takip dışı çıkışlar (kart ekstresi ödemesi, geçen aydan devreden açık)
   // hesaptan düşmüş ama bütçeye girmemiş olabilir → kalan para = min(bütçe, bakiye − ödenmemiş sabitler − birikim hedefi − cüzdanlarda kalan)
   let capGap = 0, cardPlan = 0;
@@ -9763,7 +9773,7 @@ function calcFreeBudget(mk) {
   const todayRemaining = daily - todayVarSpent;
   const baseDaily = available > 0 ? available / dim : 0;
 
-  return { cardPlan, debtExtra, goalExtra, capGap, income, expense, savTarget, recTotal, debtTotal, goalTotal, paidFixed, varSpent, available, remaining, unpaidFixed, daysLeft, daily, baseDaily, todayVarSpent, todayRemaining, budgetCharge };
+  return { cardPlan, debtExtra, goalExtra: goalExtra - goalOut, capGap, income, expense, savTarget, recTotal, debtTotal, goalTotal, paidFixed, varSpent, available, remaining, unpaidFixed, daysLeft, daily, baseDaily, todayVarSpent, todayRemaining, budgetCharge };
 }
 
 // =================== RENDER MONTHLY ===================
@@ -10857,7 +10867,7 @@ function renderTxList(container, txs, limitTo5, prefix) {
 
   for (const date of sortedDates) {
     const label = fmtDate(date);
-    const dayTotal = grouped[date].reduce((s,t) => t.type==='income' ? s+t.amount : t.type==='cardpay' ? s : s-t.amount, 0); // V101: ekstre ödemesi transfer, harcama değil
+    const dayTotal = grouped[date].reduce((s,t) => (t.type==='income' || t.type==='goalout') ? s+t.amount : t.type==='cardpay' ? s : s-t.amount, 0); // V101: ekstre ödemesi transfer, harcama değil
     const totalColor = dayTotal > 0 ? 'rgba(45,184,102,.5)' : dayTotal < 0 ? _ink(.25) : _ink(.15);
     const totalStr = (dayTotal >= 0 ? '+' : '−') + fmtTL(Math.abs(dayTotal));
     let itemsHtml = '';
@@ -10865,14 +10875,14 @@ function renderTxList(container, txs, limitTo5, prefix) {
       if (shownCount >= _txCap) break;
       const cat = getCat(t.category);
       const isIncome = t.type === 'income';
-      const isCardPay = t.type === 'cardpay'; // V69: ekstre ödemesi (transfer)
+      const isGoalOut = t.type === 'goalout', isCardPay = t.type === 'cardpay' || isGoalOut; // V69: ekstre ödemesi (transfer) · V104: birikimden alınan para da transfer
       const cardClass = isIncome ? 'tx-income-card' : 'tx-expense-card';
       const iconBg  = isCardPay ? _ink(.07) : isIncome ? 'rgba(45,184,102,.18)' : 'rgba(231,76,60,.15)';
       const iconStroke = isCardPay ? '#6E6D78' : isIncome ? '#2DB866' : '#e74c3c';
       const domId = pfx + t.id;
-      const catName = isCardPay ? (t.desc || 'Ekstre Ödemesi') : ((t.isDebt || t.isDebtExtra) && t.desc) ? t.desc : (t.type === 'income' && t.desc === 'Başlangıç bakiyesi') ? t.desc : cat.name; // V94.9: taksitler borç adıyla
+      const catName = isCardPay ? (t.desc || 'Ekstre Ödemesi') : ((t.isDebt || t.isDebtExtra || t.kutuId) && t.desc) ? t.desc : (t.type === 'income' && t.desc === 'Başlangıç bakiyesi') ? t.desc : cat.name; // V94.9: taksitler borç adıyla
       const hasDesc = !isCardPay && t.desc && t.desc !== catName;
-      const rawIcon = isCardPay ? CC_ICON : (_iconSvgById(cat.id) || _iconSvgById(cat.emoji) || CAT_ICONS.diger);
+      const rawIcon = isGoalOut ? KU_ICON.replace('stroke="currentColor" stroke-width="1.5"', 'stroke-width="1.5"') : isCardPay ? CC_ICON : (_iconSvgById(cat.id) || _iconSvgById(cat.emoji) || CAT_ICONS.diger);
       const iconHtml = rawIcon
         .replace('<svg ', `<svg width="20" height="20" style="flex-shrink:0" `)
         .replace(/stroke-width="1\.5"/g, `stroke-width="1.5" stroke="${iconStroke}"`);
@@ -10884,10 +10894,10 @@ function renderTxList(container, txs, limitTo5, prefix) {
       itemsHtml += `<div class="tx-item ${cardClass}${_freshTxView?' stagger-item':''}${t.id===_newTxId?' tx-enter':''}" id="tx_${domId}" onclick="toggleTxDelete('${t.id}','${pfx}')">
         <div class="tx-icon ${t.type}" style="background:${iconBg}">${iconHtml}</div>
         <div class="tx-info">
-          <div class="tx-desc">${esc(catName)}${cardBadge}${t.bankRef || t.source === 'bank' ? ' <span class="tx-bank-mark" title="Ekstreden">' + BS_MARK_SVG + '</span>' : ''}${isCardPay ? ' <span class="tx-card-badge" style="background:rgba(255,255,255,.07);color:var(--muted)">TRANSFER</span>' : ''}</div>
+          <div class="tx-desc">${esc(catName)}${cardBadge}${t.bankRef || t.source === 'bank' ? ' <span class="tx-bank-mark" title="Ekstreden">' + BS_MARK_SVG + '</span>' : ''}${isCardPay ? ' <span class="tx-card-badge" style="background:rgba(255,255,255,.07);color:var(--muted)">' + (isGoalOut ? 'BİRİKİMDEN' : 'TRANSFER') + '</span>' : ''}${t.kutuId && t.isGoalDeposit ? ' <span class="tx-card-badge" style="background:rgba(255,255,255,.07);color:var(--muted)">BİRİKİME</span>' : ''}</div>
         </div>
         <div class="tx-right">
-          <div class="tx-amount ${t.type}"${isCardPay ? ' style="color:var(--muted)"' : ''}>${t.type==='income' ? '+' : '−'}${fmtTL(t.amount)}</div>
+          <div class="tx-amount ${isGoalOut ? 'income' : t.type}"${isCardPay && !isGoalOut ? ' style="color:var(--muted)"' : ''}>${t.type==='income' || isGoalOut ? '+' : '−'}${fmtTL(t.amount)}</div>
           ${hasDesc ? `<div class="tx-sub-desc" id="txsub_${domId}">${esc(t.desc.length > 14 ? t.desc.slice(0,14) + '…' : t.desc)}</div>` : ''}
           ${isCardPay ? '' : `<button class="tx-action-btn edit-btn" id="txedit_${domId}" onclick="event.stopPropagation();openEditTx('${t.id}')" title="Düzenle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>`}
           <button class="tx-action-btn del-btn" id="txdel_${domId}" onclick="event.stopPropagation();deleteTx('${t.id}','${pfx}')" title="Sil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
@@ -11082,6 +11092,7 @@ function openEditTx(id) {
   if (!tx) return;
   // V69: transfer ve kesilmiş ekstre işlemleri düzenlenemez — kart senkronu bozulmasın
   if (tx.type === 'cardpay') { showToast(TOAST_WARN + ' Ekstre ödemesi düzenlenemez — silip yeniden ödeyebilirsin'); return; }
+  if (tx.type === 'goalout' || tx.kutuId) { showToast(TOAST_WARN + ' Birikim kaydı düzenlenemez — silip yeniden girebilirsin'); return; } // V104
   if (tx.payMethod === 'card' && tx.cardId) {
     const c = cardById(tx.cardId);
     if (c && tx.date <= c.lastCut && !tx.isCardInterest) { showToast(TOAST_WARN + ' Kesilmiş ekstredeki işlem düzenlenemez — silebilirsin'); return; } // V103.17: kart faizinin tutarı düzeltilebilir
@@ -11223,6 +11234,7 @@ function saveTxEdit() {
 function deleteTx(id, pfx) {
   const tx = data.transactions.find(t => t.id === id);
   if (!tx) return;
+  _kutuTxUndo(tx); // V104
   // V69: kart senkronizasyonu
   if (tx.type === 'cardpay' && tx.cardId) {
     const c = cardById(tx.cardId);
@@ -13496,15 +13508,198 @@ function acceptWishChallenge(wishId, monthlyAmount) {
 
 
 
+// ===== V103.22: Birikim kutuları — altın, döviz, kripto, vadeli. Hedefler (savingsGoals) aynen durur; kutular data.kutular'da. =====
+// Para koy = isGoalDeposit gideri (Kalan'dan düşer, değişken harcama sayılmaz). Para al = 'goalout' türü (transfer: bakiyeye ve Kalan'a geri döner, gelir sayılmaz).
+// Fiyatlar tarayıcıdan çekilir (Binance, yedek CoinGecko), 10 dakikada bir; son fiyat cihazda saklanır (vault_px). Uygulama yalnız takip eder.
+var KUTU_FX = { USD: 'dolar', EUR: 'euro', GBP: 'sterlin' }, KUTU_FXN = { USD: 'Dolar', EUR: 'Euro', GBP: 'Sterlin' };
+var KUTU_COINS = ['BTC', 'ETH', 'SOL', 'AVAX', 'BNB', 'XRP', 'DOGE', 'ADA', 'USDT'];
+var KUTU_CG = { BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', AVAX: 'avalanche-2', BNB: 'binancecoin', XRP: 'ripple', DOGE: 'dogecoin', ADA: 'cardano' };
+var KUTU_KL = { altin: 'Altın', doviz: 'Döviz', kripto: 'Kripto', vadeli: 'Vadeli' };
+var KU_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"/><path d="M12 7v10"/></svg>';
+var KU_ICON_V = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>';
+var _PX = null, _pxBusy = false;
+function _kutuAll() { if (!Array.isArray(data.kutular)) data.kutular = []; return data.kutular; }
+function _kutuAny() { return _kutuAll().length > 0; }
+function _pxLoad() { if (_PX) return _PX; try { _PX = JSON.parse(localStorage.getItem('vault_px') || 'null'); } catch (e) {} if (!_PX || !_PX.p) _PX = { ts: 0, p: {} }; return _PX; }
+function _pxOf(code) { const v = _pxLoad().p[code]; return v > 0 ? v : 0; }
+function _pxFmt(px) { if (data.hideAmounts) return '••••'; return px >= 100 ? fmtTL(Math.round(px)) : px.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + '₺'; }
+function _pxTime() { const t = _pxLoad().ts; if (!t) return ''; const d = new Date(t), n = new Date(); const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); return localDateStr(d) === localDateStr(n) ? hm : fmtDate(localDateStr(d)) + ' ' + hm; }
+async function pxRefresh(force, need) { // need: henüz kutu yokken de (ekleme formu açıkken) fiyat çek
+  if (!force && !need && !_kutuAll().some(k => k.kind !== 'vadeli')) return;
+  if (!force && Date.now() - _pxLoad().ts < 10 * 60 * 1000) return;
+  if (_pxBusy) return; _pxBusy = true; let p = null;
+  try {
+    const syms = ['USDTTRY', 'EURUSDT', 'GBPUSDT', 'PAXGUSDT'].concat(KUTU_COINS.filter(c => c !== 'USDT').map(c => c + 'USDT'));
+    const r = await fetch('https://api.binance.com/api/v3/ticker/price?symbols=' + encodeURIComponent(JSON.stringify(syms))); if (!r.ok) throw 0;
+    const m = {}; (await r.json()).forEach(x => { m[x.symbol] = +x.price; }); const u = m.USDTTRY; if (!(u > 0)) throw 0;
+    p = { USD: u, USDT: u, EUR: m.EURUSDT * u, GBP: m.GBPUSDT * u, XAU: m.PAXGUSDT * u / 31.1035 };
+    KUTU_COINS.forEach(c => { if (c !== 'USDT' && m[c + 'USDT'] > 0) p[c] = m[c + 'USDT'] * u; });
+  } catch (e) { p = null; }
+  if (!p) { try {
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether,pax-gold,' + Object.values(KUTU_CG).join(',') + '&vs_currencies=try,eur,gbp'); if (!r.ok) throw 0;
+    const j = await r.json(), u = j.tether.try; if (!(u > 0)) throw 0;
+    p = { USD: u, USDT: u, EUR: u / j.tether.eur, GBP: u / j.tether.gbp, XAU: j['pax-gold'].try / 31.1035 };
+    Object.keys(KUTU_CG).forEach(c => { const v = j[KUTU_CG[c]]; if (v && v.try > 0) p[c] = v.try; });
+  } catch (e) { p = null; } }
+  _pxBusy = false;
+  if (p) { Object.keys(p).forEach(k => { if (!(p[k] > 0) || !isFinite(p[k])) delete p[k]; }); _PX = { ts: Date.now(), p: Object.assign({}, _pxLoad().p, p) }; try { localStorage.setItem('vault_px', JSON.stringify(_PX)); } catch (e) {}
+    try { renderGoalsList(); _savHeroLine(); if (document.getElementById('kuSay')) _kutuFormSay(); if (document.getElementById('kutuSheet') && document.getElementById('kutuSheet').classList.contains('show')) _kutuSheetPx(); if (force) showToast(TOAST_OK + ' Fiyatlar güncellendi'); } catch (e) {} }
+  else if (force) showToast(TOAST_WARN + ' Fiyatlar alınamadı — internet bağlantını kontrol et');
+}
+function _kuNum(s) { s = String(s == null ? '' : s).trim().replace(/\s/g, ''); if (!s) return 0; if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); const v = parseFloat(s); return isFinite(v) && v > 0 ? v : 0; }
+function _kuQ(n) { n = +n || 0; return n.toLocaleString('tr-TR', { maximumFractionDigits: Math.abs(n) < 1 ? 6 : Math.abs(n) < 1000 ? 3 : 0 }); }
+function _kutuUnit(k) { return k.kind === 'altin' ? 'gram' : k.kind === 'doviz' ? (KUTU_FX[k.code] || k.code) : k.code; }
+function _dayDiff(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+function _vadeliValue(k, d) { const base = (k.cost || 0) + (k.accrued || 0), st = k.start || k.createdAt || d, to = k.end && d > k.end ? k.end : d; return base * (1 + (+k.rate || 0) / 100 * Math.max(0, _dayDiff(st, to)) / 365); }
+function _kutuValue(k) { if (k.kind === 'vadeli') return _vadeliValue(k, today()); const px = _pxOf(k.code); return px ? (k.qty || 0) * px : (k.cost || 0); }
+function _goalSaved(g) { return (g.deposits || []).reduce((s, d) => s + d.amount, 0); }
+function _savTotal() { return (data.savingsGoals || []).reduce((s, g) => s + _goalSaved(g), 0) + _kutuAll().reduce((s, k) => s + _kutuValue(k), 0); }
+function _kutuSub(k) {
+  if (k.kind === 'vadeli') { if (!k.end) return 'Yıllık %' + String(+k.rate || 0).replace('.', ',') + ' faiz'; const vEnd = _vadeliValue(k, k.end); return today() >= k.end ? 'Vadesi doldu · ' + fmtTL(Math.round(vEnd)) : 'Vade ' + fmtDate(k.end) + ' · ' + fmtTL(Math.round(vEnd)) + ' olacak'; }
+  const px = _pxOf(k.code), q = _kuQ(k.qty) + ' ' + _kutuUnit(k); if (!px) return q + ' · fiyat bekleniyor';
+  if (!(k.cost > 0)) return q + ' · bugün ' + _pxFmt(px);
+  const v = (k.qty || 0) * px, p = Math.round(Math.abs(v - k.cost) / k.cost * 100); return q + ' · ' + (p === 0 ? 'başa baş' : '%' + p + (v >= k.cost ? ' kârda' : ' zararda'));
+}
+function _kutuActs(k) { return `<button class="icon-action-btn danger-sm" onclick="event.stopPropagation();kutuDelete('${k.id}')"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Sil</button>`; }
+function _kutuRowsHTML() {
+  const L = _kutuAll(); if (!L.length && !(data.savingsGoals || []).length) return '';
+  const head = `<div class="ku-head"><span>Birikimin toplam <b>${fmtTL(Math.round(_savTotal()))}</b></span>${L.some(k => k.kind !== 'vadeli') ? `<button onclick="event.stopPropagation();pxRefresh(true)">${_pxTime() ? 'fiyatlar ' + _pxTime() + ' · ' : ''}yenile</button>` : ''}</div>`;
+  const ic = (k, sz) => (k.kind === 'vadeli' ? KU_ICON_V : KU_ICON).replace('<svg ', `<svg width="${sz}" height="${sz}" `);
+  const po = _isPo(), gc = !po && _isGc(), sl = !po && !gc && _isSl();
+  const rows = L.map(k => { const id = 'kutu_' + k.id, name = esc(k.name), sub = _kutuSub(k), val = fmtTL(Math.round(_kutuValue(k)));
+    const tap = m => `onclick="event.stopPropagation();kutuOpen('${k.id}','${m}')"`;
+    if (po) return _poRow({ id, lead: `<div class="po-ck ic">${ic(k, 20)}</div>`, name, sub, amt: val, extra: `<div class="ku-btns"><button class="po-pill o" ${tap('in')}>Para koy</button><button class="po-pill o" ${tap('out')}>Para al</button></div>`, actions: _kutuActs(k) });
+    if (gc) return _gcxRow({ id, icon: ic(k, 16), name, sub, status: `<span class="gcx-pct">${val}</span>`, extra: `<div class="ku-btns"><button class="gcx-link gcm" ${tap('in')}>Para koy +</button><button class="gcx-link gcm" ${tap('out')}>Para al −</button></div>`, actions: _kutuActs(k) });
+    if (sl) return _slpRow({ id, cls: 'slg', lead: `<div class="slc-ri">${ic(k, 20)}</div>`, name, sub, amt: val, extra: `<div class="ku-btns"><button class="slg-add" ${tap('in')}>Para koy</button><button class="slg-add" ${tap('out')}>Para al</button></div>`, actions: _kutuActs(k) });
+    return `<div class="goal-card" id="${id}" onclick="toggleItemExpand('${id}')"><div class="goal-header" style="pointer-events:none;user-select:none"><div class="goal-emoji-wrap" style="color:var(--accent)">${ic(k, 24)}</div><div style="flex:1;min-width:0"><div class="goal-title">${name}</div><div class="goal-subtitle">${sub}</div></div><div class="ku-val">${val}</div></div>
+      <div class="ku-btns"><button class="btn btn-ghost btn-sm" ${tap('in')}>Para koy</button><button class="btn btn-ghost btn-sm" ${tap('out')}>Para al</button></div><div class="item-actions-row"><div class="item-actions-inner">${_kutuActs(k)}</div></div></div>`;
+  }).join('');
+  return head + (L.length ? `<div class="${po ? 'po-list' : gc ? 'gcx-list' : sl ? 'slp-list' : 'ku-list'}">${rows}</div>` : '');
+}
+function _savHeroLine() { // Cüzdan kartında Toplam Varlık'ın altına: birikimdeki para (nakit ayrı, birikim ayrı)
+  document.querySelectorAll('.sav-line').forEach(e => e.remove()); const t = _savTotal(); if (!(t > 0.5)) return;
+  const bal = document.querySelector('#tab-aylik .hero-balance'); if (!bal) return;
+  bal.insertAdjacentHTML('afterend', `<div class="sav-line">+ birikimde <b>${fmtTL(Math.round(t))}</b></div>`);
+}
+// --- kutu ekle (Birikim Ekle sayfasında tür seçimi) ---
+var _kutuKind = 'para', _kutuCode = 'USD', _kutuNow = false;
+function _kutuKindSet(kind) {
+  _kutuKind = kind; _kutuNow = false; _kutuCode = kind === 'altin' ? 'XAU' : kind === 'kripto' ? 'BTC' : 'USD';
+  document.querySelectorAll('#kutuKindRow button').forEach(b => b.classList.toggle('active', b.dataset.k === kind));
+  const pw = document.getElementById('goalParaWrap'), kw = document.getElementById('kutuWrap'); if (!pw || !kw) return;
+  pw.style.display = kind === 'para' ? '' : 'none'; kw.style.display = kind === 'para' ? 'none' : '';
+  if (kind !== 'para') { _kutuFormRender(); if (kind !== 'vadeli') pxRefresh(false, true); }
+}
+function _kutuFormRender() {
+  const kw = document.getElementById('kutuWrap'), k = _kutuKind; if (!kw) return;
+  const seg = (arr, cur, fn) => `<div class="cc-seg-row ku-seg">${arr.map(([v, l]) => `<button type="button" class="cc-seg-btn${v === cur ? ' active' : ''}" onclick="${fn}('${v}')">${l}</button>`).join('')}</div>`;
+  let h = '';
+  if (k === 'doviz') h += `<div class="form-group"><label class="form-label">Hangi para?</label>${seg(Object.keys(KUTU_FXN).map(c => [c, KUTU_FXN[c]]), _kutuCode, '_kutuCodeSet')}</div>`;
+  if (k === 'kripto') h += `<div class="form-group"><label class="form-label">Hangisi?</label><div class="tx-pay-chips" style="padding:0">${KUTU_COINS.map(c => `<button type="button" class="tx-pay-chip${c === _kutuCode ? ' active' : ''}" onclick="_kutuCodeSet('${c}')">${c}</button>`).join('')}</div></div>`;
+  if (k === 'vadeli') h += `<div class="form-group"><label class="form-label">Hesabın adı</label><input type="text" id="kuName" class="form-input" placeholder="Vadeli hesap"></div>
+    <div class="form-group"><label class="form-label">Ne kadar yatırdın?</label><input type="text" id="kuTl" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_kutuFormSay()"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="form-group"><label class="form-label">Yıllık faiz (%)</label><input type="text" id="kuRate" class="form-input" placeholder="42" inputmode="decimal" oninput="_kutuFormSay()"></div>
+    <div class="form-group"><label class="form-label">Vade sonu</label><input type="date" id="kuEnd" class="form-input" oninput="_kutuFormSay()"></div></div>`;
+  else h += `<div class="form-group"><label class="form-label">${k === 'altin' ? 'Kaç gram?' : 'Ne kadar?'}</label><input type="text" id="kuQty" class="form-input" placeholder="${k === 'kripto' ? '0,05' : k === 'altin' ? '10' : '500'}" inputmode="decimal" oninput="_kutuFormSay()"></div>
+    <div class="form-group"><label class="form-label">Toplam kaç ₺ ödedin? <span style="color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0">(bilmiyorsan boş bırak)</span></label><input type="text" id="kuTl" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_kutuFormSay()"></div>`;
+  h += `<div class="form-group"><label class="form-label">Bu parayı ne zaman ayırdın?</label>${seg([['0', 'Önceden vardı'], ['1', 'Şimdi, cüzdanımdan']], _kutuNow ? '1' : '0', '_kutuNowSet')}</div><div class="cc-effect" id="kuSay" style="margin:0 0 14px"></div>`;
+  kw.innerHTML = h; _kutuFormSay();
+}
+function _kutuKeep(fn) { const keep = {}; ['kuName', 'kuQty', 'kuTl', 'kuRate', 'kuEnd'].forEach(i => { const e = document.getElementById(i); if (e) keep[i] = e.value; }); fn(); _kutuFormRender(); Object.keys(keep).forEach(i => { const e = document.getElementById(i); if (e) e.value = keep[i]; }); _kutuFormSay(); }
+function _kutuCodeSet(c) { _kutuKeep(() => { _kutuCode = c; }); }
+function _kutuNowSet(v) { _kutuKeep(() => { _kutuNow = v === '1'; }); }
+function _kutuFormSay() {
+  const el = document.getElementById('kuSay'); if (!el) return; const k = _kutuKind, tl = parseNum((document.getElementById('kuTl') || {}).value) || 0; let s = [];
+  const B = t => '<b style="color:var(--text);white-space:nowrap">' + t + '</b>';
+  if (k === 'vadeli') { const r = _kuNum((document.getElementById('kuRate') || {}).value), en = (document.getElementById('kuEnd') || {}).value; if (tl > 0 && r > 0 && en && en > today()) s.push('Vade sonunda yaklaşık ' + B(fmtTL(Math.round(tl * (1 + r / 100 * _dayDiff(today(), en) / 365)))) + ' olacak (brüt, vergi kesintisi hariç).'); }
+  else { const q = _kuNum((document.getElementById('kuQty') || {}).value), px = _pxOf(_kutuCode); if (px) s.push('Bugünkü fiyat ' + B(_pxFmt(px)) + (q > 0 ? '; elindekinin değeri ' + B(fmtTL(Math.round(q * px))) + '.' : '.')); else s.push('Fiyat birazdan gelecek; internet yoksa ödediğin tutar gösterilir.'); if (k === 'altin') s.push('Altın dünya fiyatından hesaplanır; kuyumcudaki fiyat biraz farklı olabilir.'); }
+  s.push(_kutuNow ? 'Bu para şimdi cüzdanından çıkacak ve Kalan’dan düşecek; gider sayılmaz.' : 'Cüzdanına ve Kalan’a dokunulmaz; yalnız birikimine eklenir.');
+  el.innerHTML = '<div style="font-size:12px;font-weight:600;color:var(--muted);line-height:1.65">' + s.join(' ') + '</div>';
+}
+function goalAddSave() { if (_kutuKind === 'para') { addGoalNew(); return; } kutuAddSave(); }
+function kutuAddSave() {
+  const k = _kutuKind, tl = parseNum((document.getElementById('kuTl') || {}).value) || 0; let o;
+  if (k === 'vadeli') { const r = _kuNum(document.getElementById('kuRate').value), en = document.getElementById('kuEnd').value, nm = document.getElementById('kuName').value.trim() || 'Vadeli hesap';
+    if (!tl) { showToast(TOAST_WARN + ' Yatırdığın tutarı yaz'); return; } if (!(r > 0) || r > 200) { showToast(TOAST_WARN + ' Yıllık faiz oranını yaz'); return; }
+    o = { id: uid(), kind: k, name: nm, cost: tl, accrued: 0, rate: r, end: en && en > today() ? en : '', start: today(), createdAt: today() };
+  } else { const q = _kuNum(document.getElementById('kuQty').value); if (!q) { showToast(TOAST_WARN + (k === 'altin' ? ' Kaç gram olduğunu yaz' : ' Miktarı yaz')); return; }
+    const px = _pxOf(_kutuCode); if (_kutuNow && !tl) { showToast(TOAST_WARN + ' Cüzdanından kaç ₺ çıktığını yaz'); return; }
+    o = { id: uid(), kind: k, code: _kutuCode, name: k === 'altin' ? 'Altın' : k === 'doviz' ? KUTU_FXN[_kutuCode] : _kutuCode, qty: q, cost: tl || (px ? Math.round(q * px) : 0), createdAt: today() }; }
+  { const _n = Date.now(); if (window._kuSaveAt && _n - window._kuSaveAt < 700) return; window._kuSaveAt = _n; }
+  _kutuAll().push(o);
+  if (_kutuNow) data.transactions.push({ id: uid(), type: 'expense', desc: o.name, amount: tl, date: today(), category: 'diger', isGoalDeposit: true, kutuId: o.id, kutuQty: o.qty || 0, ts: Date.now() });
+  save(); closeGoalAddSheet(); renderAll(); showToast(TOAST_OK + ' ' + esc(o.name) + ' birikimine eklendi'); if (k !== 'vadeli') pxRefresh(false);
+}
+function kutuDelete(id) { const k = _kutuAll().find(x => x.id === id); if (!k) return;
+  showConfirm('“' + esc(k.name) + '” birikimden kaldırılacak. Geçmişteki para koyma ve alma kayıtların silinmez; cüzdanına para eklenmez.', () => { data.kutular = _kutuAll().filter(x => x.id !== id); save(); renderAll(); showToast(TOAST_OK + ' Kaldırıldı'); }, 'Kaldır', 'Birikimden kaldır'); }
+// --- para koy / para al ---
+var _kuS = null;
+function _kutuSheetEnsure() { if (document.getElementById('kutuSheet')) return;
+  document.body.insertAdjacentHTML('beforeend', '<div class="add-sheet-overlay" id="kutuOverlay" onclick="if(event.target===this)kutuClose()"></div><div class="add-sheet" id="kutuSheet"><div class="add-sheet-handle"></div><div class="add-sheet-header"><div class="add-sheet-title" id="kutuTitle"></div><button class="add-sheet-close" onclick="kutuClose()">&#215;</button></div><div class="add-sheet-body" id="kutuBody"></div></div>'); }
+function kutuClose() { const o = document.getElementById('kutuOverlay'), s = document.getElementById('kutuSheet'); if (o) o.classList.remove('show'); if (s) s.classList.remove('show'); document.body.style.overflow = ''; _kuS = null; }
+function kutuOpen(id, mode, isGoal) {
+  const k = isGoal ? data.savingsGoals.find(g => g.id === id) : _kutuAll().find(x => x.id === id); if (!k) return;
+  const asset = !isGoal && k.kind !== 'vadeli', have = isGoal ? _goalSaved(k) : _kutuValue(k);
+  if (mode === 'out' && !(have > 0.5) && !(asset && k.qty > 0)) { showToast(TOAST_WARN + ' Burada alınacak para yok'); return; }
+  _kutuSheetEnsure(); _kuS = { id, mode, isGoal: !!isGoal, asset, tlTouched: false };
+  document.getElementById('kutuTitle').textContent = k.name + ' · ' + (mode === 'in' ? 'Para koy' : 'Para al');
+  const u = asset ? _kutuUnit(k) : ''; let h = `<div class="cc-effect" style="margin-top:0;margin-bottom:12px"><div class="cc-eff-row"><span>Şu an</span><b>${fmtTL(Math.round(have))}${asset ? ' · ' + _kuQ(k.qty) + ' ' + u : ''}</b></div>${asset ? '<div class="cc-eff-row"><span>Bugünkü fiyat</span><b id="kuPxNow"></b></div>' : ''}</div>`;
+  if (asset) h += `<div class="form-group"><label class="form-label" style="display:flex;justify-content:space-between"><span>${mode === 'in' ? 'Kaç ' + u + ' aldın?' : 'Kaç ' + u + ' sattın?'}</span>${mode === 'out' ? '<span style="color:var(--accent);cursor:pointer;text-transform:none;letter-spacing:0" onclick="_kutuAllOut()">Hepsi</span>' : ''}</label><input type="text" id="kuSQty" class="form-input" placeholder="0" inputmode="decimal" oninput="_kutuSheetQty()"></div>`;
+  h += `<div class="form-group"><label class="form-label" style="display:flex;justify-content:space-between"><span>${asset ? (mode === 'in' ? 'Toplam kaç ₺ ödedin?' : 'Eline kaç ₺ geçti?') : (mode === 'in' ? 'Ne kadar koyuyorsun?' : 'Ne kadar alıyorsun?')}</span>${!asset && mode === 'out' ? '<span style="color:var(--accent);cursor:pointer;text-transform:none;letter-spacing:0" onclick="_kutuAllOut()">Hepsi</span>' : ''}</label><input type="text" id="kuSTl" class="form-input" placeholder="0" inputmode="numeric" oninput="fmtInput(this);_kuS&&(_kuS.tlTouched=true)"></div>`;
+  h += `<div class="cc-divider-note" style="margin:0 0 14px">${mode === 'in' ? 'Para cüzdanından çıkar ve Kalan’dan düşer; gider sayılmaz.' : 'Para cüzdanına geri döner; Kalan’ın o kadar artar.'}</div><button class="btn btn-primary btn-full" onclick="kutuSave()">${mode === 'in' ? 'Para koy' : 'Para al'}</button><div style="height:8px"></div>`;
+  document.getElementById('kutuBody').innerHTML = h; _kutuSheetPx();
+  document.getElementById('kutuOverlay').classList.add('show'); document.getElementById('kutuSheet').classList.add('show'); document.body.style.overflow = 'hidden';
+  if (asset) pxRefresh(false, true);
+}
+function _kutuSheetPx() { const e = document.getElementById('kuPxNow'); if (!e || !_kuS) return; const k = _kutuAll().find(x => x.id === _kuS.id); if (!k) return; const px = _pxOf(k.code); e.textContent = px ? _pxFmt(px) + (_pxTime() ? ' · ' + _pxTime() : '') : 'bekleniyor'; }
+function _kutuSheetQty() { if (!_kuS || _kuS.tlTouched) return; const k = _kutuAll().find(x => x.id === _kuS.id); if (!k) return; const px = _pxOf(k.code), q = _kuNum(document.getElementById('kuSQty').value), e = document.getElementById('kuSTl'); if (px && e) e.value = q > 0 ? _numIn(Math.round(q * px)) : ''; }
+function _kutuAllOut() { if (!_kuS) return; const k = _kuS.isGoal ? data.savingsGoals.find(g => g.id === _kuS.id) : _kutuAll().find(x => x.id === _kuS.id); if (!k) return;
+  if (_kuS.asset) { document.getElementById('kuSQty').value = String(k.qty).replace('.', ','); _kuS.tlTouched = false; _kutuSheetQty(); } else document.getElementById('kuSTl').value = _numIn(Math.floor(_kuS.isGoal ? _goalSaved(k) : _kutuValue(k))); }
+function kutuSave() {
+  if (!_kuS) return; const S = _kuS, tl = parseNum(document.getElementById('kuSTl').value) || 0;
+  const k = S.isGoal ? data.savingsGoals.find(g => g.id === S.id) : _kutuAll().find(x => x.id === S.id); if (!k) return;
+  const q = S.asset ? _kuNum(document.getElementById('kuSQty').value) : 0;
+  if (S.asset && !q) { showToast(TOAST_WARN + ' Miktarı yaz'); return; } if (!tl) { showToast(TOAST_WARN + ' Tutarı yaz'); return; }
+  if (S.mode === 'out') { if (S.asset && q > (k.qty || 0) * 1.0000001) { showToast(TOAST_WARN + ' Elinde ' + _kuQ(k.qty) + ' ' + _kutuUnit(k) + ' var'); return; }
+    const have = S.isGoal ? _goalSaved(k) : _kutuValue(k); if (!S.asset && tl > have + 0.5) { showToast(TOAST_WARN + ' Burada ' + fmtTL(Math.floor(have)) + ' var'); return; } }
+  { const _n = Date.now(); if (window._kuSaveAt && _n - window._kuSaveAt < 700) return; window._kuSaveAt = _n; }
+  const fb0 = calcFreeBudget(currentMonth), txId = uid();
+  if (S.mode === 'in') {
+    if (S.isGoal) { openDepositModal(S.id); return; }
+    if (S.asset) { k.qty = (k.qty || 0) + q; k.cost = (k.cost || 0) + tl; }
+    else { const v = _vadeliValue(k, today()); k.accrued = Math.max(0, v - (k.cost || 0)); k.start = today(); k.cost = (k.cost || 0) + tl; }
+    data.transactions.push({ id: txId, type: 'expense', desc: k.name, amount: tl, date: today(), category: 'diger', isGoalDeposit: true, kutuId: k.id, kutuQty: q, ts: Date.now() });
+  } else {
+    let costPart = 0;
+    if (S.isGoal) k.deposits.push({ id: uid(), amount: -tl, date: today(), note: 'Para alındı', outTxId: txId });
+    else if (S.asset) { costPart = (k.cost || 0) * Math.min(1, q / (k.qty || q)); k.qty = Math.max(0, (k.qty || 0) - q); if (k.qty < 1e-9) k.qty = 0; k.cost = Math.max(0, (k.cost || 0) - costPart); }
+    else { const v = _vadeliValue(k, today()), r = Math.min(1, tl / (v || tl)), acc = Math.max(0, v - (k.cost || 0)); costPart = (k.cost || 0) * r; k.cost = Math.max(0, (k.cost || 0) - costPart); k.accrued = acc * (1 - r); k.start = today(); }
+    const o = { id: txId, type: 'goalout', desc: k.name + ' · birikimden', amount: tl, date: today(), category: 'diger', ts: Date.now() };
+    if (S.isGoal) o.goalId = k.id; else { o.kutuId = k.id; o.kutuQty = q; o.kutuCost = Math.round(costPart); }
+    data.transactions.push(o);
+  }
+  save(); kutuClose(); renderAll(); const fb1 = calcFreeBudget(currentMonth);
+  showToast(TOAST_OK + ' ' + fmtTL(tl) + (S.mode === 'in' ? ' birikime kondu' : ' cüzdanına döndü') + (Math.round(fb0.remaining) !== Math.round(fb1.remaining) ? ' — Kalan ' + fmtTL(Math.round(fb0.remaining)) + ' → ' + fmtTL(Math.round(fb1.remaining)) : ''));
+}
+function _kutuTxUndo(tx) { // deleteTx: kutuya ya da hedefe bağlı kayıt silinince birikim de geri alınır
+  if (tx.kutuId) { const k = _kutuAll().find(x => x.id === tx.kutuId); if (k) { if (tx.type === 'goalout') { if (k.kind !== 'vadeli') k.qty = (k.qty || 0) + (tx.kutuQty || 0); k.cost = (k.cost || 0) + (tx.kutuCost || 0); } else { if (k.kind !== 'vadeli') k.qty = Math.max(0, (k.qty || 0) - (tx.kutuQty || 0)); k.cost = Math.max(0, (k.cost || 0) - tx.amount); } } }
+  if (tx.type === 'goalout' && tx.goalId) { const g = data.savingsGoals.find(x => x.id === tx.goalId); if (g) g.deposits = (g.deposits || []).filter(d => d.outTxId !== tx.id); }
+}
+setTimeout(() => { try { pxRefresh(false); } catch (e) {} }, 2500);
+
+(function () { const f = renderWalletHero; renderWalletHero = function () { const r = f.apply(this, arguments); try { _savHeroLine(); } catch (e) {} return r; }; })();
 function _goalActs(g) { return `
+        <button class="icon-action-btn edit-sm" onclick="event.stopPropagation();kutuOpen('${g.id}','out',true)"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6l6 -6"/></svg>Para al</button>
         <button class="icon-action-btn stats" onclick="event.stopPropagation();openStatsPage('goal','${g.id}')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20v-8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8"/><path d="M10 20v-12a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12"/><path d="M17 20v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M3 20h18"/></svg>İstatistik</button>
         <button class="icon-action-btn edit-sm" onclick="event.stopPropagation();startEditGoal('${g.id}')"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Düzenle</button>
         <button class="icon-action-btn danger-sm" onclick="event.stopPropagation();deleteGoal('${g.id}')"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Sil</button>
       `; }
-function renderGoalsList() {
+function renderGoalsList() { _renderGoalsCore(); const el = document.getElementById('goalsList'); if (el) el.insertAdjacentHTML('beforeend', _kutuRowsHTML()); } // V104: hedeflerin altına kutular
+function _renderGoalsCore() {
   const mk = currentMonth;
   const el = document.getElementById('goalsList');
   if (!el) return;
+  if (!data.savingsGoals.length && _kutuAny()) { el.innerHTML = ''; return; }
   if (_isPo() && !data.savingsGoals.length) { el.innerHTML = _poEmpty('Henüz birikim yok', 'Tatil, araba, acil fon — hayalini ekle.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
   if (_isGc() && !data.savingsGoals.length) { el.innerHTML = _gcxEmpty('Henüz birikim yok.', 'Tatil, araba, acil fon — hayalini ekle.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
   if (_isSl() && !data.savingsGoals.length) { el.innerHTML = _slpEmpty('Henüz birikim yok', 'Tatil, araba, acil fon — hayalini ekle.', 'Birikim ekle', 'openGoalAddSheet()'); return; }
@@ -15414,7 +15609,7 @@ function _monthEndEst(fb) { // V100.2: Aylık Plan'daki "Bu gidişle ay sonu" il
   return { proj: Math.round(fb.remaining - st.avg * (dim - last)), avg: st.avg, left: dim - last };
 }
 function _capGapInfo(mk) { // V100.9: Kalan'ı hesaptaki paraya çeken fark nereden geliyor
-  const prior = data.transactions.reduce((s, t) => monthKey(t.date) >= mk ? s : t.type === 'income' ? s + t.amount : (t.type === 'expense' && t.payMethod === 'card') ? s : s - t.amount, 0);
+  const prior = data.transactions.reduce((s, t) => monthKey(t.date) >= mk ? s : (t.type === 'income' || t.type === 'goalout') ? s + t.amount : (t.type === 'expense' && t.payMethod === 'card') ? s : s - t.amount, 0);
   if (prior > -1 && mk === monthKey() && _cardPlanInfo(mk).due > 0.5) return { short: 'Kart ödemesi', long: 'Kart ödemesi (aylık plan)' }; // V103.15
   return prior <= -1 ? { short: 'Devreden', long: 'Önceki aylardan devreden açık' } : { short: 'Bütçe dışı', long: 'Bütçe dışı çıkış (kart ödemesi vb.)' };
 }
@@ -18506,7 +18701,7 @@ function renderOzetStats() {
   let _in = 0, _out = 0;
   data.transactions.forEach(t => {
     if (monthKey(t.date) !== mk) return;
-    if (t.type === 'income') _in += t.amount;
+    if (t.type === 'income' || t.type === 'goalout') _in += t.amount; // V104
     else if (!(t.type === 'expense' && t.payMethod === 'card')) _out += t.amount;
   });
   const subEl = document.getElementById('ozetBalanceSub');
@@ -20668,6 +20863,7 @@ function addDebtNew() {
 }
 
 function openGoalAddSheet() {
+  _kutuKindSet('para'); // V104
   document.getElementById('goalNameNew').value = '';
   document.getElementById('goalTargetNew').value = '';
   document.getElementById('goalMonthsNew').value = '';
@@ -21760,6 +21956,9 @@ setInterval(checkMonthRollover, 60000);
     <button class="add-sheet-close" onclick="closeGoalAddSheet()">&#215;</button>
   </div>
   <div class="add-sheet-body">
+    <div class="form-group"><label class="form-label">Ne biriktiriyorsun?</label>
+      <div class="cc-seg-row ku-seg" id="kutuKindRow"><button type="button" class="cc-seg-btn active" data-k="para" onclick="_kutuKindSet('para')">Para</button><button type="button" class="cc-seg-btn" data-k="altin" onclick="_kutuKindSet('altin')">Altın</button><button type="button" class="cc-seg-btn" data-k="doviz" onclick="_kutuKindSet('doviz')">Döviz</button><button type="button" class="cc-seg-btn" data-k="kripto" onclick="_kutuKindSet('kripto')">Kripto</button><button type="button" class="cc-seg-btn" data-k="vadeli" onclick="_kutuKindSet('vadeli')">Vadeli</button></div></div>
+    <div id="goalParaWrap">
     <div id="emojiGridSheet" class="emoji-grid"></div>
     <input type="hidden" id="goalEmojiNew" value="target">
     <div class="form-group"><label class="form-label">Birikim Adı</label>
@@ -21776,7 +21975,9 @@ setInterval(checkMonthRollover, 60000);
     <div class="form-group"><label class="form-label">Not <span style="color:var(--muted);font-weight:500">(isteğe bağlı)</span></label>
       <input type="text" id="goalNoteNew" class="form-input" placeholder="Bu hedef hakkında bir not..."></div>
     <div id="goalFeasBox" style="display:none"></div>
-    <button class="btn btn-primary btn-full" onclick="addGoalNew()">Kaydet</button>
+    </div>
+    <div id="kutuWrap" style="display:none"></div>
+    <button class="btn btn-primary btn-full" onclick="goalAddSave()">Kaydet</button>
   </div>
 </div>
 
