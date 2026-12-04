@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V104.14: Vault logosu ve uygulama ikonu. Sekmede yeni işaret (favicon), iPhone'da "Ana Ekrana Ekle" yapınca koyu zemin üstünde beyaz işaret; Android için manifest ikonları. Dosyalar ikon/ klasöründe; eski "V" harfli ikon kalktı. -->
 <!-- V104.13: iPhone Safari düzeltmesi (asıl neden). V104.12'den sonra da telefonda alt menü ve bazı ikonlar çizilmiyordu. İkonun içini boyayan parça yüksekliği sıfır olan bir çizgiydi; Safari kırpmayı maskeyle yaptığı durumlarda onu hiç çizmiyor. Boya artık gerçek alanı olan bir kutu (M0 0H24V24H0Z). Görüntü değişmedi. Test: safari_ikon.js artık sıfır alanlı boya kalmadığını ve eski (çok parçalı) kırpmada da çizildiğini sınıyor. -->
 <!-- V104.12: Safari düzeltmesi. V104.10–11'de çok parçalı ikonlar (alt menüde Aylık Plan, Özet, Hesap; Ulaşım, Yeme-İçme, Araç, Evcil Hayvan; Gelirler, Borçlar…) Safari'de hiç çizilmiyordu; yalnız Chromium'da denenmişti. Her ikonun dolu parçaları tek biçimde birleştirildi; 47 ikon Safari motorunda da çiziliyor. -->
 <!-- V104.11: Yeni ikonlar üç temada (Klasik ve Poster'e de bağlandı; renkler her temada eskisi gibi). Market ikonu sepet yerine alışveriş arabası (Ekn: 'araba daha mantıklı'). İkonlardaki oyuklar artık gerçek oyuk; zemin rengi ne olursa olsun aynı görünür. -->
@@ -142,8 +143,12 @@
 <!-- V92: PERFORMANS — (1) renderAll görünmeyen tab'ı çizmiyor (2) geçmiş listesi 60'ar sayfalama (3) save() 300ms debounce + güvenli flush (4) Chart.js lazy load + font non-blocking (5) animasyonlar hızlandı + grafik signature guard (6) 3 günde bir yedekleme popup'ı (Şimdi Yedekle / 3 Gün Sonra Hatırlat) (7) gizlilik gözü header'dan varlık kartının sağ üstüne taşındı. Tasarım ve özellikler birebir korundu. -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="VAULT">
-<meta name="theme-color" content="#0F0F11" id="metaTheme">
+<meta name="apple-mobile-web-app-title" content="Vault">
+<meta name="theme-color" content="#0B0B0C" id="metaTheme">
+<link rel="icon" href="ikon/favicon.ico" sizes="32x32">
+<link rel="icon" href="ikon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<link rel="manifest" href="ikon/site.webmanifest">
 <script>
 // V100: tema ilk boyamadan önce uygulanır · V103: ek tema (skin) da burada; ek temalar yalnız koyu
 (function(){try{var S=['poster','siluet'],o=[],s='';try{o=JSON.parse(localStorage.getItem('vault_skins')||'[]')||[];s=localStorage.getItem('vault_skin')||'';}catch(e){}if(S.indexOf(s)<0)s='';/* V103.4: kilit kapalı — satış gelince '||o.indexOf(s)<0' geri eklenir */if(s){document.documentElement.setAttribute('data-skin',s);var F={siluet:'family=Figtree:wght@400;500;600;700;800'}[s];if(F){var k=document.createElement('link');k.rel='stylesheet';k.id='skinFont_'+s;k.href='https://fonts.googleapis.com/css2?'+F+'&display=swap';document.head.appendChild(k);}}document.documentElement.setAttribute('data-theme','dark');try{localStorage.removeItem('vault_theme');}catch(e){}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
@@ -6040,7 +6045,7 @@ html[data-skin="siluet"] #onboarding .splash-dot.active{background:var(--text);b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.13 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.14 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
