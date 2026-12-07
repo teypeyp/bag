@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V104.17: Ay başı gelir yokken Cüzdan kartındaki açıklama paragrafı ve 'Gelirlere git' düğmesi kalktı (Ekn: 'yazı istemiyorum'); kartta yalnız büyük rakamlar: günlük limit — ve bu ay ödenecek. -->
+<!-- V104.16: Ay başında gelir girilmemişken Cüzdan kartı boş kalmıyor: günlük limit yerine 'gelirin gelince çıkar', bu ay ödenecek tutar, geçen ayın sonucu ve gelir yolu (düzenli gelir bekleniyorsa 'Gelirlere git'); üç temada. Derslerde dar/kısa ekranda (320, 375×667) rakamlar kesilmiyor, küçülüyor; maskot ve çıkartmalar yazının üstüne binince küçülüyor ya da o sayfada gizleniyor; hayal kartları başlığa binmiyor. Klasik simülasyon grafiğinde bayrak ve borç etiketleri çakışmıyor, kenardan taşmıyor. Klasik Özet'te boş Gelir & Gider ve Birikim grafiğinde kısa açıklama, '1₺ 1₺' ekseni yok. Siluet Hesap satırları 320'de kelime kelime kırılmıyor. -->
 <!-- V104.15: Üç kollu ekip testinin düzeltmeleri. Hesap: borçta taksit sayısı değişince kalan borç artık değişmiyor; kart kesiminde kendiliğinden yazılan taksit ve faiz günü kırmızıya boyamıyor, seriyi bozmuyor; para alınmış hedef silinince alma kaydı da siliniyor; gece yarısından hemen sonra ÖDE işareti doğru aya yazılıyor; içinden para alınmış birikimin koyma kaydı silinip birikim eksiye düşmüyor; farklı tutarda gelen maaş satırda gerçek tutarıyla; ekstrede 'taksit' Ulaşım sayılmıyor. Akış: içe aktarma yedeğe tam döner, bozuk dosya veriye dokunmaz; 1₺'den küçük tutar kaydedilmez; onay penceresinde ad bozulmuyor; Asgari Tuzağı dersi kart borcunu ikinci kez borç açmak yerine kartın Aylık Ödeme Planı'nı kurar; tutar gizliyken dağılım toplamı ve dersler de gizli; CSV ekstrede Türkçe sayı ve tarih doğru; dil düzeltmeleri. Görsel: Klasik'te uzun adlı satırlar ve Özet kutuları taşmıyor, Siluet kart satırında ikon, alışkanlık başlığı, 320'de yolculuk ızgarası ve karakter önizlemesi, Poster/Siluet 320'de tarih satırı. -->
 <!-- V104.14: Vault logosu ve uygulama ikonu. Sekmede yeni işaret (favicon), iPhone'da "Ana Ekrana Ekle" yapınca koyu zemin üstünde beyaz işaret; Android için manifest ikonları. Dosyalar ikon/ klasöründe; eski "V" harfli ikon kalktı. -->
 <!-- V104.13: iPhone Safari düzeltmesi (asıl neden). V104.12'den sonra da telefonda alt menü ve bazı ikonlar çizilmiyordu. İkonun içini boyayan parça yüksekliği sıfır olan bir çizgiydi; Safari kırpmayı maskeyle yaptığı durumlarda onu hiç çizmiyor. Boya artık gerçek alanı olan bir kutu (M0 0H24V24H0Z). Görüntü değişmedi. Test: safari_ikon.js artık sıfır alanlı boya kalmadığını ve eski (çok parçalı) kırpmada da çizildiğini sınıyor. -->
@@ -5285,6 +5287,10 @@ html[data-skin="siluet"] #onboarding .splash-dot.active{background:var(--text);b
  /* V103.13: gri filtre kaldırıldı — karakter düz açık siluet (aşağıdaki .vm-alive kuralları) */
 
 </style>
+<style id="v10416Fix">
+@media (max-width:360px){html[data-skin="siluet"] #walletNameInput{width:64px!important;min-width:0}html[data-skin="siluet"] #monthlyTarget{width:46px!important;min-width:0}html[data-skin="siluet"] .settings-row{gap:10px;padding:12px 14px 12px 10px}html[data-skin="siluet"] .settings-row-title{font-size:15px!important}html[data-skin="siluet"] .settings-row-sub{font-size:12px}html[data-skin="siluet"] .sk-ic{width:38px;height:38px}}
+.chart-wrap{position:relative}.ch-empty{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;font-weight:600;line-height:1.45;color:var(--muted);background:rgba(20,20,24,.82);border-radius:14px;padding:12px 14px;pointer-events:none}
+</style>
 <style id="v10415Fix">/* V104.15: görsel ekip denetimi — uzun ad ve dar ekran taşmaları */
 .collapsible-body > .collapsible-inner{min-width:0}
 .rec-item > div:first-child{min-width:0}
@@ -6055,7 +6061,7 @@ html[data-skin="siluet"] #onboarding .splash-dot.active{background:var(--text);b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.15 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.17 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -8460,6 +8466,12 @@ function _heroBubbleToggle() {
 }
 document.addEventListener('click', e => { const b = document.getElementById('heroBubble'); if (b && b.classList.contains('show') && !e.target.closest('#heroBubble') && !e.target.closest('.hero-balwrap')) b.classList.remove('show'); }, true);
 
+// V104.16–17: gelir girilmemiş ay (ay başı) — kart boş kalmasın: büyük rakamla bu ay ödenecek (yazı yok)
+function _nmInfo(fb) {
+  const exp = _incExpected(monthKey());
+  return { exp, pay: Math.round(fb.unpaidFixed || 0), act: exp > 0 ? '_nmGo()' : "openTxSheet('income')" };
+}
+function _nmGo() { switchTab('sabit'); try { if (!sectionState.income) toggleSection('income'); } catch (e) {} }
 function renderWalletHero(balance, fb) {
   const el = document.getElementById('walletHero');
   if (!el) return;
@@ -8517,7 +8529,21 @@ function renderWalletHero(balance, fb) {
         <div id="heroRemain" style="font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1;color:${remColor}">${fmtTL(Math.round(fb.remaining))}</div>
         <div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:4px">${fb.daysLeft} gün kaldı</div>${(() => { const ex = _incExpected(monthKey()); return ex > 0 ? `<div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:3px;opacity:.85">+${fmtTL(Math.round(ex))} bekleniyor</div>` : ''; })()}
       </div>
-    </div>` : '';
+    </div>` : (() => { const n = _nmInfo(fb); return `
+    <div style="height:1px;background:rgba(255,255,255,.06);margin:16px 0 14px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div style="min-width:0">
+        <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Günlük Limit</div>
+        <div style="font-size:36px;font-weight:900;letter-spacing:-1.5px;line-height:1;color:var(--muted)">—</div>
+        <div style="margin-top:6px;font-size:11px;font-weight:600;color:var(--muted)">gelirin gelince çıkar</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Bu Ay Ödenecek</div>
+        <div style="font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1;color:var(--text)">${n.pay > 0 ? fmtTL(n.pay) : '—'}</div>
+        <div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:4px">${fb.daysLeft} gün kaldı</div>${n.exp > 0 ? `<div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:3px;opacity:.85">+${fmtTL(Math.round(n.exp))} bekleniyor</div>` : ''}
+      </div>
+    </div>
+`; })();
 
   // Varlık kartı — birebir aynı (tasarım korunuyor), sadece carousel sayfasına sarıldı
   const walletCard = `
@@ -8598,6 +8624,10 @@ function _pzWalletCard(balance, fb, o) {
     const b = fmtTL(balance);
     head = `<div class="hero-balwrap" onclick="event.stopPropagation();_heroBubbleToggle()"><div class="pz-wph${big(b)}">Toplam<br>varlığın<br><span class="pz-hl${balance < 0 ? ' r' : ' w'} hero-balance">${b}</span></div></div>`;
     sticker = stk('gelirini girince limit çıkar', 'var(--surface3)', 'var(--text)');
+    const n = _nmInfo(fb); // V104.16
+    row = `<div class="pz-wrow">
+      <div style="min-width:0"><div class="pz-wk">Bu ay ödenecek</div><div class="pz-wv">${n.pay > 0 ? fmtTL(n.pay) : '—'}</div><div class="pz-ws">${fb.daysLeft} gün kaldı${n.exp > 0 ? ` · <span style="color:#19E68C">+${fmtTL(Math.round(n.exp))} bekleniyor</span>` : ''}</div></div>
+    </div>`;
   }
   return `<div class="wallet-hero-combined pz-wcard" id="heroRing"><div class="wallet-hero-inner"><div class="hero-top"><div style="width:100%">
     <div class="pz-wmas" id="pzWMas"></div>${head}<div class="pz-wst">${sticker}</div>
@@ -8615,7 +8645,10 @@ function _slWalletCard(balance, fb, o) {
   const tiles = fb.income > 0 ? `<div class="sl-tiles">
       <div class="sl-tile${over ? ' inv' : ''}" onclick="openDailyLimitSheet()"><div class="sl-tl">Günlük limit</div><span class="sl-disc">${_SL_SUN}</span><div class="sl-tv" id="heroDaily">${daily}</div><div class="sl-ts">${o.spentLabel}</div></div>
       <div class="sl-tile"><div class="sl-tl">Kalan para</div><span class="sl-disc">${_SL_COINS}</span><div class="sl-tv" id="heroRemain" style="color:${o._waiting ? 'var(--muted)' : fb.remaining >= 0 ? 'var(--accent)' : 'var(--danger)'}">${fmtTL(Math.round(fb.remaining))}</div><div class="sl-ts">${fb.daysLeft} gün kaldı</div></div>
-    </div>` : `<div class="sl-ts" style="text-align:center;margin-top:14px">Gelirini girince günlük limitin çıkar.</div>`;
+    </div>` : (() => { const n = _nmInfo(fb); return `<div class="sl-tiles">
+      <div class="sl-tile" onclick="${n.act}"><div class="sl-tl">Günlük limit</div><span class="sl-disc">${_SL_SUN}</span><div class="sl-tv" style="color:var(--muted)">—</div><div class="sl-ts">gelirin gelince çıkar</div></div>
+      <div class="sl-tile" onclick="_nmGo()"><div class="sl-tl">Ödenecek</div><span class="sl-disc">${_SL_COINS}</span><div class="sl-tv">${n.pay > 0 ? fmtTL(n.pay) : '—'}</div><div class="sl-ts">${fb.daysLeft} gün kaldı</div></div>
+    </div>`; })();
   return `<div class="wallet-hero-combined sl-wcard" id="heroRing"><div class="wallet-hero-inner"><div class="hero-top"><div style="width:100%">
     <div class="sl-head"><div class="sl-hello">${_skGreet()}.</div><div class="sl-date">${_skToday()}</div></div>
     <div class="hero-balwrap" onclick="event.stopPropagation();_heroBubbleToggle()"><div class="sl-lbl">Toplam varlığın</div><div class="hero-balance sl-big">${fmtTL(balance)}</div></div>
@@ -15434,24 +15467,25 @@ function _scDrawChart(fb, core, hasDelta) {
   // Borç bitişleri (ilk 2)
   let marks = '';
   S.drops.filter(d=>d.m>=1 && d.m<=12).slice(0,2).forEach((d, di) => {
-    const x = Math.max(64, Math.min(276, X(d.m)));
+    const xr = X(d.m), anc = xr > W - 90 ? 'end' : xr < 90 ? 'start' : 'middle'; // V104.16: kenarda yazı dışarı taşmasın
+    const x = anc === 'end' ? Math.min(W - 2, xr + 4) : anc === 'start' ? Math.max(2, xr - 4) : xr;
     const ly = 9 + di*11; // V80: her etiket kendi satırında — çakışma olmaz
     marks += `<line x1="${X(d.m).toFixed(1)}" x2="${X(d.m).toFixed(1)}" y1="${pt-4}" y2="${H-pb}" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-dasharray="2 4"/>
       <circle cx="${x.toFixed(1)}" cy="${ly-3}" r="0" fill="none"/>
-      <text x="${x.toFixed(1)}" y="${ly}" font-size="8" font-weight="800" fill="#FFD60A" text-anchor="middle">${esc((d.name||'').length > 12 ? (d.name||'').slice(0,11) + '…' : (d.name||''))} bitti · +${fmtTL(d.amt)}</text>`;
+      <text x="${x.toFixed(1)}" y="${ly}" font-size="8" font-weight="800" fill="#FFD60A" text-anchor="${anc}" paint-order="stroke" stroke="#16181B" stroke-width="3" stroke-linejoin="round">${esc((d.name||'').length > 12 ? (d.name||'').slice(0,11) + '…' : (d.name||''))} bitti · +${fmtTL(d.amt)}</text>`;
   });
   document.getElementById('scMarks').innerHTML = marks;
 
   // Hedef bayrakları (en yakın 2)
   let flags = '';
   (core.goals||[]).filter(g=>g.optMonths && g.optMonths<=12)
-    .sort((a,b)=>a.optMonths-b.optMonths).slice(0,2).forEach((g, gi) => {
+    .sort((a,b)=>a.optMonths-b.optMonths).slice(0,2).forEach((g, gi, arr) => {
       const x = X(g.optMonths), y = Y(S.cum[g.optMonths]);
-      const right = x > 250, h = 18 + gi*15; // ikinci bayrak daha yüksek → etiketler çakışmaz
+      const right = x > 250, h = 32 + (arr.length-1-gi)*16; // V104.16: öndeki bayrak daha yüksek — arkadakinin direği öndekinin yazısını kesmesin
       flags += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y.toFixed(1)}" y2="${(y-h).toFixed(1)}" stroke="${rc}" stroke-width="1.6"/>
         <path d="M${x.toFixed(1)} ${(y-h).toFixed(1)} l${right?-12:12} 4 l${right?12:-12} 4 Z" fill="${rc}"/>
         <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${rc}"/>
-        <text x="${(right?x-15:x+15).toFixed(1)}" y="${(y-h+7).toFixed(1)}" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.75)" text-anchor="${right?'end':'start'}">${esc((g.name||'').slice(0,10))}</text>`;
+        <text x="${(right?x-15:x+15).toFixed(1)}" y="${(y-h+7).toFixed(1)}" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.8)" text-anchor="${right?'end':'start'}" paint-order="stroke" stroke="#16181B" stroke-width="3" stroke-linejoin="round">${esc((g.name||'').slice(0,10))}</text>`;
     });
   document.getElementById('scFlags').innerHTML = flags;
   if (_isSl()) _slbSimMarks(S, core, X, Y, pt, H, pb); // V103.8: işaretler numaralı, açıklaması grafiğin altında
@@ -17110,6 +17144,14 @@ function _slDist(slices, total, mode, mk) {
     ${slices.map((x, i) => `<div class="sl-dr"><span class="sl-di" style="--cc:${_slCatC(x.color)}">${ic(x.id)}</span><div class="sl-dm"><div class="sl-dn"><span>${esc(x.name)}</span><b>${fmtTL(Math.round(x.v))}</b></div><div class="sl-dbar"><i style="width:${Math.max(2, x.v / max * 100)}%;background:${_slCatC(x.color)}"></i></div></div><span class="sl-dp">%${pcts[i]}</span></div>`).join('')}
   </div>`;
 }
+// V104.16: boş grafikte eksen tek başına kalmasın — ortada kısa bir cümle
+function _chartEmpty(canvasId, on, txt) {
+  const c = document.getElementById(canvasId), w = c && c.parentElement; if (!w) return;
+  let e = w.querySelector('.ch-empty');
+  if (!on) { if (e) e.remove(); return; }
+  if (!e) { e = document.createElement('div'); e.className = 'ch-empty'; w.appendChild(e); }
+  e.textContent = txt;
+}
 function setupChartObservers() {
   // Önceki observer'ları temizle (hafıza sızıntısı önleme)
   if (window._chartObservers) {
@@ -17158,6 +17200,9 @@ function setupChartObservers() {
     if (typeof Chart === 'undefined') { _needChart(setupChartObservers); return; } // V92: lazy
     const bCtx = document.getElementById('barChart')?.getContext('2d');
     if (!bCtx) return;
+    const _bEmpty = !incomes.some(v => v > 0) && !expenses.some(v => v > 0);
+    _chartEmpty('barChart', _bEmpty && !_skc, 'Henüz gelir ya da gider yok. İlk kaydınla aylar burada dolmaya başlar.');
+    if (_bEmpty) baseScales.y.suggestedMax = 1000;
     charts.bar = new Chart(bCtx, {
       type: 'bar',
       data: {
@@ -17214,6 +17259,7 @@ function setupChartObservers() {
     if (typeof Chart === 'undefined') { _needChart(setupChartObservers); return; } // V92: lazy
     const lCtx = document.getElementById('lineChart')?.getContext('2d');
     if (!lCtx) return;
+    _chartEmpty('lineChart', !cumulativeNets.some(v => v > 0) && !_skc, 'Henüz birikime para koymadın. Koyduğun her lira burada üst üste birikir.');
     charts.line = new Chart(lCtx, {
       type: 'line',
       data: { labels, datasets: [{ label: 'Birikim', data: cumulativeNets, borderColor: _pz ? '#19E68C' : _skc === 'siluet' ? '#8FC79B' : '#4ADE80', borderWidth: _pz ? 4 : _skc ? 3 : 2.5, backgroundColor: _pz ? 'rgba(25,230,140,0.10)' : _skc === 'siluet' ? 'rgba(143,199,155,0.12)' : 'rgba(74,222,128,0.15)', tension: 0.45, fill: true, pointBackgroundColor: '#4ADE80', pointBorderColor: _surf('#18181C'), pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7 }] },
@@ -20446,7 +20492,7 @@ v-nw{display:inline}
 /* sahne */
 .fl-stage{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;padding:8px 22px 0;overflow:visible;min-height:0}
 .fl-mascot{position:absolute;left:22px;top:0;width:90px;height:90px;z-index:5;pointer-events:none;transition:transform .9s cubic-bezier(.3,1.25,.45,1),width .6s cubic-bezier(.3,1.25,.45,1),height .6s cubic-bezier(.3,1.25,.45,1);will-change:transform}
-.fl-mascot svg{width:100%;height:100%;overflow:visible}.fl-mascot .vm-halo{display:none}
+.fl-mascot svg{width:100%;height:100%;overflow:visible}.fl-mascot.fl-mhide,.fl-bub.fl-mhide{opacity:0!important;transition:opacity .3s}.fl-mascot .vm-halo{display:none}
 .fl-page{flex:1;display:flex;flex-direction:column;min-height:0;will-change:transform,opacity;padding-bottom:4px;position:relative}
 .fl-page.fl-enter{animation:flPgIn .62s cubic-bezier(.2,.8,.2,1) both}.fl-page.fl-enter.fl-rev{animation:flPgInRev .62s cubic-bezier(.2,.8,.2,1) both}
 .fl-page.fl-leave{animation:flPgOut .26s cubic-bezier(.4,0,1,1) both}.fl-page.fl-leave.fl-rev{animation:flPgOutRev .26s cubic-bezier(.4,0,1,1) both}
@@ -20488,7 +20534,7 @@ v-nw{display:inline}
 .fl-giant.fl-green b{color:var(--fl-lesson)}
 
 .fl-bigin{width:100%;display:flex;align-items:baseline;justify-content:center;gap:8px;border-bottom:4px solid var(--fl-accent);padding-bottom:6px;margin-top:22px}
-.fl-bigin input{flex:0 1 auto;width:6ch;max-width:84%;padding:0;margin:0;background:transparent;border:none;color:#F2F1EB;font-family:inherit;font-size:60px;font-weight:800;letter-spacing:-3px;min-width:0;outline:none;font-variant-numeric:tabular-nums;text-align:right}
+.fl-bigin input{flex:0 1 auto;width:6ch;max-width:100%;padding:0;margin:0;background:transparent;border:none;color:#F2F1EB;font-family:inherit;font-size:60px;font-weight:800;letter-spacing:-3px;min-width:0;outline:none;font-variant-numeric:tabular-nums;text-align:right}
 .fl-bigin .fl-u{font-size:32px;font-weight:800;color:var(--fl-accent)}
 .fl-gaugewrap{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:space-between;position:relative}
 .fl-gauge{width:44%;height:100%;border-radius:var(--fl-rc);border:3px solid rgba(255,255,255,.28);position:relative;overflow:hidden;transition:border-color .3s}
@@ -20792,17 +20838,17 @@ v-nw{display:inline}
 .fl-odc i{display:block;font-style:normal;height:1em;transition:transform 1.4s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .fl-odsep{display:inline-block;width:.25em;text-align:center}
 .fl-odsub{font-size:12px;font-weight:800;opacity:.7;margin-top:12px;letter-spacing:.3px}
-.fl-odrow{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.fl-odrow{display:flex;justify-content:center;gap:10px;margin-top:14px}@media (max-width:379px){.fl-odrow{gap:6px;flex-wrap:wrap}.fl-cell.fl-small{padding:10px 7px}}
 .fl-race2{width:100%}
 .fl-race2 svg{width:100%;height:auto;overflow:visible}
 .fl-race2 .fl-ln{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .fl-race2 .fl-ar{opacity:0;transition:opacity 1s 1.6s}
 .fl-race2 .fl-lbl{position:absolute;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:0;transform:scale(.6);transition:opacity .2s,transform .35s var(--fl-spring)}.fl-race2 .fl-lbl.fl-show{opacity:1;transform:none}
 .fl-race2wrap{position:relative;width:100%}
-.fl-step2{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.fl-step2{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}@media (max-width:379px){.fl-step2{gap:8px}.fl-sb{width:48px;height:48px;font-size:26px;flex-shrink:0}}
 .fl-sb{width:58px;height:58px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#F2F1EB;font-size:30px;font-weight:800;cursor:pointer;transition:transform .2s var(--fl-spring),background .25s;font-family:inherit}
 .fl-sb:active{transform:scale(.9);background:var(--fl-accent);color:#04170D}
-.fl-sv{font-size:52px;font-weight:800;letter-spacing:-2.5px;color:var(--fl-accent);min-width:170px;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+.fl-sv{font-size:clamp(30px,10.5vw,52px);font-weight:800;letter-spacing:-2.5px;color:var(--fl-accent);min-width:min(170px,44vw);white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
 .fl-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .fl-chp{border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#F2F1EB;border-radius:999px;padding:10px 11px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:transform .2s var(--fl-spring),background .25s,border-color .25s,color .25s;animation:flTileIn .5s var(--d) var(--fl-spring) both}
 .fl-chp.fl-on{background:var(--fl-lesson);border-color:var(--fl-lesson);color:var(--fl-hlfg);transform:scale(1.08)}
@@ -21348,7 +21394,7 @@ const GA={
     later(()=>{W.classList.add('fl-off');pc(4).classList.add('fl-free');},650+4*520-60);later(()=>react('jump'),650+4*520+200);},
   bars(){growBars(150);later(()=>react('jump'),150+5*110+300);},
   scale(){growBars(100);let t0=performance.now();every(()=>{const t=(performance.now()-t0)/1000;const inc=80000*(1+0.5*Math.sin(t*0.8-1.57));const el=$('scInc');if(el)el.textContent=fmt(inc)+'₺';const ms=msvg();if(ms)ms.style.transform='scale('+(0.78+0.44*(inc-40000)/80000).toFixed(3)+')';$$('#fl_bars .fl-bar').forEach((bar,i)=>{const b=BOX[i];bar.querySelector('.fl-col').style.height=(inc*b.p/(120000*0.65)*100)+'%';bar.querySelector('.fl-btop').textContent=fmt(inc*b.p);});},60);},
-  input(p){const k=(p&&p.key)||'inc';const inp=$('askIn');const fit=()=>{const L=inp.value.length||1;const fs=(L<=7?60:L<=9?52:44);inp.style.fontSize=fs+'px';inp.style.width='10px';inp.style.width=(inp.scrollWidth+6)+'px';};inp.addEventListener('input',()=>{const v=num(inp.value);A[k]=v;if(k==='target')A.targetTouched=true;inp.value=v?fmtI(v):'';fit();updateNext();if(!inp._t||Date.now()-inp._t>350){inp._t=Date.now();react('nod');}});fit();later(()=>inp.focus(),400);later(()=>react('peek'),900);every(()=>react('peek'),4600);},
+  input(p){const k=(p&&p.key)||'inc';const inp=$('askIn');const fit=()=>{const L=inp.value.length||1;let fs=(L<=7?60:L<=9?52:44);const wrap=inp.parentElement,u=wrap.querySelector('.fl-u'),room=()=>wrap.clientWidth-(u?u.offsetWidth+8:0)-6;const set=()=>{inp.style.fontSize=fs+'px';inp.style.letterSpacing=(-fs*.05)+'px';inp.style.width='10px';inp.style.width=(inp.scrollWidth+6)+'px';};set();let g=0;while(inp.scrollWidth+6>room()&&fs>28&&g++<20){fs-=3;set();}};/* V104.16: dar ekranda rakam kesilmesin, küçülsün */inp.addEventListener('input',()=>{const v=num(inp.value);A[k]=v;if(k==='target')A.targetTouched=true;inp.value=v?fmtI(v):'';fit();updateNext();if(!inp._t||Date.now()-inp._t>350){inp._t=Date.now();react('nod');}});fit();later(()=>inp.focus(),400);later(()=>react('peek'),900);every(()=>react('peek'),4600);},
   gauge(){const g=$('gauge'),f=$('gfill'),fut=$('futcol');const chips=Array.from({length:8},(_,i)=>$('chip'+i));const run=()=>{if(!$('gauge'))return;f.style.height='12%';g.classList.remove('fl-over');fut.style.height='22%';
       later(()=>{f.style.transition='height 2s cubic-bezier(.3,0,.6,1)';f.style.height='86%';},100);later(()=>{g.classList.add('fl-over');react('no');},2000);
       later(()=>{g.classList.remove('fl-over');f.style.transition='height .9s var(--fl-out)';f.style.height='52%';},3100);
@@ -21452,6 +21498,20 @@ function fitCal(){const c=document.querySelector('#flOverlay .fl-cal'),st=$('sta
   c.classList.add('fl-calc');if(over()<=0)return;
   pg.classList.add('fl-tgs');placeMascot('tr',88);if(over()<=0)return;
   const k=Math.max(.75,gf.clientHeight/c.offsetHeight);c.style.transformOrigin='center center';c.style.transform='scale('+k.toFixed(3)+')';}
+/* V104.16: kısa/dar ekranda maskot ya da çıkartma yazının, kartın üstüne binmesin: maskot küçülür, yine sığmazsa o sayfada gizlenir; yazıya binen çıkartma gizlenir. Konum animasyonsuz yerleşim kutusundan ölçülür. */
+function declutter(){const st=$('stage'),pg=$('page'),m=$('mascot');if(!st||!pg||!m)return;if(innerWidth>=380&&innerHeight>=760)return;
+  const box=el=>{let x=0,y=0,e=el;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}if(e!==st||!el.offsetWidth)return null;return {l:x,t:y,r:x+el.offsetWidth,b:y+el.offsetHeight};};
+  const hit=(a,b,pad)=>a&&b&&a.l<b.r-pad&&b.l<a.r-pad&&a.t<b.b-pad&&b.t<a.b-pad;
+  const deco=el=>el.closest('.fl-stk,.fl-doodle');
+  pg.querySelectorAll('.fl-cell .fl-a,.fl-odow,.fl-sv').forEach(el=>{const c=el.classList.contains('fl-odow')?el.parentElement:el;let fs=parseFloat(getComputedStyle(el).fontSize),g=0;const f0=fs;while(el.scrollWidth>c.clientWidth+1&&fs>f0*.6&&g++<30){fs-=1;el.style.fontSize=fs+'px';}}); // rakam kutusuna sığsın
+  {const gx=pg.querySelector('.fl-gfx'),tt=pg.querySelector('.fl-txt');const a=gx&&box(gx),c=tt&&box(tt);if(a)a.b=a.t+Math.max(gx.offsetHeight,gx.scrollHeight);if(a&&c&&a.b>c.t+2&&a.t<c.t){const k=Math.max(.68,(c.t-a.t-6)/(a.b-a.t));gx.style.transformOrigin='top center';gx.style.scale=k.toFixed(3);}} // görsel yazıya binmesin: küçül
+  const obs=[];pg.querySelectorAll('*').forEach(el=>{if(deco(el))return;const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(own||/^(INPUT|BUTTON|IMG)$/.test(el.tagName)||el.classList.contains('fl-tile')||el.classList.contains('fl-seg')){const b=box(el);if(b)obs.push(b);}});
+  pg.querySelectorAll('.fl-stk,.fl-doodle').forEach(k=>{const b=box(k);if(b&&b.r>st.clientWidth+6||obs.some(o=>hit(b,o,3)))k.style.visibility='hidden';});
+  if(!curPlace||curPlace[0]==='at')return;const pos=curPlace[0];let size=curPlace[1];
+  const mb=()=>{const t=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(m.style.transform||'');if(!t)return null;const x=22+ +t[1],y=+t[2];return {l:x,t:y,r:x+size,b:y+size};};
+  const bad=()=>obs.some(o=>hit(mb(),o,6));if(!bad())return;
+  const min=Math.max(48,Math.round(curPlace[1]*.45));while(bad()&&size>min){size=Math.max(min,Math.round(size*.82));placeMascot(pos,size);}
+  if(bad()){m.classList.add('fl-mhide');const b=$('bub');if(b)b.classList.add('fl-mhide');}}
 function placeMascot(pos,size){const m=$('mascot'),st=$('stage');const W=st.clientWidth-44,H=st.clientHeight;let x=0,y=0;curPlace=[pos,size];
   if(pos==='at'){const el=document.querySelector(size);if(!el)return;const r=el.getBoundingClientRect(),sr=st.getBoundingClientRect();const sz=Math.round(r.width);m.style.width=m.style.height=sz+'px';m.style.transform=`translate(${Math.round(r.left-sr.left-22)}px,${Math.round(r.top-sr.top)}px)`;return;}
   switch(pos){case 'tl':x=0;y=4;break;case 'tr':x=W-size;y=4;break;case 'bl':x=0;y=H-size-10;break;case 'br':x=W-size;y=H-size-10;break;case 'tc':x=(W-size)/2;y=8;break;case 'mr':x=W-size;y=(H-size)/2-20;break;case 'ml':x=0;y=(H-size)/2;break;case 'gc':{const txt=st.querySelector('.fl-txt');const tb=txt?txt.getBoundingClientRect().bottom-st.getBoundingClientRect().top:0;x=(W-size)/2;y=tb+(H-tb)*0.47-size/2;break;}}
@@ -21484,7 +21544,7 @@ function setMascot(key,big,soft){const m=$('mascot');
   else{bounce(big);talk();}}
 function snowify(){if(!mascot||!mascot._to)return;const st=$('mascot').querySelectorAll('stop');const from=st[1]&&st[1].getAttribute('stop-color');try{mascot._to.call(mascot.morph,'circle',1400);}catch(e){}if(from)paintTween(from,'#EEF2F7',1400);curChar='__snow';}
 function morphShow(keys,step){keys.forEach((k,i)=>later(()=>setMascot(k,true,i<keys.length-1),i*(step||950)));}
-function fitHuge(v){const h=document.querySelector('#flOverlay .fl-hugen'),b=h&&h.querySelector('b');if(!b)return;const W=h.parentElement.clientWidth-12;b.textContent=fmt(v);let fs=190;h.style.fontSize=fs+'px';h.style.letterSpacing=(-fs*0.063)+'px';let g=0;while(h.scrollWidth>W&&fs>72&&g++<40){fs-=8;h.style.fontSize=fs+'px';h.style.letterSpacing=(-fs*0.063)+'px';}b.textContent='0';}
+function fitHuge(v){const h=document.querySelector('#flOverlay .fl-hugen'),b=h&&h.querySelector('b');if(!b)return;const W=h.parentElement.clientWidth-12;b.textContent=fmt(v);let fs=190;h.style.fontSize=fs+'px';h.style.letterSpacing=(-fs*0.063)+'px';let g=0;while(h.scrollWidth>W&&fs>36&&g++<40){fs-=6;h.style.fontSize=fs+'px';h.style.letterSpacing=(-fs*0.063)+'px';}b.textContent='0';}
 function fitGiant(){const g=document.querySelector('#flOverlay .fl-res .fl-giant'),b=g&&g.querySelector('b');if(!b)return;let fs=112;b.style.fontSize=fs+'px';const lim=g.clientHeight-10;let guard=0;while(b.scrollHeight>lim&&fs>44&&guard++<30){fs-=4;b.style.fontSize=fs+'px';b.style.letterSpacing=(-fs*0.055)+'px';}}
 function countUp(el,to,dur,suf){const t0=performance.now();(function s(now){const k=Math.min((now-t0)/(dur||900),1),e=1-Math.pow(2,-10*k);el.textContent=fmt(to*e)+(suf||'');if(k<1)requestAnimationFrame(s);else{el.textContent=fmt(to)+(suf||'');el.classList.add('fl-pop');setTimeout(()=>el.classList.remove('fl-pop'),520);}})(t0);}
 function words(h){return (h||'').split('|').map((l,i)=>`<span class="fl-w" style="animation-delay:${.06+i*.09}s">${l.replace(/\[\[(.+?)\]\]/g,'<span class="fl-hl">$1</span>')}</span>`).join('<br>');}
@@ -21531,8 +21591,8 @@ function render(dir){clearTimers();const P=L.pages,p=P[pi];const onB=p.type==='r
   o.style.setProperty('--fl-hl',p.type==='result'?(p.ink||L.ink):(p.hl||p.accent||L.color));o.style.setProperty('--fl-hlfg',p.type==='result'?resC:(p.hlfg||L.hlfg));
   $('block').classList.toggle('fl-on',onB);o.classList.toggle('fl-on-color',onB);
   $('prog').innerHTML=P.map((_,i)=>`<i class="${i<=pi?'fl-on':''}"></i>`).join('');
-  {const ms=msvg();if(ms)ms.style.transform='';$('mascot').style.zIndex='';$('page').style.zIndex='';}setMascot(p.char,onB);if(p.m[0]==='at')later(()=>placeMascot('at',p.m[1]),1150);else placeMascot(p.m[0],p.m[1]);if(p.say)later(()=>{const b=$('bub');if(b){placeMascot(p.m[0],p.m[1]);b.classList.add('fl-show');react('nod');}},1400);
-  const pg=$('page');pg.className='fl-page fl-enter fl-L-'+p.L+(dir<0?' fl-rev':'');pg.innerHTML=html(p);after(p);
+  {const ms=msvg();if(ms)ms.style.transform='';$('mascot').style.zIndex='';$('page').style.zIndex='';}setMascot(p.char,onB);if(p.m[0]==='at')later(()=>placeMascot('at',p.m[1]),1150);else placeMascot(p.m[0],p.m[1]);if(p.say)later(()=>{const b=$('bub');if(b){placeMascot(curPlace&&curPlace[0]!=='at'?curPlace[0]:p.m[0],curPlace&&curPlace[0]!=='at'?curPlace[1]:p.m[1]);b.classList.add('fl-show');react('nod');}},1400);
+  const pg=$('page');pg.className='fl-page fl-enter fl-L-'+p.L+(dir<0?' fl-rev':'');pg.innerHTML=html(p);after(p);$('mascot').classList.remove('fl-mhide');$('bub').classList.remove('fl-mhide');requestAnimationFrame(declutter);later(declutter,1600);
   $('back').style.visibility=pi===0?'hidden':'visible';$('next').textContent=pi===P.length-1?'✓':'→';updateNext();saveProg();}
 function go(dir){if(busy)return;const P=L.pages,p=P[pi];if(dir>0&&!canAdvance(p))return;
   if(dir>0&&pi===P.length-1){if(typeof L.apply==='function'){L.apply();}else finish();return;} // V101.9: son sayfadaki ✓ de önizlemeyi açar (eskiden planı kurmadan 'tamamlandı' diyordu)
