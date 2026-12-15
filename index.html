@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V104.23: Kart Öde sayfası · üst kutuda bu ekstreye ödenen toplam, ödenmemişse asgari tutarı, ödendiyse sonraki asgari (tahmini). -->
 <!-- V104.22: Kart · bu ayın asgarisi ödendiyse satırlarda "Sonraki asgari (tahmini) · 7 Ocak" (güncel borç + kesimde tahmini faiz) × asgari oranı. -->
 <!-- V104.21: Borç ekleme sihirbazı: geçmiş bir ayda başlamış taksitli borçta "Kaç taksitini ödedin?" adımı (varsayılan geçen ay sayısı; kalan borç ve taksit anında yazılır). Ödenen taksitler sayılır, işlem yazılmaz; Kalan ve geçmiş aylar değişmez. -->
 <!-- V104.20: Dört bölüm taraması (Cüzdan, Aylık Plan, borç, birikim): taksit sayısı değişince sonraki düzenlemede borç büyümüyor (40.200₺ → 44.667₺), Kartopu dersi ön ödemeyi iki kez düşmüyor, son taksitte ön ödeme düşülüyor, ödenmiş taksitli borcun başlangıcı ileri alınamıyor, tutar değiştikten sonra geri alınan taksit ödenen kadar döner, ek ödeme yeni tutarla doğru sayılır; Cüzdan baloncuğu Kalan'la aynı, maaş beklenirken eksi limit/açık uyarısı yok, başka aya yazılan gelir bildirimde söyleniyor, kategori kıyası geçen ayın aynı gününe kadar; birikimden alınan para tasarruf oranını ve Özet grafiğini düzeltiyor, 50.000₺ rozeti kutuları sayıyor, para alınmış birikimin aylık işareti geri alınamıyor; alınmış gelir ileri tarihe taşınamıyor, Hedefler 'hepsi alındı', kart borcu varken 'Borçsuz' rozeti açılmıyor. -->
@@ -6066,7 +6067,7 @@ html[data-skin="siluet"] #onboarding .splash-dot.active{background:var(--text);b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.22 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.23 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -6426,6 +6427,9 @@ html[data-skin="siluet"] #onboarding .splash-dot.active{background:var(--text);b
     <div class="cc-effect" style="margin-top:0;margin-bottom:12px">
       <div class="cc-eff-row"><span>Ödenecek toplam</span><b id="cardPayTotal">—</b></div>
       <div class="cc-eff-row"><span>Son ödeme</span><b id="cardPayDue">—</b></div>
+      <div class="cc-eff-row" id="cardPayPaidRow" style="display:none"><span>Bu ekstreye ödediğin</span><b id="cardPayPaid" style="color:var(--accent)">—</b></div>
+      <div class="cc-eff-row" id="cardPayMinRow" style="display:none"><span>Asgari ödeme</span><b id="cardPayMin">—</b></div>
+      <div class="cc-eff-row" id="cardPayNextRow" style="display:none"><span id="cardPayNextL">Sonraki asgari (tahmini)</span><b id="cardPayNext">—</b></div>
     </div>
     <div class="form-group">
       <label class="form-label">Ne kadar ödeyeceksin?</label>
@@ -10742,6 +10746,12 @@ function _sleCardExt(c, t, txs) { // Siluet · ekstre: ortalı dönem toplamı, 
     <div class="slc-h2">Bu dönem<span>${txs.length ? txs.length + ' harcama' : (c.startDebt || 0) > 0 ? 'yeni harcama yok' : 'harcama yok'}</span></div>
     ${rows.length ? `<div class="sle-list">${rows.join('')}</div>` : '<div class="sle-empty">Bu dönemde henüz harcama yok.</div>'}${fut}${pay}<div style="height:8px"></div>`;
 }
+function _cardPayMinInfo(c, t) { // V104.23: ödeme sayfasında asgari · ödenmemişse tutarı, ödendiyse sonraki ekstrenin tahmini asgarisi
+  const now = c.minDue > 0.5 ? Math.round(Math.min(c.minDue, t.toPay)) : 0, paid = c.minDue != null && !(c.minDue > 0.5);
+  const nx = now > 0 ? null : _cardNextMinRow(c, t, _cardNextCut(c));
+  const pd = c.lastCut ? Math.round(data.transactions.filter(x => x.type === 'cardpay' && x.cardId === c.id && x.date > c.lastCut).reduce((a, x) => a + (+x.amount || 0), 0)) : 0;
+  return { now, paid, pd, nx: nx ? { l: nx.l.replace('Sonraki asgari (tahmini) · ', ''), v: nx.v } : null };
+}
 function _poeSlePayHero(c, t) { // Poster/Siluet · ödeme sayfasının üstü: ödenecek toplam büyük rakam + son ödeme (Klasik'te kutu)
   const body = document.querySelector('#cardPaySheet .add-sheet-body'); if (!body) return;
   let h = document.getElementById('cardPayHero');
@@ -10749,8 +10759,9 @@ function _poeSlePayHero(c, t) { // Poster/Siluet · ödeme sayfasının üstü: 
   if (!h) { h = document.createElement('div'); h.id = 'cardPayHero'; body.insertBefore(h, body.firstChild); }
   const amt = fmtTL(Math.round(t.toPay)), _di = _cardDueInfo(c), due = _di.txt;
   h.className = _isPo() ? 'poe-ph' : 'sld-hero sle-ph';
-  h.innerHTML = _isPo() ? `<span class="po-lbl">Ödenecek toplam</span><div class="poe-payv"><span class="pz-hl y">${amt}</span></div><span class="po-stk ${_di.ok ? 'y' : 'r'}">son ödeme ${due}</span>`
-    : `<div class="slz-hk">ödenecek toplam</div><div class="sld-big">${amt}</div><div class="slz-hs">son ödeme ${due}</div>`;
+  const _mi = _cardPayMinInfo(c, t), _pl = _mi.pd > 0 ? `<div class="${_isPo() ? 'po-lbl' : 'slz-hs'}" style="${_isPo() ? 'margin-top:12px;text-transform:none;letter-spacing:0;font-size:13px' : ''}">bu ekstreye ödediğin <b>${fmtTL(_mi.pd)}</b></div>` : '', _ml = _mi.now > 0 ? `asgari ödeme <b>${fmtTL(_mi.now)}</b>` : _mi.nx ? `sonraki asgari (tahmini) <b>${_mi.nx.v}</b> · ${_mi.nx.l}` : ''; // V104.23
+  h.innerHTML = _isPo() ? `<span class="po-lbl">Ödenecek toplam</span><div class="poe-payv"><span class="pz-hl y">${amt}</span></div><span class="po-stk ${_di.ok ? 'y' : 'r'}">son ödeme ${due}</span>${_pl}${_ml ? `<div class="po-lbl" style="margin-top:6px;text-transform:none;letter-spacing:0;font-size:13px">${_ml}</div>` : ''}`
+    : `<div class="slz-hk">ödenecek toplam</div><div class="sld-big">${amt}</div><div class="slz-hs">son ödeme ${due}</div>${_pl}${_ml ? `<div class="slz-hs">${_ml}</div>` : ''}`;
 }
 function _poeWizIntro() { // Poster · cüzdan tanıtımı: manşet + renk bloğu, eğik cüzdan çıkartmaları, renkli eğik kare özellikler
   const W = (nm, amt, w, col, r) => `<div class="poe-wc" style="--c:${col};--r:${r}"><div class="poe-wct"><i>${BUDGET_FREE_ICON('#0A0A0D').replace('width="19" height="19"', 'width="16" height="16"')}</i><b>${nm}</b><span>${amt}</span></div><div class="poe-wcb"><s style="width:${w}"></s></div></div>`;
@@ -10819,6 +10830,10 @@ function openCardPay(id) {
   document.getElementById('cardPayTotal').textContent = fmtTL(Math.round(t.toPay));
   document.getElementById('cardPayDue').textContent = _cardDueInfo(c).txt;
   _poeSlePayHero(c, t); // V103.12
+  { const _mi = _cardPayMinInfo(c, t), r1 = document.getElementById('cardPayMinRow'), r2 = document.getElementById('cardPayNextRow'); // V104.23
+    const r0 = document.getElementById('cardPayPaidRow'); r0.style.display = _mi.pd > 0 ? '' : 'none'; if (_mi.pd > 0) document.getElementById('cardPayPaid').textContent = fmtTL(_mi.pd);
+    r1.style.display = _mi.now > 0 ? '' : 'none'; if (_mi.now > 0) document.getElementById('cardPayMin').textContent = fmtTL(_mi.now);
+    r2.style.display = _mi.nx ? '' : 'none'; if (_mi.nx) { document.getElementById('cardPayNextL').textContent = 'Sonraki asgari (tahmini) · ' + _mi.nx.l; document.getElementById('cardPayNext').textContent = _mi.nx.v; } }
   document.getElementById('cardPayAmount').value = '';
   const _mb = document.getElementById('cardPayMinBtn'), _mn = c.minDue > 0.5 ? Math.min(c.minDue, t.toPay) : 0; // V103.14
   _mb.style.display = _mn > 0 && _mn < t.toPay - 0.5 ? '' : 'none'; _mb.textContent = 'Asgari';
