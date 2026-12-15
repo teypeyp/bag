@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>VAULT</title>
+<!-- V104.22: Kart · bu ayın asgarisi ödendiyse satırlarda "Sonraki asgari (tahmini) · 7 Ocak" (güncel borç + kesimde tahmini faiz) × asgari oranı. -->
 <!-- V104.21: Borç ekleme sihirbazı: geçmiş bir ayda başlamış taksitli borçta "Kaç taksitini ödedin?" adımı (varsayılan geçen ay sayısı; kalan borç ve taksit anında yazılır). Ödenen taksitler sayılır, işlem yazılmaz; Kalan ve geçmiş aylar değişmez. -->
 <!-- V104.20: Dört bölüm taraması (Cüzdan, Aylık Plan, borç, birikim): taksit sayısı değişince sonraki düzenlemede borç büyümüyor (40.200₺ → 44.667₺), Kartopu dersi ön ödemeyi iki kez düşmüyor, son taksitte ön ödeme düşülüyor, ödenmiş taksitli borcun başlangıcı ileri alınamıyor, tutar değiştikten sonra geri alınan taksit ödenen kadar döner, ek ödeme yeni tutarla doğru sayılır; Cüzdan baloncuğu Kalan'la aynı, maaş beklenirken eksi limit/açık uyarısı yok, başka aya yazılan gelir bildirimde söyleniyor, kategori kıyası geçen ayın aynı gününe kadar; birikimden alınan para tasarruf oranını ve Özet grafiğini düzeltiyor, 50.000₺ rozeti kutuları sayıyor, para alınmış birikimin aylık işareti geri alınamıyor; alınmış gelir ileri tarihe taşınamıyor, Hedefler 'hepsi alındı', kart borcu varken 'Borçsuz' rozeti açılmıyor. -->
 <!-- V104.19: Kart · son ödeme tarihi her yerde asgarinin durumuyla ("7 Aralık · asgari ödendi" / "· geçti"); Poster'de asgari ödendiyse damga kırmızı değil. Ekstre ödeyince çıkan "limit etkilenmedi" yanlıştı (limit açılır). Analiz › Borç'taki "Kalan paradan henüz düşülmedi" kalktı (kart harcaması Kalan'dan harcama anında düşer). Ödeme sayfasında "Günlük limit · Etkilenmez" her zaman yazıyordu; plandan fazla ödeme limiti düşürüyorsa artık kaçtan kaça düştüğünü gösterir. -->
@@ -6065,7 +6066,7 @@ html[data-skin="siluet"] #onboarding .splash-dot.active{background:var(--text);b
       </div>
     </div>
 
-    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.21 · Veriler bu cihazda saklanır</div>
+    <div id="verTxt" onclick="_devTap()" style="text-align:center;margin-top:20px;font-size:11px;color:var(--muted)">Vault v104.22 · Veriler bu cihazda saklanır</div>
   </div>
 </div>
 
@@ -10305,6 +10306,11 @@ function _cardSetPlan(c, amt) { // plan ilk kez kurulurken bu ekstrenin ödemesi
   const mk = monthKey(), paidM = data.transactions.some(t => t.type === 'cardpay' && t.cardId === c.id && monthKey(t.date) === mk);
   if (((c.statement || 0) + (c.carried || 0)) > 0.5 && !(c.minDue > 0.5) && !paidM) { const d = new Date(today() + 'T00:00:00'); c.planFrom = monthKey(localDateStr(new Date(d.getFullYear(), d.getMonth() + 1, 1))); } else delete c.planFrom;
 }
+function _cardNextMinRow(c, t, nc) { // V104.22: kesimde oluşacak ekstrenin tahmini asgarisi = (güncel borç + tahmini faiz) × asgari oranı
+  if (!(t.debt > 0.5)) return null; const fz = t.toPay > 0.5 ? (_cardInterestEst(c, nc) || 0) : 0, m = Math.ceil((t.debt + fz) * _cardMinPct(c) / 100);
+  const d = new Date(nc + 'T00:00:00'), due = localDateStr(new Date(d.getFullYear(), c.dueDay > d.getDate() ? d.getMonth() : d.getMonth() + 1, c.dueDay));
+  return m > 0 ? { l: 'Sonraki asgari (tahmini) · ' + fmtDate(due), v: fmtTL(m), n: 1 } : null;
+}
 function _cardPlanRow(c) { // kart listesindeki plan satırı; yoksa null
   if (!(c.planPay > 0)) return null; const p = _cardPlanOne(c, monthKey());
   if (p.wait) return { l: 'Aylık ödeme planı ' + fmtTL(c.planPay), v: 'gelecek ay başlar', paid: true };
@@ -10422,7 +10428,7 @@ function renderCardList() {
     }
     const _R = [{ l: 'Bu dönem harcama', v: fmtTL(Math.round(t.current)), n: 1 }];
     if ((c.carried || 0) > 0 && t.toPay > 0) _R.push({ l: 'Önceki ekstreden devreden', v: fmtTL(Math.round(c.carried)), n: 1 });
-    if (_fr) _R.push(_fr); if (_pr) _R.push(_pr);
+    if (_fr) _R.push(_fr); { const _nx = _cardNextMinRow(c, t, nextCut); if (_nx && !(_mr && !_mr.paid)) _R.push(_nx); } if (_pr) _R.push(_pr); // V104.22: sonraki ekstrenin tahmini asgarisi (bu ayın asgarisi ödendiyse)
     stBox += '<div class="cc-xbox">' + _R.map(r => '<div class="cc-minrow' + (r.paid ? ' ok' : '') + (r.n ? ' nt' : '') + '"><span>' + r.l + '</span><b>' + r.v + '</b></div>').join('') +
       (_go ? '<div class="cc-minrow cc-go" onclick="event.stopPropagation();_cardOpenClose(\'' + c.id + '\')"><span>Kaç ayda biter?</span><b>Hesapla ›</b></div>' : '') + '</div>';
     const _sayH = _say ? '<div class="cc-say">' + _say + '</div>' : '';
